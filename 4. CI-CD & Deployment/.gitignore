@@ -1,0 +1,26 @@
+# ==============================================================================
+# CampusFlow — Layer 4: CI/CD & Deployment .gitignore
+# ==============================================================================
+
+# Environment files (CRITICAL SECURITY: Never commit secrets)
+.env
+.env.*
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Test outputs & temporary artifacts
+test-results.xml
+.coverage
+htmlcov/
+
+# Local credentials & tokens
+*.token
+*.key
+runner/.runner

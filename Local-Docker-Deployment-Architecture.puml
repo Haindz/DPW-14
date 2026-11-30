@@ -1,0 +1,86 @@
+
+@startuml
+title DPW P14 - Local Docker Deployment Architecture
+
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+node "Windows 11 Host" {
+  artifact "VS Code / Git Client" as Client
+
+  node "Docker Desktop" {
+
+    package "gitops-network" {
+      node "Gitea Container" as Gitea
+      node "act_runner Container" as Runner
+    }
+
+    package "database-network" {
+      database "PostgreSQL Container\nGitea DB | Airflow DB | Warehouse DB" as DB
+    }
+
+    package "airflow-network" {
+      node "Airflow API Server" as API
+      node "Airflow Scheduler\nLocalExecutor" as Scheduler
+      node "Airflow DAG Processor" as Processor
+      node "Airflow Triggerer" as Triggerer
+    }
+
+    package "stream-network" {
+      queue "Kafka KRaft\nSingle Broker" as Kafka
+    }
+
+    package "compute-network" {
+      node "Spark Master" as Master
+      node "Spark Worker" as Worker
+    }
+
+    package "storage-network" {
+      database "MinIO Container" as MinIO
+    }
+
+    package "source-network" {
+      node "Mock REST API" as Source
+      node "Webhook Receiver" as Webhook
+    }
+  }
+}
+
+Client --> Gitea : Host Git Push
+
+Gitea --> Runner : Actions jobs
+Runner --> Gitea : Workflow status
+Runner --> API : Deployment verification
+
+API --> DB
+Scheduler --> DB
+Gitea --> DB
+
+API --> Processor
+Scheduler --> Processor
+Scheduler --> Triggerer
+
+Processor --> Gitea : GitDagBundle clone/fetch
+
+Scheduler --> Source : REST ingestion
+Scheduler --> Kafka : Producer / Consumer
+Scheduler --> Master : Spark submit
+Master --> Worker : Spark jobs
+Worker --> MinIO : Delta data
+Scheduler --> DB : dbt analytics
+Scheduler --> Webhook : Failure callback
+
+note right of Runner
+  Docker-based job execution.
+  Docker socket access is privileged.
+  Restrict runner to trusted repo.
+end note
+
+note bottom of DB
+  Separate databases and users.
+  Shared PostgreSQL is a
+  local-lab resource compromise.
+end note
+
+@enduml

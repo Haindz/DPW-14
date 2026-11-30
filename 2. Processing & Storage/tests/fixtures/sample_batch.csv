@@ -1,0 +1,11 @@
+transaction_id,timestamp,student_id,student_name,campus_major,canteen_stall_id,canteen_stall_name,item_name,item_category,quantity,unit_price,total_amount,payment_method,payment_status,source_channel
+TXN-20261121-00101,2026-11-21T05:30:12Z,STD-2024-001,Rizky Pratama,Sains Data Terapan,STALL-01,Warung Soto Lamongan,Soto Ayam Komplit,FOOD,2,18000.0,36000.0,QRIS,SUCCESS,REST_API
+TXN-20261121-00102,2026-11-21T05:35:20Z,STD-2024-015,Nur Hidayah,Teknik Informatika,STALL-02,Dapur Mbak Sri,Nasi Goreng Spesial,FOOD,1,16000.0,16000.0,KTM_PAY,SUCCESS,CSV_BATCH
+TXN-20261121-00103,2026-11-21T05:40:00Z,STD-2024-022,Budi Santoso,Teknik Elektro,STALL-03,Kantin Barokah,Es Teh Manis,BEVERAGE,3,4000.0,12000.0,CASH,SUCCESS,REST_API
+TXN-20261121-00104,2026-11-21T05:45:10Z,INVALID-ID,Siti Rahma,Teknik Telekomunikasi,STALL-01,Warung Soto Lamongan,Kerupuk Kaleng,SNACK,2,2000.0,4000.0,QRIS,SUCCESS,CSV_BATCH
+TXN-20261121-00105,2026-11-21T05:50:30Z,STD-2024-088,Dimas Anggara,Teknik Komputer,STALL-04,Pojok Kopi Kampus,Kopi Tubruk,BEVERAGE,1,6000.0,6000.0,BANK_TRANSFER,SUCCESS,KAFKA_STREAM
+c9a646d3-9c61-4cc9-bc55-e4d6f8f5379b,2026-11-21T05:55:00Z,STD-2024-105,Dewi Lestari,Sains Data Terapan,STALL-02,Dapur Mbak Sri,Ayam Penyet Sambal Ijo,FOOD,1,20000.0,20000.0,QRIS,SUCCESS,REST_API
+TXN-20261121-00107,2026-11-21T06:00:15Z,STD-2024-112,Farhan Hakim,Teknik Informatika,STALL-05,Gorengan Renyah,Bakwan Jagung,SNACK,5,1500.0,7500.0,CASH,SUCCESS,CSV_BATCH
+TXN-20261121-00108,2026-11-21T06:05:45Z,STD-2024-140,Intan Permata,Teknik Elektro,STALL-03,Kantin Barokah,Jus Alpukat,BEVERAGE,2,10000.0,99999.0,KTM_PAY,SUCCESS,REST_API
+TXN-20261121-00109,2026-11-21T06:10:00Z,STD-2024-180,Eko Prasetyo,Teknik Telekomunikasi,STALL-01,Warung Soto Lamongan,Soto Daging Sapi,FOOD,1,22000.0,22000.0,QRIS,SUCCESS,CSV_BATCH
+TXN-20261121-00110,2026-11-21T06:15:30Z,STD-2024-210,Putri Wulandari,Teknik Komputer,STALL-04,Pojok Kopi Kampus,Roti Bakar Cokelat,SNACK,2,12000.0,24000.0,KTM_PAY,SUCCESS,REST_API

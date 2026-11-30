@@ -1,0 +1,86 @@
+name: CampusFlow CI/CD Pipeline
+
+"on":
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+env:
+  PIP_BREAK_SYSTEM_PACKAGES: "1"
+
+jobs:
+  lint-and-format:
+    name: Lint & Code Style Check (Ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Ruff
+        run: pip install ruff
+
+      - name: Run Ruff Linter
+        run: ruff check --no-cache . --config linters/ruff.toml
+
+      - name: Run Ruff Format Check
+        run: ruff format --no-cache --check . --config linters/ruff.toml
+
+  unit-tests:
+    name: Unit & Contract Tests (Pytest)
+    runs-on: ubuntu-latest
+    needs: lint-and-format
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Test Dependencies
+        run: pip install -r requirements-test.txt
+
+      - name: Run Pytest Test Suite
+        run: pytest tests/ -v --junitxml=test-results.xml
+
+  dag-validation:
+    name: Airflow DAG Integrity & Security Check
+    runs-on: ubuntu-latest
+    needs: unit-tests
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate DAG Syntax & Cycle Detection
+        run: python scripts/validate_dags.py --dag-dir "3. Orchestration & Monitoring/dags"
+
+  verify-deployment:
+    name: Airflow GitDagBundle Deployment Verification
+    runs-on: ubuntu-latest
+    needs: dag-validation
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify Airflow Deployment Sync
+        run: python scripts/verify_deployment.py --commit-sha "${{ gitea.sha || github.sha }}" --airflow-url "http://airflow-api-server:8080" --timeout 180 --poll-interval 5

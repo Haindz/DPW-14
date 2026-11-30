@@ -1,0 +1,41 @@
+{
+  "status": "success",
+  "generated_at": "2026-11-21T13:45:00Z",
+  "total_records": 2,
+  "data": [
+    {
+      "transaction_id": "TXN-20261121-00201",
+      "timestamp": "2026-11-21T07:00:00Z",
+      "student_id": "STD-2024-301",
+      "student_name": "Bayu Pratama",
+      "campus_major": "Sains Data Terapan",
+      "canteen_stall_id": "STALL-01",
+      "canteen_stall_name": "Warung Soto Lamongan",
+      "item_name": "Soto Ayam Komplit",
+      "item_category": "FOOD",
+      "quantity": 1,
+      "unit_price": 18000.0,
+      "total_amount": 18000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "REST_API"
+    },
+    {
+      "transaction_id": "TXN-20261121-00202",
+      "timestamp": "2026-11-21T07:05:00Z",
+      "student_id": "STD-2024-302",
+      "student_name": "Nadia Putri",
+      "campus_major": "Teknik Informatika",
+      "canteen_stall_id": "STALL-02",
+      "canteen_stall_name": "Dapur Mbak Sri",
+      "item_name": "Nasi Goreng Spesial",
+      "item_category": "FOOD",
+      "quantity": 2,
+      "unit_price": 16000.0,
+      "total_amount": 32000.0,
+      "payment_method": "KTM_PAY",
+      "payment_status": "SUCCESS",
+      "source_channel": "REST_API"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+# ==============================================================================
+# CampusFlow — Layer 4: CI/CD & Deployment
+# Phase 4.1 & 4.2: Gitea Server & act_runner Daemon Infrastructure
+# ==============================================================================
+
+name: 4cicd-and-deployment
+
+services:
+  # ----------------------------------------------------------------------------
+  # 1. Gitea Service (Self-hosted Git Server & Source of Truth for DAGs)
+  # ----------------------------------------------------------------------------
+  gitea:
+    image: gitea/gitea:1.22
+    container_name: gitea
+    restart: unless-stopped
+    environment:
+      USER_UID: 1000
+      USER_GID: 1000
+      GITEA__database__DB_TYPE: postgres
+      GITEA__database__HOST: ${POSTGRES_HOST:-postgres}:${POSTGRES_PORT:-5432}
+      GITEA__database__NAME: ${GITEA_DB_NAME:-gitea_db}
+      GITEA__database__USER: ${GITEA_DB_USER:-gitea_user}
+      GITEA__database__PASSWD: ${GITEA_DB_PASSWORD:?GITEA_DB_PASSWORD must be set in .env}
+      GITEA__database__SSL_MODE: disable
+      GITEA__server__ROOT_URL: ${GITEA_ROOT_URL:-http://localhost:3000/}
+      GITEA__server__HTTP_PORT: 3000
+      GITEA__server__SSH_PORT: 2222
+      GITEA__server__SSH_LISTEN_PORT: 22
+      GITEA__server__DOMAIN: localhost
+      GITEA__server__OFFLINE_MODE: "false"
+      GITEA__security__INSTALL_LOCK: "true"
+      GITEA__service__DISABLE_REGISTRATION: "true"
+      GITEA__service__REQUIRE_SIGNIN_VIEW: "false"
+      GITEA__actions__ENABLED: "true"
+      GITEA__repository__DEFAULT_BRANCH: main
+      GITEA__repository__ENABLE_REPO_UNIT_ACTIONS: "true"
+      GITEA__repository__DEFAULT_REPO_UNITS: repo.code,repo.releases,repo.issues,repo.pulls,repo.actions
+    ports:
+      - "3000:3000"
+      - "2222:22"
+    volumes:
+      - campusflow_gitea_data:/data
+    networks:
+      - gitops-network
+      - database-network
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f -s http://localhost:3000/api/healthz > /dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  # ----------------------------------------------------------------------------
+  # 2. Gitea act_runner Service (Execution Daemon for Container-based Workflows)
+  # ----------------------------------------------------------------------------
+  act_runner:
+    image: gitea/act_runner:0.2.11
+    container_name: act_runner
+    restart: unless-stopped
+    depends_on:
+      gitea:
+        condition: service_healthy
+    environment:
+      GITEA_INSTANCE_URL: http://gitea:3000
+      GITEA_RUNNER_NAME: campusflow-local-runner
+      GITEA_RUNNER_LABELS: ubuntu-latest:docker://catthehacker/ubuntu:act-latest,python-3.11:docker://python:3.11-slim
+      CONFIG_FILE: /config/config.yaml
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - campusflow_act_runner_data:/data
+      - ./runner/config.yaml:/config/config.yaml:ro
+    networks:
+      - gitops-network
+      - airflow-network
+
+volumes:
+  campusflow_gitea_data:
+    name: campusflow_gitea_data
+  campusflow_act_runner_data:
+    name: campusflow_act_runner_data
+
+networks:
+  gitops-network:
+    name: gitops-network
+    external: true
+  database-network:
+    name: database-network
+    external: true
+  airflow-network:
+    name: airflow-network
+    external: true

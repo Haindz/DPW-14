@@ -1,0 +1,78 @@
+# ==============================================================================
+# CampusFlow — Apache Airflow 3.4.0 Configuration Template
+# ==============================================================================
+# This template conforms to Apache Airflow 3.4.0 multi-service architecture.
+# Dynamic settings are injected via environment variables (AIRFLOW__<SECTION>__<KEY>).
+# ==============================================================================
+
+[core]
+dags_folder = /opt/airflow/dags
+plugins_folder = /opt/airflow/plugins
+executor = LocalExecutor
+load_examples = False
+dags_are_paused_at_creation = False
+default_timezone = utc
+parallelism = 32
+max_active_tasks_per_dag = 16
+max_active_runs_per_dag = 16
+fernet_key = ${AIRFLOW_FERNET_KEY}
+auth_manager = airflow.api_fastapi.auth.managers.simple.simple_auth_manager.SimpleAuthManager
+simple_auth_manager_users = ${AIRFLOW_ADMIN_USERNAME}:admin
+simple_auth_manager_all_admins = True
+simple_auth_manager_passwords_file = /opt/airflow/config/simple_auth_manager_passwords.json
+
+[database]
+sql_alchemy_conn = postgresql+psycopg2://${AIRFLOW_DB_USER}:${AIRFLOW_DB_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${AIRFLOW_DB_NAME}
+sql_alchemy_pool_size = 5
+sql_alchemy_max_overflow = 10
+sql_alchemy_pool_recycle = 1800
+sql_alchemy_pool_pre_ping = True
+
+[logging]
+base_log_folder = /opt/airflow/logs
+logging_level = INFO
+log_filename_template = dag_id={{ ti.dag_id }}/run_id={{ ti.run_id }}/task_id={{ ti.task_id }}/{% if ti.map_index >= 0 %}map_index={{ ti.map_index }}/{% endif %}attempt={{ try_number|default(ti.try_number) }}.log
+log_formatter_class = airflow.utils.log.timezone_aware.TimezoneAware
+colored_console_log = True
+
+[api]
+host = 0.0.0.0
+port = 8080
+workers = 1
+worker_timeout = 120
+server_type = uvicorn
+secret_key = ${AIRFLOW_SECRET_KEY}
+enable_swagger_ui = True
+
+[api_auth]
+jwt_secret = ${AIRFLOW_SECRET_KEY}
+jwt_expiration_time = 86400
+
+[scheduler]
+job_heartbeat_sec = 5
+scheduler_heartbeat_sec = 5
+parsing_cleanup_interval = 60
+catchup_by_default = False
+max_tis_per_query = 16
+
+[dag_processor]
+refresh_interval = 10
+min_file_process_interval = 10
+dag_file_processor_timeout = 50
+dag_bundle_config_list = [
+    {
+      "name": "campusflow_repo",
+      "classpath": "airflow.providers.git.bundles.git.GitDagBundle",
+      "kwargs": {
+        "git_conn_id": "conn_gitea_repo",
+        "repo_url": "http://gitea:3000/campusflow/campusflow-pipeline.git",
+        "tracking_ref": "main",
+        "refresh_interval": 10,
+        "subdir": "3. Orchestration & Monitoring/dags"
+      }
+    }
+  ]
+
+[triggerer]
+capacity = 1000
+job_heartbeat_sec = 5

@@ -1,0 +1,108 @@
+# ==============================================================================
+# CampusFlow — Layer 4: CI/CD & Deployment
+# Ruff Linter & Formatter Configuration (Task 4.3 / Phase 4.3)
+# Target Python Version: 3.11
+# ==============================================================================
+
+target-version = "py311"
+line-length = 120
+indent-width = 4
+
+# Files and directories to inspect / exclude
+exclude = [
+    ".git",
+    ".pytest_cache",
+    ".ruff_cache",
+    "__pycache__",
+    "build",
+    "dist",
+    "venv",
+    ".venv",
+    "dbt_campusflow/target",
+    "dbt_campusflow/logs",
+    "dbt_campusflow/dbt_packages",
+    "dbt_campusflow/dbt_modules",
+]
+
+[lint]
+# Enable rules:
+# E / W: pycodestyle (PEP 8 errors & warnings)
+# F: Pyflakes (unused imports, undefined names, logic bugs)
+# I: isort (import sorting)
+# B: flake8-bugbear (common bug patterns)
+# UP: pyupgrade (modern Python 3.11 idiom compliance)
+# C4: flake8-comprehensions
+# SIM: flake8-simplify
+select = [
+    "E",
+    "W",
+    "F",
+    "I",
+    "B",
+    "UP",
+    "C4",
+    "SIM",
+]
+
+ignore = [
+    "E501",  # Line too long (handled by formatter)
+    "B008",  # Do not perform function call in argument defaults (FastAPI/Pydantic/Airflow standard)
+    "B904",  # Within an `except` clause, raise exceptions with `from err`
+]
+
+# Allow fix for all enabled rules (when `--fix` is passed)
+fixable = ["ALL"]
+unfixable = []
+
+# Allow unused variables when underscore-prefixed.
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+[lint.isort]
+known-first-party = ["plugins", "scripts", "dags", "tests"]
+combine-as-imports = true
+
+[lint.per-file-ignores]
+"tests/*" = ["E402", "F401", "B011", "SIM117"]
+"3. Orchestration & Monitoring/plugins/*" = [
+    "E402",
+    "B006",
+    "SIM105",
+    "SIM108",
+    "UP035",
+    "UP006",
+    "UP017",
+    "UP015",
+    "UP042",
+    "UP007",
+    "UP045",
+    "F841",
+    "F401",
+    "I001",
+    "BLE001",
+    "B904",
+]
+"3. Orchestration & Monitoring/dags/*" = [
+    "E402",
+    "B006",
+    "SIM105",
+    "SIM108",
+    "UP035",
+    "UP006",
+    "UP017",
+    "UP015",
+    "F841",
+    "F401",
+    "I001",
+    "BLE001",
+    "B904",
+]
+
+[format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+exclude = [
+    "3. Orchestration & Monitoring/dags/*",
+    "3. Orchestration & Monitoring/plugins/*",
+]

@@ -1,0 +1,27 @@
+# ==============================================================================
+# CampusFlow — Custom Apache Airflow 3.4.0 Runtime Image (ADR-005 / Task 5.7)
+# Bundles runtime dependencies: confluent-kafka, dbt-core, dbt-postgres
+# ==============================================================================
+
+FROM apache/airflow:3.4.0
+
+USER root
+
+# Install system dependencies (git, curl)
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        git \
+        curl \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+USER airflow
+
+# Copy requirements and install python packages
+COPY requirements.txt /requirements.txt
+RUN pip install --no-cache-dir -r /requirements.txt
+
+# Install dbt-postgres via uv toolchain isolated environment
+RUN uv tool install --with dbt-postgres dbt-core --python 3.12
+
+ENV PATH="/home/airflow/.local/bin:${PATH}"

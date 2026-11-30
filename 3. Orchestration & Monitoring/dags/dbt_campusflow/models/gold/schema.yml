@@ -1,0 +1,160 @@
+version: 2
+
+models:
+  - name: dim_students
+    description: "Dimension table containing student profiles"
+    columns:
+      - name: student_key
+        description: "Surrogate key for student"
+        tests:
+          - unique
+          - not_null
+      - name: student_id
+        description: "Natural student business identifier"
+        tests:
+          - unique
+          - not_null
+      - name: student_name
+        tests:
+          - not_null
+      - name: campus_major
+        tests:
+          - not_null
+
+  - name: dim_canteen_stalls
+    description: "Dimension table containing canteen stall profiles"
+    columns:
+      - name: stall_key
+        description: "Surrogate key for canteen stall"
+        tests:
+          - unique
+          - not_null
+      - name: canteen_stall_id
+        description: "Natural stall business identifier"
+        tests:
+          - unique
+          - not_null
+      - name: canteen_stall_name
+        tests:
+          - not_null
+
+  - name: dim_payment_methods
+    description: "Dimension table containing payment methods"
+    columns:
+      - name: payment_method_key
+        description: "Surrogate key for payment method"
+        tests:
+          - unique
+          - not_null
+      - name: payment_method_code
+        description: "Natural payment method code"
+        tests:
+          - unique
+          - not_null
+      - name: payment_method_name
+        tests:
+          - not_null
+
+  - name: dim_date
+    description: "Dimension table containing calendar dates"
+    columns:
+      - name: date_key
+        description: "Date key in YYYYMMDD integer format"
+        tests:
+          - unique
+          - not_null
+      - name: full_date
+        tests:
+          - not_null
+      - name: is_weekend
+        tests:
+          - not_null
+
+  - name: fct_canteen_transactions
+    description: "Fact table recording all canteen sales transactions"
+    columns:
+      - name: transaction_key
+        description: "Surrogate key for transaction fact"
+        tests:
+          - unique
+          - not_null
+      - name: transaction_id
+        description: "Canonical transaction business identifier"
+        tests:
+          - unique
+          - not_null
+      - name: date_key
+        description: "Foreign key to dim_date"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      - name: student_key
+        description: "Foreign key to dim_students"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_students')
+              field: student_key
+      - name: stall_key
+        description: "Foreign key to dim_canteen_stalls"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_canteen_stalls')
+              field: stall_key
+      - name: payment_method_key
+        description: "Foreign key to dim_payment_methods"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_payment_methods')
+              field: payment_method_key
+      - name: item_category
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['FOOD', 'BEVERAGE', 'SNACK']
+      - name: quantity
+        tests:
+          - not_null
+      - name: unit_price
+        tests:
+          - not_null
+      - name: total_amount
+        tests:
+          - not_null
+      - name: payment_status
+        tests:
+          - not_null
+
+  - name: agg_daily_stall_revenue
+    description: "Aggregate summary table at grain of date and canteen stall"
+    columns:
+      - name: date_key
+        description: "Foreign key to dim_date"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      - name: stall_key
+        description: "Foreign key to dim_canteen_stalls"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_canteen_stalls')
+              field: stall_key
+      - name: total_orders
+        tests:
+          - not_null
+      - name: total_items_sold
+        tests:
+          - not_null
+      - name: gross_revenue
+        tests:
+          - not_null
+      - name: successful_revenue
+        tests:
+          - not_null

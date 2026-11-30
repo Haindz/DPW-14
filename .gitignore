@@ -1,0 +1,42 @@
+# ==============================================================================
+# CampusFlow — Root .gitignore
+# ==============================================================================
+
+# Environment files (CRITICAL SECURITY: Never commit secrets)
+.env
+.env.*
+*.env
+!.env.example
+
+# Antigravity task instructions & internal reports
+GravityTask/
+*.task.md
+Report-tmp.md
+
+# Backups & Temp files
+backup/
+*.bak
+*.tmp
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+venv/
+.venv/
+env/
+
+# Airflow & Service Logs
+logs/
+*.log
+
+# Docker & Volume temp
+volumes/
+data/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini

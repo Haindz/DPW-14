@@ -1,0 +1,41 @@
+
+@startuml
+title CampusFlow - End-to-End Data Pipeline DAG
+
+start
+
+:Initialize pipeline run;
+
+fork
+  :Extract batch data\nfrom REST API / CSV;
+fork again
+  :Consume streaming events\nfrom Kafka;
+end fork
+
+:Validate data contract;
+
+if (Data valid?) then (Yes)
+  :Write raw data;
+  :Run Spark transformations;
+  :Write Delta Lake tables;
+  :Execute dbt models;
+  :Run data quality checks;
+  :Publish pipeline metrics;
+
+  if (Quality passed?) then (Yes)
+    :Mark pipeline successful;
+  else (No)
+    :Record quality failure;
+    :Send webhook alert;
+    stop
+  endif
+
+else (No)
+  :Reject invalid data;
+  :Record validation failure;
+  :Send webhook alert;
+  stop
+endif
+
+stop
+@enduml

@@ -1,0 +1,25 @@
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select payment_status
+from "warehouse_db"."gold"."fct_canteen_transactions"
+where payment_status is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
