@@ -39,6 +39,11 @@ logs/
 # Docker & Volume temp
 volumes/
 data/
+!/1. Data Source & Ingestion/data/
+/1. Data Source & Ingestion/data/*
+!/1. Data Source & Ingestion/data/batch/
+/1. Data Source & Ingestion/data/batch/*
+!/1. Data Source & Ingestion/data/batch/canteen_transactions_seed.csv
 
 # OS metadata
 .DS_Store
