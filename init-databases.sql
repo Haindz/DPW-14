@@ -19,6 +19,10 @@ CREATE USER warehouse_user WITH ENCRYPTED PASSWORD 'warehouse_secret123';
 CREATE DATABASE warehouse_db OWNER warehouse_user;
 GRANT ALL PRIVILEGES ON DATABASE warehouse_db TO warehouse_user;
 
+-- 4. Isolated Experiment Data Warehouse Database (UAS Full-Stack Mode)
+CREATE DATABASE warehouse_exp_db OWNER warehouse_user;
+GRANT ALL PRIVILEGES ON DATABASE warehouse_exp_db TO warehouse_user;
+
 -- Grant schema privileges in target databases
 \c airflow_db
 GRANT ALL ON SCHEMA public TO airflow_user;
@@ -27,4 +31,7 @@ GRANT ALL ON SCHEMA public TO airflow_user;
 GRANT ALL ON SCHEMA public TO gitea_user;
 
 \c warehouse_db
+GRANT ALL ON SCHEMA public TO warehouse_user;
+
+\c warehouse_exp_db
 GRANT ALL ON SCHEMA public TO warehouse_user;

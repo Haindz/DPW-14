@@ -31,7 +31,11 @@
    - Bukti `group_execution_summary.json` pasca `--resume` (`run_04` `COMPLETED`, lainnya `SKIPPED_ALREADY_COMPLETED`)
    - Log verifikasi `warehouse_db = 238` baris & `recovery_log.md`
 9. **Common Failure Conditions:** Menjalankan `docker compose down -v` (TERLARANG), menjalankan `-Force` alih-alih `--resume`, atau tidak menyalakan Docker sebelum `-CheckDocker`.
-10. **Recovery Instruction:** Jika `--resume` gagal karena JSON korup di `run_04`, hapus seluruh folder `run_04/` saja di direktori terisolasi `work/` lalu jalankan kembali `--resume`. Jika container berhenti, jalankan `docker compose up -d --no-build`.
+10. **Recovery Instruction:** Jika `--resume` gagal karena JSON korup di `run_04`, hapus seluruh folder `run_04/` saja di direktori terisolasi `work/` lalu jalankan kembali `--resume`. Jika container berhenti, jalankan `docker compose up -d --no-build`. Jika pada mesin yang baru di-setup muncul `ERROR: relation "gold.fct_canteen_transactions" does not exist` saat mengecek `warehouse_db`, inisialisasi baseline resmi (`238` baris) & `warehouse_exp_db` tanpa menghapus volume:
+    ```powershell
+    Get-Content -Raw "init-warehouse-baseline.sql" | docker compose exec -T postgres psql -U postgres -v ON_ERROR_STOP=1
+    docker compose exec -T postgres psql -U warehouse_user -d warehouse_db -t -A -c "SELECT COUNT(*) FROM gold.fct_canteen_transactions;"
+    ```
 11. **Demonstration Questions:**
     - Mengapa `-Force` tidak dianjurkan saat melakukan recovery run yang terputus di tengah batch?
     - Apa perbedaan pemeriksaan pada `uas-preflight.ps1` biasa vs `-CheckDocker`?

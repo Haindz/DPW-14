@@ -15,12 +15,20 @@
    ```
    Pastikan `uas_locked_checksums.sha256` & Dataset A (`43b9293f...`) cocok `PASS`.
 5. **Pemeriksaan `dbt` Runtime:** Pastikan `dbt_runtime_status = READY` pada output preflight (bila `MISSING_DBT_RUNTIME`, jalankan recovery 1-baris `uv tool install --with dbt-postgres dbt-core --python 3.12` tanpa rebuild image).
-6. **Pemeriksaan `warehouse_exp_db`:** Pastikan `experiment_db_status = READY (warehouse_exp_db)` dan `warehouse_db` tetap baseline (`238` baris).
+6. **Pemeriksaan `warehouse_db` (`238` baris) & `warehouse_exp_db`:** Pastikan `experiment_db_status = READY (warehouse_exp_db)` dan `warehouse_db` berisi baseline resmi (`238` baris):
+   ```powershell
+   docker compose exec -T postgres psql -U warehouse_user -d warehouse_db -t -A -c "SELECT COUNT(*) FROM gold.fct_canteen_transactions;"
+   ```
+   *(Pada volume Postgres baru dari `git clone` terbaru, `init-databases.sql` + `init-warehouse-baseline.sql` berjalan otomatis. Jika volume lama Anda terlanjur kosong sehingga muncul `relation "gold.fct_canteen_transactions" does not exist` atau `MISSING_WAREHOUSE_EXP_DB`, inisialisasi ulang non-destruktif satu perintah — jalankan hanya jika tabel belum ada):*
+   ```powershell
+   Get-Content -Raw "init-warehouse-baseline.sql" | docker compose exec -T postgres psql -U postgres -v ON_ERROR_STOP=1
+   ```
 7. **Identifikasi Operator & Komputer (`M1..M4`):** Tetapkan slot `MemberId` (`M1..M4`) dan alias mesin non-sensitif (`-MachineId SIM-PC-01` atau otomatis `HOST-<hash>`). Verifikasi Dataset B identik terhadap SHA-256 ketua kelompok (`M1`).
 8. **Penanganan Kegagalan Preflight (Tanpa Rebuild Destruktif):**
    - Jika Python module kurang: verifikasi virtual environment aktif (`python -c "import pydantic, pytest, matplotlib"`).
    - Jika Docker mati: jalankan `docker compose up -d --no-build` (JANGAN `down -v`).
    - Jika `dbt` hilang: jalankan `docker compose exec -T airflow-scheduler uv tool install --with dbt-postgres dbt-core --python 3.12`.
+   - Jika `warehouse_db` (`gold.fct_canteen_transactions`) belum ada atau `warehouse_exp_db` belum tersedia di volume existing: jalankan restore non-destruktif `Get-Content -Raw "init-warehouse-baseline.sql" | docker compose exec -T postgres psql -U postgres -v ON_ERROR_STOP=1` (JANGAN `down -v`).
    - Jika checksum Dataset A / matrix gagal: kembalikan file terkunci dari salinan asli rilis dosen.
    - Jika spesifikasi komputer tidak mampu menjalankan Docker Full-Stack lokal setelah diagnosis di atas: catat `READY_WITH_LIMITATION`, selesaikan **seluruh slice Validation-Boundary + C01/C03/C04** di komputer tersebut, dan eskalasikan slice Full-Stack / demo ke komputer rekan sekelompok `M1..M4` atau sesi asistensi atas izin dosen.
 

@@ -63,6 +63,7 @@ services:
     volumes:
       - campusflow_postgres_data:/var/lib/postgresql/data
       - ./init-databases.sql:/docker-entrypoint-initdb.d/init-databases.sql:ro
+      - ./init-warehouse-baseline.sql:/docker-entrypoint-initdb.d/init-warehouse-baseline.sql:ro
     networks:
       database-network:
         aliases:
