@@ -8,7 +8,7 @@ with all_values as (
         item_category as value_field,
         count(*) as n_records
 
-    from "warehouse_db"."gold"."fct_canteen_transactions"
+    from "warehouse_exp_db"."gold"."fct_canteen_transactions"
     group by item_category
 
 )

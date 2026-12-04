@@ -1,0 +1,231 @@
+{
+  "experiment_id": "GRP-01-SCN-E2-COMP",
+  "group_id": "GRP-01",
+  "scenario_id": "SCN-E2-COMP",
+  "scenario_type": "instructor_standard",
+  "dataset_id": "DS-GRP-01",
+  "run_number": 1,
+  "seed": 2037936505,
+  "batch_id": "FS-BATCH-GRP-01-SCN-E2-COMP-R01",
+  "input_checksum_sha256": "a226166e40541375527253aafc3811c03259f3350c8d133c5a01a2f7e863f7dc",
+  "injected_payload_checksum_sha256": "227529c43522d54826fbbcf52cfb99442ce244a353b5d055f65e60538057a72f",
+  "fault_profile": {
+    "profile_id": "E2_COMPLETENESS",
+    "description": "E2 Completeness faults (missing field key, missing value, and record omission).",
+    "fault_rate": 0.15,
+    "dimension_weights": {
+      "E1": 0.0,
+      "E2": 1.0,
+      "E3": 0.0,
+      "E4": 0.0
+    },
+    "e1_types": [
+      "E1_SEMANTIC_PRICE_MISMATCH",
+      "E1_SEMANTIC_UNKNOWN_ITEM",
+      "E1_ARITHMETIC_TOTAL_MISMATCH",
+      "E1_OUT_OF_RANGE_QTY",
+      "E1_INVALID_ENUM"
+    ],
+    "e2_types": [
+      "E2_MISSING_FIELD",
+      "E2_MISSING_VALUE",
+      "E2_RECORD_OMISSION"
+    ],
+    "e3_types": [
+      "E3_STALL_NAME_MISMATCH",
+      "E3_STUDENT_MAJOR_MISMATCH",
+      "E3_MENU_STALL_MISMATCH",
+      "E3_DUPLICATE_CONFLICT"
+    ],
+    "e4_types": [
+      "E4_DELAYED_ARRIVAL",
+      "E4_FUTURE_EVENT_TIMESTAMP",
+      "E4_TXN_DATE_MISMATCH"
+    ],
+    "staleness_hours": 48,
+    "future_skew_hours": 24,
+    "max_staleness_seconds": 86400,
+    "batch_reference_time": "2026-11-22T20:00:00Z"
+  },
+  "execution_started_at": "2026-12-02T03:45:40Z",
+  "execution_completed_at": "2026-12-02T03:45:56Z",
+  "output_locations": {
+    "input_dataset": "experiments\\results\\GRP-01\\SCN-E0-BASE\\run_01\\injected_dataset.json",
+    "ground_truth_manifest": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack_pilot\\GRP-01\\SCN-E2-COMP\\run_01\\ground_truth_manifest.json",
+    "injected_dataset": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack_pilot\\GRP-01\\SCN-E2-COMP\\run_01\\injected_dataset.json",
+    "valid_output": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack_pilot\\GRP-01\\SCN-E2-COMP\\run_01\\valid_output.json",
+    "quarantine_output": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack_pilot\\GRP-01\\SCN-E2-COMP\\run_01\\quarantine_output.json",
+    "fullstack_pipeline_evidence": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack_pilot\\GRP-01\\SCN-E2-COMP\\run_01\\fullstack_pipeline_evidence.json",
+    "result_json": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack_pilot\\GRP-01\\SCN-E2-COMP\\run_01\\experiment_result.json",
+    "summary_csv": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack_pilot\\GRP-01\\experiment_summary.csv"
+  },
+  "input_records": 479,
+  "valid_records": 425,
+  "invalid_records": 54,
+  "quarantine_rate_percent": 11.2735,
+  "processing_duration_seconds": 13.277,
+  "per_record_latency_ms": 27.718163,
+  "event_timestamps": {
+    "min_event_ts": "2026-11-22T07:00:19Z",
+    "max_event_ts": "2026-11-22T19:59:27Z"
+  },
+  "timeliness_summary": {
+    "time_basis": "UTC (ISO-8601 Z)",
+    "time_basis_consistent": true,
+    "batch_reference_time": "2026-11-22T20:00:00Z",
+    "max_staleness_seconds": 86400,
+    "max_future_skew_seconds": 300,
+    "measurement_modes": [
+      "simulated_arrival_delay"
+    ],
+    "measured_records": 479,
+    "classification_counts": {
+      "on_time": 479,
+      "clock_skew_minor_negative": 0,
+      "future_event_violation": 0,
+      "simulated_delayed_arrival_violation": 0
+    },
+    "positive_delay_stats_seconds": {
+      "count": 479,
+      "min": 33.0,
+      "max": 46781.0,
+      "mean": 22467.756
+    },
+    "negative_lag_stats_seconds": {
+      "count": 0,
+      "min": null,
+      "max": null
+    },
+    "sla_breach_count": 0
+  },
+  "execution_status": {
+    "branch_decision": "INVALID",
+    "pipeline_status": "REJECTED",
+    "evaluation_valid": true,
+    "evaluation_errors": [],
+    "external_pipeline_logs": {
+      "execution_mode": "fullstack",
+      "live_fullstack_executed": true,
+      "airflow_dag_run_id": "fs_GRP-01_SCN-E2-COMP_r01_20261202T034541",
+      "airflow_state": "success",
+      "generation_seed": 202601,
+      "reference_time": "2026-11-22T20:00:00Z"
+    }
+  },
+  "ground_truth_comparison": {
+    "evaluation_valid": true,
+    "evaluation_errors": [],
+    "record_level_evaluation": {
+      "unit_of_analysis": "record_level_observed_input",
+      "evaluated_records_count": 479,
+      "observed_input_count": 479,
+      "conservation_valid": true,
+      "confusion_matrix": {
+        "true_positives": 54,
+        "false_positives": 0,
+        "true_negatives": 425,
+        "false_negatives": 0
+      },
+      "metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "accuracy": 1.0,
+        "specificity_tnr": 1.0,
+        "false_positive_rate": 0.0,
+        "detection_rate": 1.0,
+        "quarantine_rate_percent": 11.2735
+      },
+      "by_dimension": {
+        "E1": {
+          "total": 0,
+          "detected": 0,
+          "missed": 0
+        },
+        "E2": {
+          "total": 54,
+          "detected": 54,
+          "missed": 0
+        },
+        "E3": {
+          "total": 0,
+          "detected": 0,
+          "missed": 0
+        },
+        "E4": {
+          "total": 0,
+          "detected": 0,
+          "missed": 0
+        }
+      },
+      "missed_faults": [],
+      "false_rejections": []
+    },
+    "dataset_level_reconciliation": {
+      "unit_of_analysis": "dataset_level",
+      "reconciliation_method": "expected_vs_observed_transaction_id_set",
+      "expected_count": 500,
+      "observed_count": 479,
+      "omission_count": 21,
+      "completeness_rate": 0.958,
+      "omitted_transaction_ids": [
+        "TXN-20261122-39XSM",
+        "TXN-20261122-59U67",
+        "TXN-20261122-KJSIF",
+        "TXN-20261122-8N0IN",
+        "TXN-20261122-PBM57",
+        "TXN-20261122-NLJSK",
+        "TXN-20261122-8H07A",
+        "TXN-20261122-I0ASB",
+        "TXN-20261122-YEHJS",
+        "TXN-20261122-FXO2Y",
+        "TXN-20261122-GANYT",
+        "TXN-20261122-0KGUX",
+        "TXN-20261122-Z09KB",
+        "TXN-20261122-QF5IO",
+        "TXN-20261122-YUHDW",
+        "TXN-20261122-MW3PB",
+        "TXN-20261122-VU606",
+        "TXN-20261122-OQX01",
+        "TXN-20261122-O0PD3",
+        "TXN-20261122-2VN70",
+        "TXN-20261122-43SYY"
+      ],
+      "unaccounted_missing_ids": [],
+      "expected_present_ids_count": 479
+    }
+  },
+  "dataset_level_reconciliation": {
+    "unit_of_analysis": "dataset_level",
+    "reconciliation_method": "expected_vs_observed_transaction_id_set",
+    "expected_count": 500,
+    "observed_count": 479,
+    "omission_count": 21,
+    "completeness_rate": 0.958,
+    "omitted_transaction_ids": [
+      "TXN-20261122-39XSM",
+      "TXN-20261122-59U67",
+      "TXN-20261122-KJSIF",
+      "TXN-20261122-8N0IN",
+      "TXN-20261122-PBM57",
+      "TXN-20261122-NLJSK",
+      "TXN-20261122-8H07A",
+      "TXN-20261122-I0ASB",
+      "TXN-20261122-YEHJS",
+      "TXN-20261122-FXO2Y",
+      "TXN-20261122-GANYT",
+      "TXN-20261122-0KGUX",
+      "TXN-20261122-Z09KB",
+      "TXN-20261122-QF5IO",
+      "TXN-20261122-YUHDW",
+      "TXN-20261122-MW3PB",
+      "TXN-20261122-VU606",
+      "TXN-20261122-OQX01",
+      "TXN-20261122-O0PD3",
+      "TXN-20261122-2VN70",
+      "TXN-20261122-43SYY"
+    ],
+    "unaccounted_missing_ids": [],
+    "expected_present_ids_count": 479
+  }
+}

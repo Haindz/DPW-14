@@ -1,0 +1,19 @@
+{
+  "group_id": null,
+  "dataset_id": null,
+  "generation_timestamp": null,
+  "generator_name": "1. Data Source & Ingestion/scripts/generate_csv.py",
+  "generator_version": "canonical-v2-seeded",
+  "generation_seed": null,
+  "record_count": null,
+  "unique_transaction_ids": null,
+  "source_channels": [],
+  "generation_parameters": {
+    "date": null,
+    "records": null,
+    "seed": null
+  },
+  "raw_file_sha256": null,
+  "canonical_records_sha256": null,
+  "reproducibility_status": null
+}

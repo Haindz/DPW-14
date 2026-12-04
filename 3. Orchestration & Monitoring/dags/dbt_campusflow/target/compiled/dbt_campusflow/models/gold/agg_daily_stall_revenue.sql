@@ -1,7 +1,7 @@
 
 
 with fct as (
-    select * from "warehouse_db"."gold"."fct_canteen_transactions"
+    select * from "warehouse_exp_db"."gold"."fct_canteen_transactions"
 )
 
 select

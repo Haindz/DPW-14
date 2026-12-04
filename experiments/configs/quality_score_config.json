@@ -1,0 +1,95 @@
+{
+  "config_version": "1.0.0-pending",
+  "formula_version": "peixoto2025-v1",
+  "effective_date": "2026-12-01",
+  "approval_status": "PENDING_LECTURER_APPROVAL",
+  "source_paper": {
+    "citation": "Peixoto, T.; Oliveira, O.; Costa e Silva, E.; Oliveira, B.; Ribeiro, F. A Data Quality Pipeline for Industrial Environments: Architecture and Implementation. Computers 2025, 14, 241.",
+    "doi": "10.3390/computers14070241",
+    "local_pdf": "Jurnal/A Data Quality Pipeline for Industrial Environments - Architecture and Implementation.pdf"
+  },
+  "equation_references": {
+    "accuracy_metric": "Eq. (1), p. 5 (with Hampel normalization bounds p. 12)",
+    "content_completeness_metric": "Eq. (2), p. 5",
+    "temporal_completeness_metric": "Eq. (3), p. 5",
+    "consistency_metric": "Eq. (4), p. 5",
+    "timeliness_metric": "Eq. (5), p. 6",
+    "qsd": "Eq. (6), p. 6",
+    "wqs": "Eq. (7), p. 7",
+    "lwqs": "Eq. (8), p. 7 (exponential decay f_k = exp(-(j - k - 1) / beta), p. 7)"
+  },
+  "approved_parameters": {
+    "weights": {
+      "status": "PENDING_LECTURER_APPROVAL",
+      "global_weights": {
+        "w_a": null,
+        "w_c": null
+      },
+      "source_weights": {
+        "w_a_sources": null,
+        "w_c_sources": null
+      },
+      "four_dimension_weights": null,
+      "note": "No lecturer-approved weight configuration exists in uas_locked_matrix.json yet. Paper case-study weights (0.7 / 0.3) are NOT auto-promoted."
+    },
+    "historical_window_m": {
+      "status": "PENDING_LECTURER_APPROVAL",
+      "value": null
+    },
+    "decay_parameter_beta": {
+      "status": "PENDING_LECTURER_APPROVAL",
+      "value": null
+    },
+    "qsd_initialization": {
+      "status": "AUDITED_FORMULA_RULE",
+      "j_eq_1_value": 1.0,
+      "j_gt_1_formula": "WQS_j - LWQS_j",
+      "equation": "Eq. (6), p. 6"
+    },
+    "temporal_source": {
+      "status": "NOT_AVAILABLE_REPEATABILITY_DESIGN",
+      "reason": "The 5 repetitions (run_01..run_05) per scenario are randomized fault-injection repeatability trials on a static Dataset B date, not chronologically ordered historical time blocks."
+    }
+  },
+  "paper_case_study_reference_unapproved": {
+    "usage_policy": "REFERENCE_ONLY_NEVER_AUTO_APPLY",
+    "dimensions_in_wqs_lwqs": [
+      "accuracy",
+      "completeness"
+    ],
+    "w_a": 0.7,
+    "w_c": 0.3,
+    "historical_window_m": 10,
+    "decay_parameter_beta": 5.0,
+    "source_weights_rule": "1 / n_s uniform across active sensors/sources (p. 16)"
+  },
+  "dimension_mapping": {
+    "accuracy": {
+      "campusflow_source": "ground_truth_comparison / semantic reference reconciliation (NOT classifier confusion-matrix accuracy)",
+      "mapping_type": "ADAPTATION_PENDING_LECTURER_DECISION",
+      "pending_decision": "Define exact numerator a_j^s / n_j^s on discrete transactional records (raw input fault-free rate vs post-quarantine valid output purity)."
+    },
+    "completeness": {
+      "campusflow_source": "dataset_level_reconciliation.observed_count / expected_count (Eq. 3) and non_missing_rows / expected_count (Eq. 7 c_j^s / e_j^s)",
+      "mapping_type": "DIRECT"
+    },
+    "consistency": {
+      "campusflow_source": "record_level_evaluation.by_dimension.E3",
+      "mapping_type": "DIAGNOSTIC_SEPARATE_FROM_EQ7_WQS"
+    },
+    "timeliness": {
+      "campusflow_source": "timeliness_summary.sla_breach_count & positive_delay_stats_seconds",
+      "mapping_type": "DIAGNOSTIC_SEPARATE_FROM_EQ7_WQS"
+    },
+    "excluded_classifier_metrics": [
+      "precision",
+      "recall",
+      "f1_score",
+      "accuracy (confusion_matrix)",
+      "specificity_tnr",
+      "false_positive_rate",
+      "detection_rate",
+      "quarantine_rate_percent"
+    ]
+  }
+}

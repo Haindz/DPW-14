@@ -13,13 +13,13 @@
 
 with child as (
     select date_key as from_field
-    from "warehouse_db"."gold"."agg_daily_stall_revenue"
+    from "warehouse_exp_db"."gold"."agg_daily_stall_revenue"
     where date_key is not null
 ),
 
 parent as (
     select date_key as to_field
-    from "warehouse_db"."gold"."dim_date"
+    from "warehouse_exp_db"."gold"."dim_date"
 )
 
 select

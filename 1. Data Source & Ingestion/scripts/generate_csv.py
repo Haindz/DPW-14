@@ -76,7 +76,9 @@ def validate_records(records_value: str) -> int:
         )
 
 
-def generate_csv_file(records: int, date_str: str, output_path: str) -> int:
+from typing import Optional
+
+def generate_csv_file(records: int, date_str: str, output_path: str, seed: Optional[int] = None) -> int:
     """
     Generate synthetic transactions and write to CSV according to canonical schema.
     Applies double quoting to any text containing spaces or commas.
@@ -90,6 +92,7 @@ def generate_csv_file(records: int, date_str: str, output_path: str) -> int:
         count=records,
         date_str=date_str,
         source_channel=SourceChannelEnum.CSV_BATCH,
+        seed=seed,
     )
 
     with open(out_file, mode="w", newline="", encoding="utf-8") as f:
@@ -143,6 +146,12 @@ def main():
         default="data/batch/canteen_transactions_seed.csv",
         help="Target output CSV file path",
     )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="Optional deterministic random seed for reproducible generation",
+    )
 
     try:
         args = parser.parse_args()
@@ -154,8 +163,10 @@ def main():
             records=args.records,
             date_str=args.date,
             output_path=args.output,
+            seed=args.seed,
         )
-        print(f"[SUCCESS] Generated {count} transactions for date {args.date} -> {args.output}")
+        seed_info = f" (seed={args.seed})" if args.seed is not None else ""
+        print(f"[SUCCESS] Generated {count} transactions for date {args.date}{seed_info} -> {args.output}")
         sys.exit(0)
     except Exception as exc:
         print(f"[ERROR] Failed to generate CSV: {exc}", file=sys.stderr)

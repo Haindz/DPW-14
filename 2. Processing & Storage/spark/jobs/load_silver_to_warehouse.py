@@ -5,8 +5,10 @@ Phase 2.5: PySpark Job — Load Silver Delta Table to PostgreSQL Warehouse Stagi
 Reads canonical Delta Silver table and performs idempotent upsert into staging.stg_canteen_transactions.
 """
 
-import sys
 import argparse
+import re
+import sys
+import uuid
 
 
 def parse_args():
@@ -54,6 +56,17 @@ def parse_args():
         type=str,
         default="warehouse_secret123",
         help="PostgreSQL user password",
+    )
+    parser.add_argument(
+        "--temp-suffix",
+        type=str,
+        default="",
+        help="Optional batch suffix for unique PostgreSQL temp staging table",
+    )
+    parser.add_argument(
+        "--reset-staging",
+        action="store_true",
+        help="Truncate target staging table before upsert (disallowed on warehouse_db)",
     )
     return parser.parse_args()
 
@@ -117,9 +130,14 @@ def load_silver_to_staging(args):
 
     clean_df = silver_df.select(*select_exprs)
 
-    # 3. Write via JDBC to staging temporary table
+    # 3. Write via JDBC to unique batch-scoped staging temporary table
     jdbc_url = f"jdbc:postgresql://{args.db_host}:{args.db_port}/{args.db_name}"
-    temp_table = "staging.stg_canteen_transactions_tmp"
+    raw_suffix = args.temp_suffix or uuid.uuid4().hex[:8]
+    safe_suffix = re.sub(r"[^a-zA-Z0-9_]", "_", raw_suffix)[:40]
+    temp_table = f"staging.stg_tmp_{safe_suffix}"
+
+    if args.reset_staging and args.db_name == "warehouse_db":
+        raise RuntimeError("Safety guard: refusing --reset-staging on protected production warehouse_db")
 
     print(f"\n[2/4] Writing {source_row_count} records to temporary staging table '{temp_table}' via JDBC...")
     clean_df.write.format("jdbc") \
@@ -133,9 +151,12 @@ def load_silver_to_staging(args):
 
     print(f"[3/4] Successfully staged data into '{temp_table}'. Executing idempotent UPSERT into '{args.target_table}'...")
 
-    # 4. Perform atomic UPSERT using PostgreSQL Driver in JVM
+    # 4. Perform atomic UPSERT using PostgreSQL Driver in JVM (already registered by Spark JDBC write)
     conn = spark._jvm.java.sql.DriverManager.getConnection(jdbc_url, args.db_user, args.db_password)
     stmt = conn.createStatement()
+    if args.reset_staging:
+        stmt.execute(f"TRUNCATE TABLE {args.target_table};")
+        print(f"Truncated isolated experiment staging table {args.target_table} in {args.db_name}.")
 
     # Query target row count before
     rs_before = stmt.executeQuery(f"SELECT COUNT(*) FROM {args.target_table}")

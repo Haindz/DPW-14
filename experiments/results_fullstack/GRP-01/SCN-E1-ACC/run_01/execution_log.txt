@@ -1,0 +1,7 @@
+[2026-12-02T04:08:46Z] START FULLSTACK group=GRP-01 scenario=SCN-E1-ACC run=1 batch_id=FS-BATCH-GRP-01-SCN-E1-ACC-R01
+  dataset_id=DS-GRP-01 canon_sha256=a226166e40541375527253aafc3811c03259f3350c8d133c5a01a2f7e863f7dc
+  fault_seed=4054240050 reference_time=2026-11-22T20:00:00Z
+  uploaded_input_minio=s3://campusflow/experiments/fullstack/GRP-01/SCN-E1-ACC/run_01/input/FS-BATCH-GRP-01-SCN-E1-ACC-R01_input.json records=500
+  airflow_dag_run_id=fs_GRP-01_SCN-E1-ACC_r01_20261202T040846 state=success duration_sec=155.594
+  branch=VALID valid=451 quar=49 stg_batch=415 gold=415 conservation=True
+[2026-12-02T04:11:24Z] END COMPLETED

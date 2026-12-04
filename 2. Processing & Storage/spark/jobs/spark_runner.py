@@ -83,6 +83,12 @@ class SparkRunnerHandler(BaseHTTPRequestHandler):
 
         batch_id = payload.get("batch_id")
         input_path = payload.get("input_path")
+        bronze_path = payload.get("bronze_path") or "s3a://campusflow/delta/bronze_canteen_transactions"
+        silver_path = payload.get("silver_path") or "s3a://campusflow/delta/silver_canteen_transactions"
+        target_table = payload.get("target_table") or "staging.stg_canteen_transactions"
+        db_host = payload.get("db_host") or POSTGRES_HOST
+        db_name = payload.get("db_name") or "warehouse_db"
+        reset_staging = bool(payload.get("reset_staging", False))
 
         if not batch_id or not input_path:
             self._send_json(400, {
@@ -90,7 +96,16 @@ class SparkRunnerHandler(BaseHTTPRequestHandler):
             })
             return
 
-        logger.info("Received execution request for batch_id=%s, input=%s", batch_id, input_path)
+        if reset_staging and db_name == "warehouse_db":
+            self._send_json(400, {
+                "error": "Refusing reset_staging=true against production database 'warehouse_db'",
+            })
+            return
+
+        logger.info(
+            "Received execution request for batch_id=%s, input=%s, bronze=%s, silver=%s, db=%s",
+            batch_id, input_path, bronze_path, silver_path, db_name,
+        )
 
         steps_executed = []
 
@@ -103,12 +118,13 @@ class SparkRunnerHandler(BaseHTTPRequestHandler):
             "/opt/spark/jobs/ingest_to_bronze.py",
             "--input", input_path,
             "--batch-id", batch_id,
+            "--output-path", bronze_path,
         ]
         rc_bronze, out_bronze = run_spark_command(bronze_cmd)
         steps_executed.append({
             "step": "ingest_to_bronze",
             "returncode": rc_bronze,
-            "output_tail": "\n".join(out_bronze.strip().splitlines()[-15:]) if out_bronze else "",
+            "output_tail": "\n".join(out_bronze.strip().splitlines()[-25:]) if out_bronze else "",
         })
         if rc_bronze != 0:
             logger.error("Bronze ingestion failed:\n%s", out_bronze)
@@ -128,12 +144,14 @@ class SparkRunnerHandler(BaseHTTPRequestHandler):
             "/opt/spark/bin/spark-submit",
             "--master", SPARK_MASTER_URL,
             "/opt/spark/jobs/transform_to_silver.py",
+            "--bronze-path", bronze_path,
+            "--silver-path", silver_path,
         ]
         rc_silver, out_silver = run_spark_command(silver_cmd)
         steps_executed.append({
             "step": "transform_to_silver",
             "returncode": rc_silver,
-            "output_tail": "\n".join(out_silver.strip().splitlines()[-15:]) if out_silver else "",
+            "output_tail": "\n".join(out_silver.strip().splitlines()[-25:]) if out_silver else "",
         })
         if rc_silver != 0:
             logger.error("Silver transformation failed:\n%s", out_silver)
@@ -154,13 +172,19 @@ class SparkRunnerHandler(BaseHTTPRequestHandler):
             "--master", SPARK_MASTER_URL,
             "--packages", "io.delta:delta-spark_2.12:3.1.0,org.apache.hadoop:hadoop-aws:3.3.4,org.postgresql:postgresql:42.6.0",
             "/opt/spark/jobs/load_silver_to_warehouse.py",
-            "--db-host", POSTGRES_HOST,
+            "--silver-path", silver_path,
+            "--target-table", target_table,
+            "--db-host", db_host,
+            "--db-name", db_name,
+            "--temp-suffix", batch_id,
         ]
+        if reset_staging:
+            warehouse_cmd.append("--reset-staging")
         rc_wh, out_wh = run_spark_command(warehouse_cmd)
         steps_executed.append({
             "step": "load_silver_to_warehouse",
             "returncode": rc_wh,
-            "output_tail": "\n".join(out_wh.strip().splitlines()[-15:]) if out_wh else "",
+            "output_tail": "\n".join(out_wh.strip().splitlines()[-25:]) if out_wh else "",
         })
         if rc_wh != 0:
             logger.error("Load to warehouse failed:\n%s", out_wh)
@@ -177,6 +201,10 @@ class SparkRunnerHandler(BaseHTTPRequestHandler):
         self._send_json(200, {
             "status": "SUCCESS",
             "batch_id": batch_id,
+            "bronze_path": bronze_path,
+            "silver_path": silver_path,
+            "db_name": db_name,
+            "target_table": target_table,
             "message": "PySpark Bronze, Silver, and Warehouse loader jobs completed successfully.",
             "steps": steps_executed,
         })

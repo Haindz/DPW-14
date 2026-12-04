@@ -13,6 +13,10 @@ GravityTask/
 *.task.md
 Report-tmp.md
 
+# Instructor / Lecturer materials (bagian dosen)
+UAS-DATA-QUALITY/instructor-pack/
+UAS-DATA-QUALITY/INSTRUCTOR-RUNBOOK.md
+
 # Backups & Temp files
 backup/
 *.bak

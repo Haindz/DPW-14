@@ -1,0 +1,39 @@
+{
+  "M1": {
+    "validation": {
+      "SCN-E0-BASE": [1, 2, 3, 4, 5],
+      "SCN-E1-ACC": [1, 2]
+    },
+    "fullstack": {
+      "SCN-E0-BASE": [1],
+      "SCN-E1-ACC": [1]
+    }
+  },
+  "M2": {
+    "validation": {
+      "SCN-E1-ACC": [3, 4, 5],
+      "SCN-E2-COMP": [1, 2, 3]
+    },
+    "fullstack": {
+      "SCN-E2-COMP": [1]
+    }
+  },
+  "M3": {
+    "validation": {
+      "SCN-E2-COMP": [4, 5],
+      "SCN-E3-CONS": [1, 2, 3, 4]
+    },
+    "fullstack": {
+      "SCN-E3-CONS": [1]
+    }
+  },
+  "M4": {
+    "validation": {
+      "SCN-E3-CONS": [5],
+      "SCN-E4-TIME": [1, 2, 3, 4, 5]
+    },
+    "fullstack": {
+      "SCN-E4-TIME": [1]
+    }
+  }
+}

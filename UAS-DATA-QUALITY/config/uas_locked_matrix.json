@@ -1,0 +1,105 @@
+{
+  "lock_version": "1.0",
+  "read_only": true,
+  "project": "dpw-p14-campusflow",
+  "source_matrix_reference": "experiments/configs/experiment_matrix.json",
+  "source_matrix_sha256": "cf06ec774f41582a7cc9f186455bd1dd7b91741fc2bcf469f2a59f803a0f0f69",
+  "common_control_dataset": {
+    "dataset_id": "seed_csv_l1",
+    "path": "1. Data Source & Ingestion/data/batch/canteen_transactions_seed.csv",
+    "record_count": 500,
+    "raw_file_sha256": "4c76492c66757744f02203c9819d37344fbbd5baaec9af826461adf611828494",
+    "canonical_records_sha256": "43b9293f72c668c5e6b51eccd3e35520ab3b06c961517be7e4acaa650ecc3d54"
+  },
+  "allowed_groups": [
+    "GRP-01",
+    "GRP-02",
+    "GRP-03",
+    "GRP-04",
+    "GRP-05",
+    "GRP-06",
+    "GRP-07"
+  ],
+  "suggested_group_dates": {
+    "GRP-01": "2026-11-22",
+    "GRP-02": "2026-11-23",
+    "GRP-03": "2026-11-24",
+    "GRP-04": "2026-11-25",
+    "GRP-05": "2026-11-26",
+    "GRP-06": "2026-11-27",
+    "GRP-07": "2026-11-28"
+  },
+  "core_experiment_design": {
+    "conditions_count": 5,
+    "repetitions_per_condition": 5,
+    "core_runs_per_group": 25,
+    "total_core_runs_all_groups": 175,
+    "target_records_per_dataset": 500,
+    "base_seed": 2026,
+    "naming_rules": {
+      "experiment_id": "{group_id}-{scenario_id}",
+      "batch_id": "BATCH-{group_id}-{scenario_id}-R{run_number:02d}"
+    }
+  },
+  "scenarios": [
+    {
+      "code": "E0",
+      "scenario_id": "SCN-E0-BASE",
+      "scenario_type": "baseline",
+      "dimension": "Baseline",
+      "fault_profile_id": "CLEAN_BASELINE",
+      "fault_rate": 0.0,
+      "repetitions": 5,
+      "target_folder": "02-BASELINE",
+      "description": "Data transaksi normal tanpa fault injection."
+    },
+    {
+      "code": "E1",
+      "scenario_id": "SCN-E1-ACC",
+      "scenario_type": "instructor_standard",
+      "dimension": "Accuracy",
+      "fault_profile_id": "E1_ACCURACY",
+      "fault_rate": 0.15,
+      "repetitions": 5,
+      "target_folder": "03-ACCURACY",
+      "description": "Kesalahan nilai transaksi, harga katalog menu, item tidak dikenal, qty, dan enum."
+    },
+    {
+      "code": "E2",
+      "scenario_id": "SCN-E2-COMP",
+      "scenario_type": "instructor_standard",
+      "dimension": "Completeness",
+      "fault_profile_id": "E2_COMPLETENESS",
+      "fault_rate": 0.15,
+      "repetitions": 5,
+      "target_folder": "04-COMPLETENESS",
+      "description": "Missing field (key terhapus), missing value (null/kosong), dan record omission."
+    },
+    {
+      "code": "E3",
+      "scenario_id": "SCN-E3-CONS",
+      "scenario_type": "instructor_standard",
+      "dimension": "Consistency",
+      "fault_profile_id": "E3_CONSISTENCY",
+      "fault_rate": 0.15,
+      "repetitions": 5,
+      "target_folder": "05-CONSISTENCY",
+      "description": "Konflik relasional stan/mahasiswa/menu dan duplikasi transaction_id."
+    },
+    {
+      "code": "E4",
+      "scenario_id": "SCN-E4-TIME",
+      "scenario_type": "instructor_standard",
+      "dimension": "Timeliness",
+      "fault_profile_id": "E4_TIMELINESS",
+      "fault_rate": 0.15,
+      "repetitions": 5,
+      "target_folder": "06-TIMELINESS",
+      "description": "Simulated delayed arrival melewati SLA, future event timestamp, dan TXN date mismatch."
+    }
+  ],
+  "quality_score_status": {
+    "wqs_lwqs_qsd": "PENDING_TASK_8_4_3",
+    "note": "Bobot dimensi, historical window, dan exponential decay menunggu persetujuan dosen."
+  }
+}

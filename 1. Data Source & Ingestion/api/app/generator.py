@@ -122,53 +122,63 @@ PAYMENT_STATUSES = [
 PAYMENT_STATUS_WEIGHTS = [0.90, 0.05, 0.05]
 
 
-def generate_unique_transaction_id(date_str: str) -> str:
+def generate_unique_transaction_id(
+    date_str: str,
+    rng: Optional[random.Random] = None,
+    seen_ids: Optional[Set[str]] = None,
+) -> str:
     """
     Generate unique transaction ID adhering to pattern TXN-YYYYMMDD-XXXXX.
-    Guaranteed unique across current runtime.
+    Uses local RNG and seen-ID set when provided to guarantee full determinism
+    isolated from global random state.
     """
+    local_rng = rng if rng is not None else random
+    id_store = seen_ids if seen_ids is not None else _GLOBAL_TRANSACTION_IDS
     date_compact = date_str.replace("-", "")
     charset = string.ascii_uppercase + string.digits
     while True:
-        suffix = "".join(random.choices(charset, k=5))
+        suffix = "".join(local_rng.choices(charset, k=5))
         txn_id = f"TXN-{date_compact}-{suffix}"
-        if txn_id not in _GLOBAL_TRANSACTION_IDS:
-            _GLOBAL_TRANSACTION_IDS.add(txn_id)
+        if txn_id not in id_store:
+            id_store.add(txn_id)
             return txn_id
 
 
 def generate_single_transaction(
     date_str: Optional[str] = None,
     source_channel: SourceChannelEnum = SourceChannelEnum.REST_API,
+    rng: Optional[random.Random] = None,
+    seen_ids: Optional[Set[str]] = None,
 ) -> CanteenTransaction:
     """
     Generate a single synthetic transaction valid against CanteenTransaction contract.
     """
+    local_rng = rng if rng is not None else random
     if date_str is None:
         date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     # Time within normal canteen hours (07:00 to 19:59)
-    hour = random.randint(7, 19)
-    minute = random.randint(0, 59)
-    second = random.randint(0, 59)
+    hour = local_rng.randint(7, 19)
+    minute = local_rng.randint(0, 59)
+    second = local_rng.randint(0, 59)
     timestamp = f"{date_str}T{hour:02d}:{minute:02d}:{second:02d}Z"
 
     # Select random student
-    student = random.choice(STUDENTS)
+    student = local_rng.choice(STUDENTS)
 
     # Select random stall and menu
-    stall = random.choice(CANTEEN_STALLS)
-    menu_item = random.choice(stall["menus"])
+    stall = local_rng.choice(CANTEEN_STALLS)
+    menu_item = local_rng.choice(stall["menus"])
 
     # Quantity 1 - 5 (weighted towards 1 and 2)
-    quantity = random.choices([1, 2, 3, 4, 5], weights=[0.60, 0.25, 0.10, 0.03, 0.02])[0]
+    quantity = local_rng.choices([1, 2, 3, 4, 5], weights=[0.60, 0.25, 0.10, 0.03, 0.02])[0]
     unit_price = float(menu_item["unit_price"])
     total_amount = round(quantity * unit_price, 2)
 
-    payment_method = random.choices(PAYMENT_METHODS, weights=PAYMENT_METHOD_WEIGHTS)[0]
-    payment_status = random.choices(PAYMENT_STATUSES, weights=PAYMENT_STATUS_WEIGHTS)[0]
+    payment_method = local_rng.choices(PAYMENT_METHODS, weights=PAYMENT_METHOD_WEIGHTS)[0]
+    payment_status = local_rng.choices(PAYMENT_STATUSES, weights=PAYMENT_STATUS_WEIGHTS)[0]
 
-    txn_id = generate_unique_transaction_id(date_str)
+    txn_id = generate_unique_transaction_id(date_str, rng=local_rng, seen_ids=seen_ids)
 
     return CanteenTransaction(
         transaction_id=txn_id,
@@ -193,13 +203,23 @@ def generate_transactions(
     count: int = 50,
     date_str: Optional[str] = None,
     source_channel: SourceChannelEnum = SourceChannelEnum.REST_API,
+    seed: Optional[int] = None,
 ) -> List[CanteenTransaction]:
     """
     Generate a list of synthetic transactions.
+    When `seed` is provided, uses an isolated `random.Random(seed)` instance and
+    local uniqueness set for 100% deterministic, reproducible output.
     """
     if date_str is None:
         date_str = "2026-11-21"
+    local_rng: Optional[random.Random] = random.Random(seed) if seed is not None else None
+    local_seen: Optional[Set[str]] = set() if seed is not None else None
     return [
-        generate_single_transaction(date_str=date_str, source_channel=source_channel)
+        generate_single_transaction(
+            date_str=date_str,
+            source_channel=source_channel,
+            rng=local_rng,
+            seen_ids=local_seen,
+        )
         for _ in range(count)
     ]

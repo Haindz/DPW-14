@@ -100,6 +100,8 @@ Tunggu sekitar 60–90 detik hingga seluruh container menyelesaikan inisialisasi
 - **Database Gitea (`gitea_db`):** User: `gitea_user` | Password: `gitea_secret123`
 - **Database Warehouse Analitik (`warehouse_db`):** User: `warehouse_user` | Password: `warehouse_secret123`
 
+> **Inisialisasi Otomatis Database:** Seluruh user, role, dan database internal di atas diinisialisasi secara otomatis melalui [init-databases.sql](file:///D:/Development/DPW/Pertemuan%2014/init-databases.sql) pada volume baru, serta dilindungi mekanisme *self-healing bootstrap* pada service `airflow-init` untuk memastikan kompatibilitas penuh saat cold-boot.
+
 ---
 
 ## 🧪 5. Panduan Verifikasi & Testing Infrastruktur

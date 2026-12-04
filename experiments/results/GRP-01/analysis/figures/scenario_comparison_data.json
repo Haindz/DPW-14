@@ -1,0 +1,361 @@
+{
+  "chart_metadata": {
+    "chart_id": "scenario_comparison",
+    "group_id": "GRP-01",
+    "title": "Scenario Comparison (Observed Data Quality vs Validator Performance)",
+    "generated_from_valid_runs_only": true,
+    "undefined_policy": "omitted_never_zero"
+  },
+  "rows": [
+    {
+      "group_id": "GRP-01",
+      "panel": "data_quality_dimensions",
+      "scenario_id": "SCN-E0-BASE",
+      "scenario_code": "E0",
+      "metric": "completeness_rate",
+      "mean": 1.0,
+      "std": 0.0,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "data_quality_dimensions",
+      "scenario_id": "SCN-E1-ACC",
+      "scenario_code": "E1",
+      "metric": "completeness_rate",
+      "mean": 1.0,
+      "std": 0.0,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "data_quality_dimensions",
+      "scenario_id": "SCN-E2-COMP",
+      "scenario_code": "E2",
+      "metric": "completeness_rate",
+      "mean": 0.9512,
+      "std": 0.006419,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "data_quality_dimensions",
+      "scenario_id": "SCN-E3-CONS",
+      "scenario_code": "E3",
+      "metric": "completeness_rate",
+      "mean": 1.0,
+      "std": 0.0,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "data_quality_dimensions",
+      "scenario_id": "SCN-E4-TIME",
+      "scenario_code": "E4",
+      "metric": "completeness_rate",
+      "mean": 1.0,
+      "std": 0.0,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "data_quality_dimensions",
+      "scenario_id": "SCN-E0-BASE",
+      "scenario_code": "E0",
+      "metric": "content_completeness_ratio",
+      "mean": 1.0,
+      "std": 0.0,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "data_quality_dimensions",
+      "scenario_id": "SCN-E1-ACC",
+      "scenario_code": "E1",
+      "metric": "content_completeness_ratio",
+      "mean": 1.0,
+      "std": 0.0,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "data_quality_dimensions",
+      "scenario_id": "SCN-E2-COMP",
+      "scenario_code": "E2",
+      "metric": "content_completeness_ratio",
+      "mean": 0.89364,
+      "std": 0.006045,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "data_quality_dimensions",
+      "scenario_id": "SCN-E3-CONS",
+      "scenario_code": "E3",
+      "metric": "content_completeness_ratio",
+      "mean": 1.0,
+      "std": 0.0,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "data_quality_dimensions",
+      "scenario_id": "SCN-E4-TIME",
+      "scenario_code": "E4",
+      "metric": "content_completeness_ratio",
+      "mean": 1.0,
+      "std": 0.0,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "data_quality_dimensions",
+      "scenario_id": "SCN-E0-BASE",
+      "scenario_code": "E0",
+      "metric": "post_quarantine_purity",
+      "mean": 1.0,
+      "std": 0.0,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "data_quality_dimensions",
+      "scenario_id": "SCN-E1-ACC",
+      "scenario_code": "E1",
+      "metric": "post_quarantine_purity",
+      "mean": 0.933705,
+      "std": 0.007578,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "data_quality_dimensions",
+      "scenario_id": "SCN-E2-COMP",
+      "scenario_code": "E2",
+      "metric": "post_quarantine_purity",
+      "mean": 1.0,
+      "std": 0.0,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "data_quality_dimensions",
+      "scenario_id": "SCN-E3-CONS",
+      "scenario_code": "E3",
+      "metric": "post_quarantine_purity",
+      "mean": 0.85,
+      "std": 0.0,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "data_quality_dimensions",
+      "scenario_id": "SCN-E4-TIME",
+      "scenario_code": "E4",
+      "metric": "post_quarantine_purity",
+      "mean": 0.85,
+      "std": 0.0,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "validator_performance",
+      "scenario_id": "SCN-E0-BASE",
+      "scenario_code": "E0",
+      "metric": "precision",
+      "mean": null,
+      "std": null,
+      "count": 0
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "validator_performance",
+      "scenario_id": "SCN-E1-ACC",
+      "scenario_code": "E1",
+      "metric": "precision",
+      "mean": 1.0,
+      "std": 0.0,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "validator_performance",
+      "scenario_id": "SCN-E2-COMP",
+      "scenario_code": "E2",
+      "metric": "precision",
+      "mean": 1.0,
+      "std": 0.0,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "validator_performance",
+      "scenario_id": "SCN-E3-CONS",
+      "scenario_code": "E3",
+      "metric": "precision",
+      "mean": null,
+      "std": null,
+      "count": 0
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "validator_performance",
+      "scenario_id": "SCN-E4-TIME",
+      "scenario_code": "E4",
+      "metric": "precision",
+      "mean": null,
+      "std": null,
+      "count": 0
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "validator_performance",
+      "scenario_id": "SCN-E0-BASE",
+      "scenario_code": "E0",
+      "metric": "recall",
+      "mean": null,
+      "std": null,
+      "count": 0
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "validator_performance",
+      "scenario_id": "SCN-E1-ACC",
+      "scenario_code": "E1",
+      "metric": "recall",
+      "mean": 0.59732,
+      "std": 0.049355,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "validator_performance",
+      "scenario_id": "SCN-E2-COMP",
+      "scenario_code": "E2",
+      "metric": "recall",
+      "mean": 1.0,
+      "std": 0.0,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "validator_performance",
+      "scenario_id": "SCN-E3-CONS",
+      "scenario_code": "E3",
+      "metric": "recall",
+      "mean": 0.0,
+      "std": 0.0,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "validator_performance",
+      "scenario_id": "SCN-E4-TIME",
+      "scenario_code": "E4",
+      "metric": "recall",
+      "mean": 0.0,
+      "std": 0.0,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "validator_performance",
+      "scenario_id": "SCN-E0-BASE",
+      "scenario_code": "E0",
+      "metric": "f1_score",
+      "mean": null,
+      "std": null,
+      "count": 0
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "validator_performance",
+      "scenario_id": "SCN-E1-ACC",
+      "scenario_code": "E1",
+      "metric": "f1_score",
+      "mean": 0.74692,
+      "std": 0.039028,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "validator_performance",
+      "scenario_id": "SCN-E2-COMP",
+      "scenario_code": "E2",
+      "metric": "f1_score",
+      "mean": 1.0,
+      "std": 0.0,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "validator_performance",
+      "scenario_id": "SCN-E3-CONS",
+      "scenario_code": "E3",
+      "metric": "f1_score",
+      "mean": null,
+      "std": null,
+      "count": 0
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "validator_performance",
+      "scenario_id": "SCN-E4-TIME",
+      "scenario_code": "E4",
+      "metric": "f1_score",
+      "mean": null,
+      "std": null,
+      "count": 0
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "validator_performance",
+      "scenario_id": "SCN-E0-BASE",
+      "scenario_code": "E0",
+      "metric": "confusion_matrix_accuracy",
+      "mean": 1.0,
+      "std": 0.0,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "validator_performance",
+      "scenario_id": "SCN-E1-ACC",
+      "scenario_code": "E1",
+      "metric": "confusion_matrix_accuracy",
+      "mean": 0.9396,
+      "std": 0.007403,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "validator_performance",
+      "scenario_id": "SCN-E2-COMP",
+      "scenario_code": "E2",
+      "metric": "confusion_matrix_accuracy",
+      "mean": 1.0,
+      "std": 0.0,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "validator_performance",
+      "scenario_id": "SCN-E3-CONS",
+      "scenario_code": "E3",
+      "metric": "confusion_matrix_accuracy",
+      "mean": 0.85,
+      "std": 0.0,
+      "count": 5
+    },
+    {
+      "group_id": "GRP-01",
+      "panel": "validator_performance",
+      "scenario_id": "SCN-E4-TIME",
+      "scenario_code": "E4",
+      "metric": "confusion_matrix_accuracy",
+      "mean": 0.85,
+      "std": 0.0,
+      "count": 5
+    }
+  ]
+}

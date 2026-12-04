@@ -1,7 +1,7 @@
 
 
 with source as (
-    select distinct transaction_date from "warehouse_db"."staging"."stg_transactions"
+    select distinct transaction_date from "warehouse_exp_db"."staging"."stg_transactions"
 )
 
 select
@@ -14,5 +14,3 @@ select
     extract(year from transaction_date)::int as year,
     case when extract(isodow from transaction_date) in (6, 7) then true else false end as is_weekend
 from source
-
-where to_char(transaction_date, 'YYYYMMDD')::int not in (select date_key from "warehouse_db"."gold"."dim_date")

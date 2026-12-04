@@ -1,0 +1,219 @@
+{
+  "group_id": "GRP-01",
+  "dataset_id": "DS-GRP-01",
+  "dataset_path": "experiments\\results\\GRP-01\\SCN-E0-BASE\\run_01\\injected_dataset.json",
+  "dataset_canonical_sha256_before": "a226166e40541375527253aafc3811c03259f3350c8d133c5a01a2f7e863f7dc",
+  "dataset_canonical_sha256_after": "a226166e40541375527253aafc3811c03259f3350c8d133c5a01a2f7e863f7dc",
+  "dataset_immutability_verified": true,
+  "production_warehouse_db_before": {
+    "db_name": "warehouse_db",
+    "staging_total_rows": 238,
+    "staging_batch_rows": null,
+    "gold_fct_rows": 238,
+    "gold_distinct_txn_ids": 238,
+    "gold_agg_rows": 5
+  },
+  "production_warehouse_db_after": {
+    "db_name": "warehouse_db",
+    "staging_total_rows": 238,
+    "staging_batch_rows": null,
+    "gold_fct_rows": 238,
+    "gold_distinct_txn_ids": 238,
+    "gold_agg_rows": 5
+  },
+  "production_db_untouched": true,
+  "generation_seed": 202601,
+  "reference_time": "2026-11-22T20:00:00Z",
+  "execution_mode": "fullstack",
+  "namespace_prefix": "experiments/fullstack",
+  "planned_runs": 25,
+  "completed_runs": 25,
+  "failed_runs_count": 0,
+  "failed_runs": [],
+  "overall_status": "COMPLETED",
+  "runs": [
+    {
+      "scenario_id": "SCN-E0-BASE",
+      "run_number": 1,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E0-BASE-R01",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E0-BASE\\run_01"
+    },
+    {
+      "scenario_id": "SCN-E0-BASE",
+      "run_number": 2,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E0-BASE-R02",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E0-BASE\\run_02"
+    },
+    {
+      "scenario_id": "SCN-E0-BASE",
+      "run_number": 3,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E0-BASE-R03",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E0-BASE\\run_03"
+    },
+    {
+      "scenario_id": "SCN-E0-BASE",
+      "run_number": 4,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E0-BASE-R04",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E0-BASE\\run_04"
+    },
+    {
+      "scenario_id": "SCN-E0-BASE",
+      "run_number": 5,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E0-BASE-R05",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E0-BASE\\run_05"
+    },
+    {
+      "scenario_id": "SCN-E1-ACC",
+      "run_number": 1,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E1-ACC-R01",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E1-ACC\\run_01"
+    },
+    {
+      "scenario_id": "SCN-E1-ACC",
+      "run_number": 2,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E1-ACC-R02",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E1-ACC\\run_02"
+    },
+    {
+      "scenario_id": "SCN-E1-ACC",
+      "run_number": 3,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E1-ACC-R03",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E1-ACC\\run_03"
+    },
+    {
+      "scenario_id": "SCN-E1-ACC",
+      "run_number": 4,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E1-ACC-R04",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E1-ACC\\run_04"
+    },
+    {
+      "scenario_id": "SCN-E1-ACC",
+      "run_number": 5,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E1-ACC-R05",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E1-ACC\\run_05"
+    },
+    {
+      "scenario_id": "SCN-E2-COMP",
+      "run_number": 1,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E2-COMP-R01",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E2-COMP\\run_01"
+    },
+    {
+      "scenario_id": "SCN-E2-COMP",
+      "run_number": 2,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E2-COMP-R02",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E2-COMP\\run_02"
+    },
+    {
+      "scenario_id": "SCN-E2-COMP",
+      "run_number": 3,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E2-COMP-R03",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E2-COMP\\run_03"
+    },
+    {
+      "scenario_id": "SCN-E2-COMP",
+      "run_number": 4,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E2-COMP-R04",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E2-COMP\\run_04"
+    },
+    {
+      "scenario_id": "SCN-E2-COMP",
+      "run_number": 5,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E2-COMP-R05",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E2-COMP\\run_05"
+    },
+    {
+      "scenario_id": "SCN-E3-CONS",
+      "run_number": 1,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E3-CONS-R01",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E3-CONS\\run_01"
+    },
+    {
+      "scenario_id": "SCN-E3-CONS",
+      "run_number": 2,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E3-CONS-R02",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E3-CONS\\run_02"
+    },
+    {
+      "scenario_id": "SCN-E3-CONS",
+      "run_number": 3,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E3-CONS-R03",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E3-CONS\\run_03"
+    },
+    {
+      "scenario_id": "SCN-E3-CONS",
+      "run_number": 4,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E3-CONS-R04",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E3-CONS\\run_04"
+    },
+    {
+      "scenario_id": "SCN-E3-CONS",
+      "run_number": 5,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E3-CONS-R05",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E3-CONS\\run_05"
+    },
+    {
+      "scenario_id": "SCN-E4-TIME",
+      "run_number": 1,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E4-TIME-R01",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E4-TIME\\run_01"
+    },
+    {
+      "scenario_id": "SCN-E4-TIME",
+      "run_number": 2,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E4-TIME-R02",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E4-TIME\\run_02"
+    },
+    {
+      "scenario_id": "SCN-E4-TIME",
+      "run_number": 3,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E4-TIME-R03",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E4-TIME\\run_03"
+    },
+    {
+      "scenario_id": "SCN-E4-TIME",
+      "run_number": 4,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E4-TIME-R04",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E4-TIME\\run_04"
+    },
+    {
+      "scenario_id": "SCN-E4-TIME",
+      "run_number": 5,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E4-TIME-R05",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\SCN-E4-TIME\\run_05"
+    }
+  ],
+  "export_files": {
+    "experiment_results_json": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\experiment_results.json",
+    "experiment_summary_csv": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\experiment_summary.csv",
+    "fullstack_run_summary_json": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\fullstack_run_summary.json",
+    "fullstack_run_summary_csv": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\fullstack_run_summary.csv",
+    "fullstack_comparison_csv": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\fullstack_comparison.csv"
+  },
+  "sha256_manifest": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack\\GRP-01\\fullstack_artifacts.sha256"
+}

@@ -1,0 +1,30 @@
+{
+  "experiment_id": "GRP-01-SCN-E1-ACC",
+  "group_id": "GRP-01",
+  "dataset_id": "DS-GRP-01",
+  "dataset_checksum": "a226166e40541375527253aafc3811c03259f3350c8d133c5a01a2f7e863f7dc",
+  "dataset_raw_sha256": "4112107be8671b0e2e4e1abaf5d27a635e764405a92ae7081463ec3bb7609637",
+  "scenario_id": "SCN-E1-ACC",
+  "run_number": 2,
+  "generation_seed": 202601,
+  "fault_injection_seed": 67243314,
+  "reference_time": "2026-11-22T20:00:00Z",
+  "reference_time_basis": "derived_from_dataset_date(2026-11-22T20:00:00Z)",
+  "start_time": "2026-12-01T09:23:38Z",
+  "end_time": "2026-12-01T09:23:38Z",
+  "execution_status": "COMPLETED",
+  "input_record_count": 500,
+  "valid_record_count": 460,
+  "quarantine_record_count": 40,
+  "conservation_valid": true,
+  "evaluation_valid": true,
+  "output_paths": {
+    "run_manifest": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results\\GRP-01\\SCN-E1-ACC\\run_02\\run_manifest.json",
+    "ground_truth_manifest": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results\\GRP-01\\SCN-E1-ACC\\run_02\\ground_truth_manifest.json",
+    "injected_dataset": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results\\GRP-01\\SCN-E1-ACC\\run_02\\injected_dataset.json",
+    "valid_output": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results\\GRP-01\\SCN-E1-ACC\\run_02\\valid_output.json",
+    "quarantine_output": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results\\GRP-01\\SCN-E1-ACC\\run_02\\quarantine_output.json",
+    "experiment_result": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results\\GRP-01\\SCN-E1-ACC\\run_02\\experiment_result.json",
+    "execution_log": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results\\GRP-01\\SCN-E1-ACC\\run_02\\execution_log.txt"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "matrix_version": "1.1",
+  "project": "dpw-p14-campusflow",
+  "base_seed": 2026,
+  "default_repetitions": 5,
+  "supported_groups": [
+    "GRP-01",
+    "GRP-02",
+    "GRP-03",
+    "GRP-04",
+    "GRP-05",
+    "GRP-06",
+    "GRP-07"
+  ],
+  "baseline": [
+    {
+      "scenario_id": "SCN-E0-BASE",
+      "scenario_type": "baseline",
+      "description": "E0 Clean baseline execution reusing 500-record seed CSV with 0% fault injection.",
+      "dataset_id": "seed_csv_l1",
+      "target_volume": 500,
+      "fault_profile_id": "CLEAN_BASELINE",
+      "channels": ["CSV_BATCH"],
+      "repetitions": 5
+    }
+  ],
+  "instructor_standard": [
+    {
+      "scenario_id": "SCN-E1-ACC",
+      "scenario_type": "instructor_standard",
+      "description": "Core E1 Accuracy test: 15% semantic price/item + arithmetic/range/enum faults.",
+      "dataset_id": "seed_csv_l1",
+      "target_volume": 500,
+      "fault_profile_id": "E1_ACCURACY",
+      "channels": ["CSV_BATCH"],
+      "repetitions": 5
+    },
+    {
+      "scenario_id": "SCN-E2-COMP",
+      "scenario_type": "instructor_standard",
+      "description": "Core E2 Completeness test: 15% missing field key, missing value, and record omission.",
+      "dataset_id": "seed_csv_l1",
+      "target_volume": 500,
+      "fault_profile_id": "E2_COMPLETENESS",
+      "channels": ["CSV_BATCH"],
+      "repetitions": 5
+    },
+    {
+      "scenario_id": "SCN-E3-CONS",
+      "scenario_type": "instructor_standard",
+      "description": "Core E3 Consistency test: 15% relational mismatches and clean-donor duplicate conflicts.",
+      "dataset_id": "seed_csv_l1",
+      "target_volume": 500,
+      "fault_profile_id": "E3_CONSISTENCY",
+      "channels": ["CSV_BATCH"],
+      "repetitions": 5
+    },
+    {
+      "scenario_id": "SCN-E4-TIME",
+      "scenario_type": "instructor_standard",
+      "description": "Core E4 Timeliness test: 15% simulated delayed arrival lag > SLA, future timestamp, and TXN date mismatch.",
+      "dataset_id": "seed_csv_l1",
+      "target_volume": 500,
+      "fault_profile_id": "E4_TIMELINESS",
+      "channels": ["CSV_BATCH"],
+      "repetitions": 5
+    }
+  ],
+  "instructor_combined": [
+    {
+      "scenario_id": "SCN-MIX-E1E4",
+      "scenario_type": "instructor_combined",
+      "description": "Extended combined E1-E4 scenario: 20% balanced fault injection across all 4 dimensions.",
+      "dataset_id": "seed_csv_l1",
+      "target_volume": 500,
+      "fault_profile_id": "MIXED_E1_E4",
+      "channels": ["CSV_BATCH"],
+      "repetitions": 5
+    }
+  ],
+  "student_variations": [
+    {
+      "scenario_id": "SCN-VAR-LOW-RATE",
+      "scenario_type": "student_variation",
+      "description": "Student variation: sub-threshold 5% mixed fault rate (tests quarantine routing while passing 10% batch gate).",
+      "dataset_id": "acceptance_csv_l1",
+      "target_volume": 500,
+      "fault_profile_id": "MIXED_E1_E4",
+      "fault_rate_override": 0.05,
+      "channels": ["CSV_BATCH", "REST_API"],
+      "repetitions": 5
+    },
+    {
+      "scenario_id": "SCN-VAR-HIGH-RATE",
+      "scenario_type": "student_variation",
+      "description": "Student variation: high-stress 30% mixed fault rate across multi-channel input.",
+      "dataset_id": "acceptance_csv_l1",
+      "target_volume": 500,
+      "fault_profile_id": "MIXED_E1_E4",
+      "fault_rate_override": 0.30,
+      "channels": ["CSV_BATCH", "REST_API", "KAFKA_STREAM"],
+      "repetitions": 5
+    },
+    {
+      "scenario_id": "SCN-VAR-PERF-1K",
+      "scenario_type": "student_variation",
+      "description": "Student performance variation: 1,000 clean records combining seed + acceptance CSVs.",
+      "dataset_id": "seed_plus_acceptance_1000",
+      "target_volume": 1000,
+      "fault_profile_id": "CLEAN_BASELINE",
+      "channels": ["CSV_BATCH", "REST_API", "KAFKA_STREAM"],
+      "repetitions": 5
+    }
+  ]
+}

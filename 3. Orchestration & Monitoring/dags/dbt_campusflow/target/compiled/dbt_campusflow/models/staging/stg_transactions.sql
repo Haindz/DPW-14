@@ -1,7 +1,7 @@
 
 
 with source as (
-    select * from "warehouse_db"."staging"."stg_canteen_transactions"
+    select * from "warehouse_exp_db"."staging"."stg_canteen_transactions"
 ),
 
 staged as (

@@ -15,7 +15,7 @@ select
     date_key as unique_field,
     count(*) as n_records
 
-from "warehouse_db"."gold"."dim_date"
+from "warehouse_exp_db"."gold"."dim_date"
 where date_key is not null
 group by date_key
 having count(*) > 1

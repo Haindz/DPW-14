@@ -31,6 +31,7 @@ x-airflow-common: &airflow-common
     AIRFLOW_ADMIN_USERNAME: ${AIRFLOW_ADMIN_USERNAME:-admin}
     AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:-admin}
     AIRFLOW__DAG_PROCESSOR__DAG_BUNDLE_CONFIG_LIST: ${AIRFLOW__DAG_PROCESSOR__DAG_BUNDLE_CONFIG_LIST}
+    AIRFLOW_CONN_CONN_GITEA_REPO: ${AIRFLOW_CONN_CONN_GITEA_REPO:-git://campusflow_admin:CfAdmin%232026!Secured_k9X@gitea:3000/campusflow/campusflow-pipeline.git}
   volumes:
     - ./3. Orchestration & Monitoring/dags:/opt/airflow/dags
     - ./3. Orchestration & Monitoring/plugins:/opt/airflow/plugins
@@ -61,6 +62,7 @@ services:
       - "5432:5432"
     volumes:
       - campusflow_postgres_data:/var/lib/postgresql/data
+      - ./init-databases.sql:/docker-entrypoint-initdb.d/init-databases.sql:ro
     networks:
       database-network:
         aliases:
@@ -276,16 +278,124 @@ services:
     container_name: airflow-init
     restart: "no"
     entrypoint: /bin/bash
+    environment:
+      <<: *airflow-common-env
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+      POSTGRES_HOST: ${POSTGRES_HOST:-postgres}
+      POSTGRES_PORT: ${POSTGRES_PORT:-5432}
+      AIRFLOW_DB_NAME: ${AIRFLOW_DB_NAME:-airflow_db}
+      AIRFLOW_DB_USER: ${AIRFLOW_DB_USER:-airflow_user}
+      AIRFLOW_DB_PASSWORD: ${AIRFLOW_DB_PASSWORD:?AIRFLOW_DB_PASSWORD must be set in .env}
+      GITEA_ADMIN_USER: ${GITEA_ADMIN_USER:-campusflow_admin}
+      GITEA_ADMIN_PASSWORD: ${GITEA_ADMIN_PASSWORD:-CfAdmin#2026!Secured_k9X}
     command:
       - -c
       - |
         set -e
-        echo "Checking database connectivity..."
+        echo "============================================================"
+        echo "CampusFlow Airflow Bootstrap & Database Migration"
+        echo "============================================================"
+
+        echo "[1/5] Waiting for PostgreSQL and verifying Airflow database..."
+        python3 - << 'EOF'
+        import time, os, sys
+        import psycopg2
+        from psycopg2.extensions import ISOLATION_LEVEL_AUTOCOMMIT
+
+        pg_host = os.environ.get('POSTGRES_HOST', 'postgres')
+        pg_port = int(os.environ.get('POSTGRES_PORT', '5432'))
+        pg_user = os.environ.get('POSTGRES_USER', 'postgres')
+        pg_pass = os.environ.get('POSTGRES_PASSWORD', '')
+        target_db = os.environ.get('AIRFLOW_DB_NAME', 'airflow_db')
+        target_user = os.environ.get('AIRFLOW_DB_USER', 'airflow_user')
+        target_pass = os.environ.get('AIRFLOW_DB_PASSWORD', '')
+
+        print(f"Connecting to PostgreSQL at {pg_host}:{pg_port} as user '{pg_user}'...")
+        conn = None
+        for attempt in range(1, 31):
+            try:
+                conn = psycopg2.connect(
+                    host=pg_host, port=pg_port, user=pg_user, password=pg_pass, dbname='postgres', connect_timeout=3
+                )
+                conn.set_isolation_level(ISOLATION_LEVEL_AUTOCOMMIT)
+                print(f"Connected to PostgreSQL successfully on attempt {attempt}.")
+                break
+            except Exception as e:
+                print(f"PostgreSQL not ready yet (attempt {attempt}/30): {e}")
+                time.sleep(2)
+
+        if not conn:
+            print("ERROR: Could not connect to PostgreSQL after 30 attempts!")
+            sys.exit(1)
+
+        cur = conn.cursor()
+
+        # Check and create target user if missing
+        cur.execute("SELECT 1 FROM pg_roles WHERE rolname = %s", (target_user,))
+        if not cur.fetchone():
+            print(f"Role '{target_user}' does not exist. Creating...")
+            cur.execute(f"CREATE ROLE {target_user} WITH LOGIN PASSWORD %s", (target_pass,))
+            print(f"Role '{target_user}' created successfully.")
+        else:
+            print(f"Role '{target_user}' already exists.")
+
+        # Check and create target database if missing
+        cur.execute("SELECT 1 FROM pg_database WHERE datname = %s", (target_db,))
+        if not cur.fetchone():
+            print(f"Database '{target_db}' does not exist. Creating owned by '{target_user}'...")
+            cur.execute(f"CREATE DATABASE {target_db} OWNER {target_user}")
+            print(f"Database '{target_db}' created successfully.")
+        else:
+            print(f"Database '{target_db}' already exists.")
+
+        cur.close()
+        conn.close()
+
+        # Ensure schema permissions
+        try:
+            target_conn = psycopg2.connect(
+                host=pg_host, port=pg_port, user=pg_user, password=pg_pass, dbname=target_db
+            )
+            target_conn.set_isolation_level(ISOLATION_LEVEL_AUTOCOMMIT)
+            tcur = target_conn.cursor()
+            tcur.execute(f"GRANT ALL ON SCHEMA public TO {target_user}")
+            tcur.close()
+            target_conn.close()
+            print(f"Granted schema privileges on {target_db}.public to '{target_user}'.")
+        except Exception as e:
+            print(f"Schema privilege notice: {e}")
+
+        print("PostgreSQL readiness and Airflow database verification completed.")
+        EOF
+
+        echo "[2/5] Verifying database connectivity via Airflow CLI..."
         airflow db check
-        echo "Running database migration..."
+
+        echo "[3/5] Executing Airflow database migrations..."
         airflow db migrate
-        echo "Provisioning SimpleAuthManager credentials..."
-        python3 -c "import json, os; p = '/opt/airflow/config/simple_auth_manager_passwords.json'; u = os.environ.get('AIRFLOW_ADMIN_USERNAME', 'admin'); pw = os.environ.get('AIRFLOW_ADMIN_PASSWORD', 'admin'); open(p, 'w').write(json.dumps({u: pw})); os.chmod(p, 0o664)"
+
+        echo "[4/5] Provisioning SimpleAuthManager credentials..."
+        python3 - << 'EOF'
+        import json, os
+        p = '/opt/airflow/config/simple_auth_manager_passwords.json'
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        u = os.environ.get('AIRFLOW_ADMIN_USERNAME', 'admin')
+        pw = os.environ.get('AIRFLOW_ADMIN_PASSWORD', 'admin')
+        with open(p, 'w') as f:
+            json.dump({u: pw}, f)
+        os.chmod(p, 0o664)
+        print(f"Credentials provisioned at {p} for user '{u}'.")
+        EOF
+
+        echo "[5/5] Registering Gitea Git repository connection in Airflow..."
+        airflow connections add 'conn_gitea_repo' \
+          --conn-type 'git' \
+          --conn-host 'http://gitea:3000/campusflow/campusflow-pipeline.git' \
+          --conn-login "${GITEA_ADMIN_USER:-campusflow_admin}" \
+          --conn-password "${GITEA_ADMIN_PASSWORD:-CfAdmin#2026!Secured_k9X}" 2>/dev/null || \
+          echo "Connection conn_gitea_repo already registered."
+
         echo "Airflow initialization completed successfully!"
     depends_on:
       postgres:
@@ -294,7 +404,7 @@ services:
       resources:
         limits:
           cpus: "1.0"
-          memory: 512M
+          memory: 1024M
 
   airflow-api-server:
     <<: *airflow-common
@@ -349,6 +459,8 @@ services:
     depends_on:
       airflow-init:
         condition: service_completed_successfully
+      gitea:
+        condition: service_healthy
     healthcheck:
       test: ["CMD-SHELL", "airflow jobs check --job-type DagProcessorJob --local || exit 1"]
       interval: 10s

@@ -1,37 +1,29 @@
 
-      -- back compat for old kwarg name
+      
+  
+    
+
+  create  table "warehouse_exp_db"."gold"."agg_daily_stall_revenue__dbt_tmp"
   
   
-        
-            
-                
-                
-            
-                
-                
-            
-        
+    as
+  
+  (
     
 
-    
+with fct as (
+    select * from "warehouse_exp_db"."gold"."fct_canteen_transactions"
+)
 
-    merge into "warehouse_db"."gold"."agg_daily_stall_revenue" as DBT_INTERNAL_DEST
-        using "agg_daily_stall_revenue__dbt_tmp034649981863" as DBT_INTERNAL_SOURCE
-        on (
-                    DBT_INTERNAL_SOURCE.date_key = DBT_INTERNAL_DEST.date_key
-                ) and (
-                    DBT_INTERNAL_SOURCE.stall_key = DBT_INTERNAL_DEST.stall_key
-                )
-
-    
-    when matched then update set
-        "date_key" = DBT_INTERNAL_SOURCE."date_key","stall_key" = DBT_INTERNAL_SOURCE."stall_key","total_orders" = DBT_INTERNAL_SOURCE."total_orders","total_items_sold" = DBT_INTERNAL_SOURCE."total_items_sold","gross_revenue" = DBT_INTERNAL_SOURCE."gross_revenue","successful_revenue" = DBT_INTERNAL_SOURCE."successful_revenue"
-    
-
-    when not matched then insert
-        ("date_key", "stall_key", "total_orders", "total_items_sold", "gross_revenue", "successful_revenue")
-    values
-        ("date_key", "stall_key", "total_orders", "total_items_sold", "gross_revenue", "successful_revenue")
-
-
+select
+    date_key,
+    stall_key,
+    count(distinct transaction_id)::int as total_orders,
+    sum(quantity)::int as total_items_sold,
+    sum(total_amount)::numeric(15, 2) as gross_revenue,
+    coalesce(sum(case when payment_status = 'SUCCESS' then total_amount else 0 end), 0)::numeric(15, 2) as successful_revenue
+from fct
+group by date_key, stall_key
+  );
+  
   

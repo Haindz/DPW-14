@@ -1,0 +1,6 @@
+group_id,scenario_id,local_runs,fullstack_runs,local_valid_records_mean,fullstack_valid_records_mean,local_recall_mean,fullstack_recall_mean,local_completeness_mean,fullstack_completeness_mean,detection_identical,local_duration_sec_mean,fullstack_airflow_duration_sec_mean,fullstack_gold_rows_mean,fullstack_branches
+GRP-01,SCN-E0-BASE,5,1,500.0,500.0,N/A,N/A,1.0,1.0,True,0.0041,149.877,462.0,VALID
+GRP-01,SCN-E1-ACC,5,1,455.2,451.0,0.5973,0.6533,1.0,1.0,False,0.0043,138.192,415.0,VALID
+GRP-01,SCN-E2-COMP,5,1,425.0,425.0,1.0,1.0,0.9512,0.958,False,0.004,13.277,0.0,INVALID
+GRP-01,SCN-E3-CONS,5,1,500.0,500.0,0.0,0.0,1.0,1.0,True,0.0044,152.677,443.0,VALID
+GRP-01,SCN-E4-TIME,5,1,500.0,500.0,0.0,0.0,1.0,1.0,True,0.0042,157.21,462.0,VALID

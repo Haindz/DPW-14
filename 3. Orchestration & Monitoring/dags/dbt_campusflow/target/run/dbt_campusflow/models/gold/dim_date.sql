@@ -1,30 +1,31 @@
 
-      -- back compat for old kwarg name
+      
+  
+    
+
+  create  table "warehouse_exp_db"."gold"."dim_date__dbt_tmp"
   
   
-        
-            
-            
-            
-            
-        
+    as
+  
+  (
     
 
-    
+with source as (
+    select distinct transaction_date from "warehouse_exp_db"."staging"."stg_transactions"
+)
 
-    merge into "warehouse_db"."gold"."dim_date" as DBT_INTERNAL_DEST
-        using "dim_date__dbt_tmp034643510644" as DBT_INTERNAL_SOURCE
-        on ((DBT_INTERNAL_SOURCE.date_key = DBT_INTERNAL_DEST.date_key))
+select
+    to_char(transaction_date, 'YYYYMMDD')::int as date_key,
+    transaction_date as full_date,
+    extract(isodow from transaction_date)::int as day_of_week,
+    trim(to_char(transaction_date, 'Day')) as day_name,
+    extract(month from transaction_date)::int as month,
+    trim(to_char(transaction_date, 'Month')) as month_name,
+    extract(year from transaction_date)::int as year,
+    case when extract(isodow from transaction_date) in (6, 7) then true else false end as is_weekend
+from source
 
-    
-    when matched then update set
-        "date_key" = DBT_INTERNAL_SOURCE."date_key","full_date" = DBT_INTERNAL_SOURCE."full_date","day_of_week" = DBT_INTERNAL_SOURCE."day_of_week","month" = DBT_INTERNAL_SOURCE."month","year" = DBT_INTERNAL_SOURCE."year","is_weekend" = DBT_INTERNAL_SOURCE."is_weekend","day_name" = DBT_INTERNAL_SOURCE."day_name","month_name" = DBT_INTERNAL_SOURCE."month_name"
-    
-
-    when not matched then insert
-        ("date_key", "full_date", "day_of_week", "month", "year", "is_weekend", "day_name", "month_name")
-    values
-        ("date_key", "full_date", "day_of_week", "month", "year", "is_weekend", "day_name", "month_name")
-
-
+  );
+  
   

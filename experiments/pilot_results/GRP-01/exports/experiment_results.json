@@ -1,0 +1,2773 @@
+[
+  {
+    "experiment_id": "GRP-01-SCN-E0-BASE",
+    "group_id": "GRP-01",
+    "scenario_id": "SCN-E0-BASE",
+    "scenario_type": "baseline",
+    "dataset_id": "seed_csv_l1",
+    "run_number": 1,
+    "seed": 1574241510,
+    "batch_id": "BATCH-GRP-01-SCN-E0-BASE-R01",
+    "input_checksum_sha256": "43b9293f72c668c5e6b51eccd3e35520ab3b06c961517be7e4acaa650ecc3d54",
+    "injected_payload_checksum_sha256": "43b9293f72c668c5e6b51eccd3e35520ab3b06c961517be7e4acaa650ecc3d54",
+    "fault_profile": {
+      "profile_id": "CLEAN_BASELINE",
+      "description": "Baseline profile with 0% injected faults.",
+      "fault_rate": 0.0,
+      "dimension_weights": {
+        "E1": 0.25,
+        "E2": 0.25,
+        "E3": 0.25,
+        "E4": 0.25
+      },
+      "e1_types": [
+        "E1_SEMANTIC_PRICE_MISMATCH",
+        "E1_SEMANTIC_UNKNOWN_ITEM",
+        "E1_ARITHMETIC_TOTAL_MISMATCH",
+        "E1_OUT_OF_RANGE_QTY",
+        "E1_INVALID_ENUM"
+      ],
+      "e2_types": [
+        "E2_MISSING_FIELD",
+        "E2_MISSING_VALUE",
+        "E2_RECORD_OMISSION"
+      ],
+      "e3_types": [
+        "E3_STALL_NAME_MISMATCH",
+        "E3_STUDENT_MAJOR_MISMATCH",
+        "E3_MENU_STALL_MISMATCH",
+        "E3_DUPLICATE_CONFLICT"
+      ],
+      "e4_types": [
+        "E4_DELAYED_ARRIVAL",
+        "E4_FUTURE_EVENT_TIMESTAMP",
+        "E4_TXN_DATE_MISMATCH"
+      ],
+      "staleness_hours": 48,
+      "future_skew_hours": 24,
+      "max_staleness_seconds": 86400,
+      "batch_reference_time": "2026-11-21T20:00:00Z"
+    },
+    "execution_started_at": "2026-12-01T05:14:12Z",
+    "execution_completed_at": "2026-12-01T05:14:12Z",
+    "output_locations": {
+      "input_dataset": "D:\\Development\\DPW\\Pertemuan 14\\1. Data Source & Ingestion\\data\\batch\\canteen_transactions_seed.csv",
+      "ground_truth_manifest": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\artifacts\\GRP-01\\SCN-E0-BASE\\run_01\\ground_truth_manifest.json",
+      "injected_dataset": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\artifacts\\GRP-01\\SCN-E0-BASE\\run_01\\injected_dataset.json",
+      "valid_output": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\artifacts\\GRP-01\\SCN-E0-BASE\\run_01\\valid_output.json",
+      "quarantine_output": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\artifacts\\GRP-01\\SCN-E0-BASE\\run_01\\quarantine_output.json",
+      "result_json": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\exports\\experiment_results.json",
+      "summary_csv": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\exports\\experiment_summary.csv"
+    },
+    "input_records": 500,
+    "valid_records": 500,
+    "invalid_records": 0,
+    "quarantine_rate_percent": 0.0,
+    "processing_duration_seconds": 0.004132,
+    "per_record_latency_ms": 0.008264,
+    "ingestion_timestamps": {
+      "started_at": "2026-12-01T05:14:12Z",
+      "completed_at": "2026-12-01T05:14:12Z"
+    },
+    "event_timestamps": {
+      "min_event_ts": "2026-11-21T07:01:01Z",
+      "max_event_ts": "2026-11-21T19:59:19Z"
+    },
+    "timeliness_summary": {
+      "time_basis": "UTC (ISO-8601 Z)",
+      "time_basis_consistent": true,
+      "batch_reference_time": "2026-11-21T20:00:00Z",
+      "max_staleness_seconds": 86400,
+      "max_future_skew_seconds": 300,
+      "measurement_modes": [
+        "simulated_arrival_delay"
+      ],
+      "measured_records": 500,
+      "classification_counts": {
+        "on_time": 500,
+        "clock_skew_minor_negative": 0,
+        "future_event_violation": 0,
+        "simulated_delayed_arrival_violation": 0
+      },
+      "positive_delay_stats_seconds": {
+        "count": 500,
+        "min": 41.0,
+        "max": 46739.0,
+        "mean": 23024.17
+      },
+      "negative_lag_stats_seconds": {
+        "count": 0,
+        "min": null,
+        "max": null
+      },
+      "sla_breach_count": 0
+    },
+    "execution_status": {
+      "branch_decision": "VALID",
+      "pipeline_status": "SUCCESS",
+      "evaluation_valid": true,
+      "evaluation_errors": [],
+      "external_pipeline_logs": {
+        "execution_mode": "local_batch_validator_boundary",
+        "live_airflow_e2e_executed": false,
+        "reason": "DAG hardcoded limits (50/50/100) and read-only shared infra constraint."
+      }
+    },
+    "detection_results": {
+      "validator_audit": {
+        "batch_id": "BATCH-GRP-01-SCN-E0-BASE-R01",
+        "total_records": 500,
+        "valid_records": 500,
+        "quarantined_records": 0,
+        "error_rate_percent": 0.0,
+        "status": "PASSED"
+      },
+      "unit_of_analysis": "record_level_observed_input",
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "accuracy": 1.0,
+      "specificity_tnr": 1.0,
+      "false_positive_rate": 0.0,
+      "detection_rate": null,
+      "quarantine_rate_percent": 0.0,
+      "by_dimension": {
+        "E1": {
+          "total": 0,
+          "detected": 0,
+          "missed": 0
+        },
+        "E2": {
+          "total": 0,
+          "detected": 0,
+          "missed": 0
+        },
+        "E3": {
+          "total": 0,
+          "detected": 0,
+          "missed": 0
+        },
+        "E4": {
+          "total": 0,
+          "detected": 0,
+          "missed": 0
+        }
+      }
+    },
+    "ground_truth_comparison": {
+      "evaluation_valid": true,
+      "evaluation_errors": [],
+      "record_level_evaluation": {
+        "unit_of_analysis": "record_level_observed_input",
+        "evaluated_records_count": 500,
+        "observed_input_count": 500,
+        "conservation_valid": true,
+        "confusion_matrix": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "true_negatives": 500,
+          "false_negatives": 0
+        },
+        "metrics": {
+          "precision": null,
+          "recall": null,
+          "f1_score": null,
+          "accuracy": 1.0,
+          "specificity_tnr": 1.0,
+          "false_positive_rate": 0.0,
+          "detection_rate": null,
+          "quarantine_rate_percent": 0.0
+        },
+        "by_dimension": {
+          "E1": {
+            "total": 0,
+            "detected": 0,
+            "missed": 0
+          },
+          "E2": {
+            "total": 0,
+            "detected": 0,
+            "missed": 0
+          },
+          "E3": {
+            "total": 0,
+            "detected": 0,
+            "missed": 0
+          },
+          "E4": {
+            "total": 0,
+            "detected": 0,
+            "missed": 0
+          }
+        },
+        "missed_faults": [],
+        "false_rejections": []
+      },
+      "dataset_level_reconciliation": {
+        "unit_of_analysis": "dataset_level",
+        "reconciliation_method": "expected_vs_observed_transaction_id_set",
+        "expected_count": 500,
+        "observed_count": 500,
+        "omission_count": 0,
+        "completeness_rate": 1.0,
+        "omitted_transaction_ids": [],
+        "unaccounted_missing_ids": [],
+        "expected_present_ids_count": 500
+      }
+    },
+    "dataset_level_reconciliation": {
+      "unit_of_analysis": "dataset_level",
+      "reconciliation_method": "expected_vs_observed_transaction_id_set",
+      "expected_count": 500,
+      "observed_count": 500,
+      "omission_count": 0,
+      "completeness_rate": 1.0,
+      "omitted_transaction_ids": [],
+      "unaccounted_missing_ids": [],
+      "expected_present_ids_count": 500
+    }
+  },
+  {
+    "experiment_id": "GRP-01-SCN-E1-ACC",
+    "group_id": "GRP-01",
+    "scenario_id": "SCN-E1-ACC",
+    "scenario_type": "instructor_standard",
+    "dataset_id": "seed_csv_l1",
+    "run_number": 1,
+    "seed": 4054240050,
+    "batch_id": "BATCH-GRP-01-SCN-E1-ACC-R01",
+    "input_checksum_sha256": "43b9293f72c668c5e6b51eccd3e35520ab3b06c961517be7e4acaa650ecc3d54",
+    "injected_payload_checksum_sha256": "9188b2ae93766b5b0b8d842bdeef85078bbe29b8f4d541be088216290c353c0d",
+    "fault_profile": {
+      "profile_id": "E1_ACCURACY",
+      "description": "E1 Accuracy faults (semantic price/item mismatch + arithmetic/range/enum errors).",
+      "fault_rate": 0.15,
+      "dimension_weights": {
+        "E1": 1.0,
+        "E2": 0.0,
+        "E3": 0.0,
+        "E4": 0.0
+      },
+      "e1_types": [
+        "E1_SEMANTIC_PRICE_MISMATCH",
+        "E1_SEMANTIC_UNKNOWN_ITEM",
+        "E1_ARITHMETIC_TOTAL_MISMATCH",
+        "E1_OUT_OF_RANGE_QTY",
+        "E1_INVALID_ENUM"
+      ],
+      "e2_types": [
+        "E2_MISSING_FIELD",
+        "E2_MISSING_VALUE",
+        "E2_RECORD_OMISSION"
+      ],
+      "e3_types": [
+        "E3_STALL_NAME_MISMATCH",
+        "E3_STUDENT_MAJOR_MISMATCH",
+        "E3_MENU_STALL_MISMATCH",
+        "E3_DUPLICATE_CONFLICT"
+      ],
+      "e4_types": [
+        "E4_DELAYED_ARRIVAL",
+        "E4_FUTURE_EVENT_TIMESTAMP",
+        "E4_TXN_DATE_MISMATCH"
+      ],
+      "staleness_hours": 48,
+      "future_skew_hours": 24,
+      "max_staleness_seconds": 86400,
+      "batch_reference_time": "2026-11-21T20:00:00Z"
+    },
+    "execution_started_at": "2026-12-01T05:14:12Z",
+    "execution_completed_at": "2026-12-01T05:14:12Z",
+    "output_locations": {
+      "input_dataset": "D:\\Development\\DPW\\Pertemuan 14\\1. Data Source & Ingestion\\data\\batch\\canteen_transactions_seed.csv",
+      "ground_truth_manifest": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\artifacts\\GRP-01\\SCN-E1-ACC\\run_01\\ground_truth_manifest.json",
+      "injected_dataset": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\artifacts\\GRP-01\\SCN-E1-ACC\\run_01\\injected_dataset.json",
+      "valid_output": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\artifacts\\GRP-01\\SCN-E1-ACC\\run_01\\valid_output.json",
+      "quarantine_output": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\artifacts\\GRP-01\\SCN-E1-ACC\\run_01\\quarantine_output.json",
+      "result_json": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\exports\\experiment_results.json",
+      "summary_csv": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\exports\\experiment_summary.csv"
+    },
+    "input_records": 500,
+    "valid_records": 451,
+    "invalid_records": 49,
+    "quarantine_rate_percent": 9.8,
+    "processing_duration_seconds": 0.004453,
+    "per_record_latency_ms": 0.008906,
+    "ingestion_timestamps": {
+      "started_at": "2026-12-01T05:14:12Z",
+      "completed_at": "2026-12-01T05:14:12Z"
+    },
+    "event_timestamps": {
+      "min_event_ts": "2026-11-21T07:01:01Z",
+      "max_event_ts": "2026-11-21T19:59:19Z"
+    },
+    "timeliness_summary": {
+      "time_basis": "UTC (ISO-8601 Z)",
+      "time_basis_consistent": true,
+      "batch_reference_time": "2026-11-21T20:00:00Z",
+      "max_staleness_seconds": 86400,
+      "max_future_skew_seconds": 300,
+      "measurement_modes": [
+        "simulated_arrival_delay"
+      ],
+      "measured_records": 500,
+      "classification_counts": {
+        "on_time": 500,
+        "clock_skew_minor_negative": 0,
+        "future_event_violation": 0,
+        "simulated_delayed_arrival_violation": 0
+      },
+      "positive_delay_stats_seconds": {
+        "count": 500,
+        "min": 41.0,
+        "max": 46739.0,
+        "mean": 23024.17
+      },
+      "negative_lag_stats_seconds": {
+        "count": 0,
+        "min": null,
+        "max": null
+      },
+      "sla_breach_count": 0
+    },
+    "execution_status": {
+      "branch_decision": "VALID",
+      "pipeline_status": "SUCCESS",
+      "evaluation_valid": true,
+      "evaluation_errors": [],
+      "external_pipeline_logs": {
+        "execution_mode": "local_batch_validator_boundary",
+        "live_airflow_e2e_executed": false,
+        "reason": "DAG hardcoded limits (50/50/100) and read-only shared infra constraint."
+      }
+    },
+    "detection_results": {
+      "validator_audit": {
+        "batch_id": "BATCH-GRP-01-SCN-E1-ACC-R01",
+        "total_records": 500,
+        "valid_records": 451,
+        "quarantined_records": 49,
+        "error_rate_percent": 9.8,
+        "status": "PASSED"
+      },
+      "unit_of_analysis": "record_level_observed_input",
+      "precision": 1.0,
+      "recall": 0.6533,
+      "f1_score": 0.7903,
+      "accuracy": 0.948,
+      "specificity_tnr": 1.0,
+      "false_positive_rate": 0.0,
+      "detection_rate": 0.6533,
+      "quarantine_rate_percent": 9.8,
+      "by_dimension": {
+        "E1": {
+          "total": 75,
+          "detected": 49,
+          "missed": 26
+        },
+        "E2": {
+          "total": 0,
+          "detected": 0,
+          "missed": 0
+        },
+        "E3": {
+          "total": 0,
+          "detected": 0,
+          "missed": 0
+        },
+        "E4": {
+          "total": 0,
+          "detected": 0,
+          "missed": 0
+        }
+      }
+    },
+    "ground_truth_comparison": {
+      "evaluation_valid": true,
+      "evaluation_errors": [],
+      "record_level_evaluation": {
+        "unit_of_analysis": "record_level_observed_input",
+        "evaluated_records_count": 500,
+        "observed_input_count": 500,
+        "conservation_valid": true,
+        "confusion_matrix": {
+          "true_positives": 49,
+          "false_positives": 0,
+          "true_negatives": 425,
+          "false_negatives": 26
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 0.6533,
+          "f1_score": 0.7903,
+          "accuracy": 0.948,
+          "specificity_tnr": 1.0,
+          "false_positive_rate": 0.0,
+          "detection_rate": 0.6533,
+          "quarantine_rate_percent": 9.8
+        },
+        "by_dimension": {
+          "E1": {
+            "total": 75,
+            "detected": 49,
+            "missed": 26
+          },
+          "E2": {
+            "total": 0,
+            "detected": 0,
+            "missed": 0
+          },
+          "E3": {
+            "total": 0,
+            "detected": 0,
+            "missed": 0
+          },
+          "E4": {
+            "total": 0,
+            "detected": 0,
+            "missed": 0
+          }
+        },
+        "missed_faults": [
+          {
+            "record_index": 5,
+            "transaction_id": "TXN-20261121-FLQ1N",
+            "original_transaction_id": "TXN-20261121-FLQ1N",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0005",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_PRICE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 13,
+            "transaction_id": "TXN-20261121-N33F1",
+            "original_transaction_id": "TXN-20261121-N33F1",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0013",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_UNKNOWN_ITEM",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 39,
+            "transaction_id": "TXN-20261121-AT0FR",
+            "original_transaction_id": "TXN-20261121-AT0FR",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0039",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_PRICE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 74,
+            "transaction_id": "TXN-20261121-DFKY2",
+            "original_transaction_id": "TXN-20261121-DFKY2",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0074",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_UNKNOWN_ITEM",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 120,
+            "transaction_id": "TXN-20261121-JV83O",
+            "original_transaction_id": "TXN-20261121-JV83O",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0120",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_PRICE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 125,
+            "transaction_id": "TXN-20261121-J4RH0",
+            "original_transaction_id": "TXN-20261121-J4RH0",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0125",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_PRICE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 130,
+            "transaction_id": "TXN-20261121-F6MDV",
+            "original_transaction_id": "TXN-20261121-F6MDV",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0130",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_UNKNOWN_ITEM",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 138,
+            "transaction_id": "TXN-20261121-VZA06",
+            "original_transaction_id": "TXN-20261121-VZA06",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0138",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_PRICE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 178,
+            "transaction_id": "TXN-20261121-PE1M6",
+            "original_transaction_id": "TXN-20261121-PE1M6",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0178",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_PRICE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 180,
+            "transaction_id": "TXN-20261121-NZWSH",
+            "original_transaction_id": "TXN-20261121-NZWSH",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0180",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_UNKNOWN_ITEM",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 181,
+            "transaction_id": "TXN-20261121-B6ABI",
+            "original_transaction_id": "TXN-20261121-B6ABI",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0181",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_PRICE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 213,
+            "transaction_id": "TXN-20261121-WIXTI",
+            "original_transaction_id": "TXN-20261121-WIXTI",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0213",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_UNKNOWN_ITEM",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 237,
+            "transaction_id": "TXN-20261121-WAI58",
+            "original_transaction_id": "TXN-20261121-WAI58",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0237",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_PRICE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 238,
+            "transaction_id": "TXN-20261121-YCS44",
+            "original_transaction_id": "TXN-20261121-YCS44",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0238",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_UNKNOWN_ITEM",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 257,
+            "transaction_id": "TXN-20261121-16C2M",
+            "original_transaction_id": "TXN-20261121-16C2M",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0257",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_UNKNOWN_ITEM",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 261,
+            "transaction_id": "TXN-20261121-LEAAO",
+            "original_transaction_id": "TXN-20261121-LEAAO",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0261",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_UNKNOWN_ITEM",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 289,
+            "transaction_id": "TXN-20261121-GCLB9",
+            "original_transaction_id": "TXN-20261121-GCLB9",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0289",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_PRICE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 295,
+            "transaction_id": "TXN-20261121-TXFCT",
+            "original_transaction_id": "TXN-20261121-TXFCT",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0295",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_UNKNOWN_ITEM",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 302,
+            "transaction_id": "TXN-20261121-V8Z2Q",
+            "original_transaction_id": "TXN-20261121-V8Z2Q",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0302",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_PRICE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 312,
+            "transaction_id": "TXN-20261121-LN4NC",
+            "original_transaction_id": "TXN-20261121-LN4NC",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0312",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_PRICE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 320,
+            "transaction_id": "TXN-20261121-CIVJZ",
+            "original_transaction_id": "TXN-20261121-CIVJZ",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0320",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_UNKNOWN_ITEM",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 339,
+            "transaction_id": "TXN-20261121-EY9KH",
+            "original_transaction_id": "TXN-20261121-EY9KH",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0339",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_PRICE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 351,
+            "transaction_id": "TXN-20261121-7UJ9T",
+            "original_transaction_id": "TXN-20261121-7UJ9T",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0351",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_PRICE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 462,
+            "transaction_id": "TXN-20261121-35R90",
+            "original_transaction_id": "TXN-20261121-35R90",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0462",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_PRICE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 476,
+            "transaction_id": "TXN-20261121-5KG5R",
+            "original_transaction_id": "TXN-20261121-5KG5R",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0476",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_UNKNOWN_ITEM",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 499,
+            "transaction_id": "TXN-20261121-LIDB6",
+            "original_transaction_id": "TXN-20261121-LIDB6",
+            "injection_id": "INJ-GRP-01-SCN-E1-ACC-0499",
+            "fault_dimension": "E1",
+            "fault_type": "E1_SEMANTIC_PRICE_MISMATCH",
+            "reason": "passed_existing_contract"
+          }
+        ],
+        "false_rejections": []
+      },
+      "dataset_level_reconciliation": {
+        "unit_of_analysis": "dataset_level",
+        "reconciliation_method": "expected_vs_observed_transaction_id_set",
+        "expected_count": 500,
+        "observed_count": 500,
+        "omission_count": 0,
+        "completeness_rate": 1.0,
+        "omitted_transaction_ids": [],
+        "unaccounted_missing_ids": [],
+        "expected_present_ids_count": 500
+      }
+    },
+    "dataset_level_reconciliation": {
+      "unit_of_analysis": "dataset_level",
+      "reconciliation_method": "expected_vs_observed_transaction_id_set",
+      "expected_count": 500,
+      "observed_count": 500,
+      "omission_count": 0,
+      "completeness_rate": 1.0,
+      "omitted_transaction_ids": [],
+      "unaccounted_missing_ids": [],
+      "expected_present_ids_count": 500
+    }
+  },
+  {
+    "experiment_id": "GRP-01-SCN-E2-COMP",
+    "group_id": "GRP-01",
+    "scenario_id": "SCN-E2-COMP",
+    "scenario_type": "instructor_standard",
+    "dataset_id": "seed_csv_l1",
+    "run_number": 1,
+    "seed": 2037936505,
+    "batch_id": "BATCH-GRP-01-SCN-E2-COMP-R01",
+    "input_checksum_sha256": "43b9293f72c668c5e6b51eccd3e35520ab3b06c961517be7e4acaa650ecc3d54",
+    "injected_payload_checksum_sha256": "67f5ca826a244344f3f4c9c4982a5618e93c38f8c93cf4337b2b4992961737b4",
+    "fault_profile": {
+      "profile_id": "E2_COMPLETENESS",
+      "description": "E2 Completeness faults (missing field key, missing value, and record omission).",
+      "fault_rate": 0.15,
+      "dimension_weights": {
+        "E1": 0.0,
+        "E2": 1.0,
+        "E3": 0.0,
+        "E4": 0.0
+      },
+      "e1_types": [
+        "E1_SEMANTIC_PRICE_MISMATCH",
+        "E1_SEMANTIC_UNKNOWN_ITEM",
+        "E1_ARITHMETIC_TOTAL_MISMATCH",
+        "E1_OUT_OF_RANGE_QTY",
+        "E1_INVALID_ENUM"
+      ],
+      "e2_types": [
+        "E2_MISSING_FIELD",
+        "E2_MISSING_VALUE",
+        "E2_RECORD_OMISSION"
+      ],
+      "e3_types": [
+        "E3_STALL_NAME_MISMATCH",
+        "E3_STUDENT_MAJOR_MISMATCH",
+        "E3_MENU_STALL_MISMATCH",
+        "E3_DUPLICATE_CONFLICT"
+      ],
+      "e4_types": [
+        "E4_DELAYED_ARRIVAL",
+        "E4_FUTURE_EVENT_TIMESTAMP",
+        "E4_TXN_DATE_MISMATCH"
+      ],
+      "staleness_hours": 48,
+      "future_skew_hours": 24,
+      "max_staleness_seconds": 86400,
+      "batch_reference_time": "2026-11-21T20:00:00Z"
+    },
+    "execution_started_at": "2026-12-01T05:14:12Z",
+    "execution_completed_at": "2026-12-01T05:14:12Z",
+    "output_locations": {
+      "input_dataset": "D:\\Development\\DPW\\Pertemuan 14\\1. Data Source & Ingestion\\data\\batch\\canteen_transactions_seed.csv",
+      "ground_truth_manifest": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\artifacts\\GRP-01\\SCN-E2-COMP\\run_01\\ground_truth_manifest.json",
+      "injected_dataset": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\artifacts\\GRP-01\\SCN-E2-COMP\\run_01\\injected_dataset.json",
+      "valid_output": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\artifacts\\GRP-01\\SCN-E2-COMP\\run_01\\valid_output.json",
+      "quarantine_output": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\artifacts\\GRP-01\\SCN-E2-COMP\\run_01\\quarantine_output.json",
+      "result_json": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\exports\\experiment_results.json",
+      "summary_csv": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\exports\\experiment_summary.csv"
+    },
+    "input_records": 479,
+    "valid_records": 425,
+    "invalid_records": 54,
+    "quarantine_rate_percent": 11.2735,
+    "processing_duration_seconds": 0.003967,
+    "per_record_latency_ms": 0.008282,
+    "ingestion_timestamps": {
+      "started_at": "2026-12-01T05:14:12Z",
+      "completed_at": "2026-12-01T05:14:12Z"
+    },
+    "event_timestamps": {
+      "min_event_ts": "2026-11-21T07:01:01Z",
+      "max_event_ts": "2026-11-21T19:59:19Z"
+    },
+    "timeliness_summary": {
+      "time_basis": "UTC (ISO-8601 Z)",
+      "time_basis_consistent": true,
+      "batch_reference_time": "2026-11-21T20:00:00Z",
+      "max_staleness_seconds": 86400,
+      "max_future_skew_seconds": 300,
+      "measurement_modes": [
+        "simulated_arrival_delay"
+      ],
+      "measured_records": 479,
+      "classification_counts": {
+        "on_time": 479,
+        "clock_skew_minor_negative": 0,
+        "future_event_violation": 0,
+        "simulated_delayed_arrival_violation": 0
+      },
+      "positive_delay_stats_seconds": {
+        "count": 479,
+        "min": 41.0,
+        "max": 46739.0,
+        "mean": 22956.896
+      },
+      "negative_lag_stats_seconds": {
+        "count": 0,
+        "min": null,
+        "max": null
+      },
+      "sla_breach_count": 0
+    },
+    "execution_status": {
+      "branch_decision": "INVALID",
+      "pipeline_status": "REJECTED",
+      "evaluation_valid": true,
+      "evaluation_errors": [],
+      "external_pipeline_logs": {
+        "execution_mode": "local_batch_validator_boundary",
+        "live_airflow_e2e_executed": false,
+        "reason": "DAG hardcoded limits (50/50/100) and read-only shared infra constraint."
+      }
+    },
+    "detection_results": {
+      "validator_audit": {
+        "batch_id": "BATCH-GRP-01-SCN-E2-COMP-R01",
+        "total_records": 479,
+        "valid_records": 425,
+        "quarantined_records": 54,
+        "error_rate_percent": 11.27,
+        "status": "PASSED"
+      },
+      "unit_of_analysis": "record_level_observed_input",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "accuracy": 1.0,
+      "specificity_tnr": 1.0,
+      "false_positive_rate": 0.0,
+      "detection_rate": 1.0,
+      "quarantine_rate_percent": 11.2735,
+      "by_dimension": {
+        "E1": {
+          "total": 0,
+          "detected": 0,
+          "missed": 0
+        },
+        "E2": {
+          "total": 54,
+          "detected": 54,
+          "missed": 0
+        },
+        "E3": {
+          "total": 0,
+          "detected": 0,
+          "missed": 0
+        },
+        "E4": {
+          "total": 0,
+          "detected": 0,
+          "missed": 0
+        }
+      }
+    },
+    "ground_truth_comparison": {
+      "evaluation_valid": true,
+      "evaluation_errors": [],
+      "record_level_evaluation": {
+        "unit_of_analysis": "record_level_observed_input",
+        "evaluated_records_count": 479,
+        "observed_input_count": 479,
+        "conservation_valid": true,
+        "confusion_matrix": {
+          "true_positives": 54,
+          "false_positives": 0,
+          "true_negatives": 425,
+          "false_negatives": 0
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "accuracy": 1.0,
+          "specificity_tnr": 1.0,
+          "false_positive_rate": 0.0,
+          "detection_rate": 1.0,
+          "quarantine_rate_percent": 11.2735
+        },
+        "by_dimension": {
+          "E1": {
+            "total": 0,
+            "detected": 0,
+            "missed": 0
+          },
+          "E2": {
+            "total": 54,
+            "detected": 54,
+            "missed": 0
+          },
+          "E3": {
+            "total": 0,
+            "detected": 0,
+            "missed": 0
+          },
+          "E4": {
+            "total": 0,
+            "detected": 0,
+            "missed": 0
+          }
+        },
+        "missed_faults": [],
+        "false_rejections": []
+      },
+      "dataset_level_reconciliation": {
+        "unit_of_analysis": "dataset_level",
+        "reconciliation_method": "expected_vs_observed_transaction_id_set",
+        "expected_count": 500,
+        "observed_count": 479,
+        "omission_count": 21,
+        "completeness_rate": 0.958,
+        "omitted_transaction_ids": [
+          "TXN-20261121-47XNQ",
+          "TXN-20261121-GB1LS",
+          "TXN-20261121-WQ3QO",
+          "TXN-20261121-O1USA",
+          "TXN-20261121-ERZ0F",
+          "TXN-20261121-T3KOU",
+          "TXN-20261121-PM9U1",
+          "TXN-20261121-VZIJG",
+          "TXN-20261121-HZGSC",
+          "TXN-20261121-PX6W5",
+          "TXN-20261121-AX791",
+          "TXN-20261121-X66BU",
+          "TXN-20261121-9KP0F",
+          "TXN-20261121-4CET5",
+          "TXN-20261121-WV7EH",
+          "TXN-20261121-8F74M",
+          "TXN-20261121-835DD",
+          "TXN-20261121-QXAPB",
+          "TXN-20261121-LHLEA",
+          "TXN-20261121-H9J3C",
+          "TXN-20261121-MPKEL"
+        ],
+        "unaccounted_missing_ids": [],
+        "expected_present_ids_count": 479
+      }
+    },
+    "dataset_level_reconciliation": {
+      "unit_of_analysis": "dataset_level",
+      "reconciliation_method": "expected_vs_observed_transaction_id_set",
+      "expected_count": 500,
+      "observed_count": 479,
+      "omission_count": 21,
+      "completeness_rate": 0.958,
+      "omitted_transaction_ids": [
+        "TXN-20261121-47XNQ",
+        "TXN-20261121-GB1LS",
+        "TXN-20261121-WQ3QO",
+        "TXN-20261121-O1USA",
+        "TXN-20261121-ERZ0F",
+        "TXN-20261121-T3KOU",
+        "TXN-20261121-PM9U1",
+        "TXN-20261121-VZIJG",
+        "TXN-20261121-HZGSC",
+        "TXN-20261121-PX6W5",
+        "TXN-20261121-AX791",
+        "TXN-20261121-X66BU",
+        "TXN-20261121-9KP0F",
+        "TXN-20261121-4CET5",
+        "TXN-20261121-WV7EH",
+        "TXN-20261121-8F74M",
+        "TXN-20261121-835DD",
+        "TXN-20261121-QXAPB",
+        "TXN-20261121-LHLEA",
+        "TXN-20261121-H9J3C",
+        "TXN-20261121-MPKEL"
+      ],
+      "unaccounted_missing_ids": [],
+      "expected_present_ids_count": 479
+    }
+  },
+  {
+    "experiment_id": "GRP-01-SCN-E3-CONS",
+    "group_id": "GRP-01",
+    "scenario_id": "SCN-E3-CONS",
+    "scenario_type": "instructor_standard",
+    "dataset_id": "seed_csv_l1",
+    "run_number": 1,
+    "seed": 2137158715,
+    "batch_id": "BATCH-GRP-01-SCN-E3-CONS-R01",
+    "input_checksum_sha256": "43b9293f72c668c5e6b51eccd3e35520ab3b06c961517be7e4acaa650ecc3d54",
+    "injected_payload_checksum_sha256": "39454e3d1f5e442c9e18c6d0973bccc71628b1e596e26055b26016a8bf71d256",
+    "fault_profile": {
+      "profile_id": "E3_CONSISTENCY",
+      "description": "E3 Consistency faults (stall/student/menu relational mismatches & clean-donor duplicate conflict).",
+      "fault_rate": 0.15,
+      "dimension_weights": {
+        "E1": 0.0,
+        "E2": 0.0,
+        "E3": 1.0,
+        "E4": 0.0
+      },
+      "e1_types": [
+        "E1_SEMANTIC_PRICE_MISMATCH",
+        "E1_SEMANTIC_UNKNOWN_ITEM",
+        "E1_ARITHMETIC_TOTAL_MISMATCH",
+        "E1_OUT_OF_RANGE_QTY",
+        "E1_INVALID_ENUM"
+      ],
+      "e2_types": [
+        "E2_MISSING_FIELD",
+        "E2_MISSING_VALUE",
+        "E2_RECORD_OMISSION"
+      ],
+      "e3_types": [
+        "E3_STALL_NAME_MISMATCH",
+        "E3_STUDENT_MAJOR_MISMATCH",
+        "E3_MENU_STALL_MISMATCH",
+        "E3_DUPLICATE_CONFLICT"
+      ],
+      "e4_types": [
+        "E4_DELAYED_ARRIVAL",
+        "E4_FUTURE_EVENT_TIMESTAMP",
+        "E4_TXN_DATE_MISMATCH"
+      ],
+      "staleness_hours": 48,
+      "future_skew_hours": 24,
+      "max_staleness_seconds": 86400,
+      "batch_reference_time": "2026-11-21T20:00:00Z"
+    },
+    "execution_started_at": "2026-12-01T05:14:12Z",
+    "execution_completed_at": "2026-12-01T05:14:12Z",
+    "output_locations": {
+      "input_dataset": "D:\\Development\\DPW\\Pertemuan 14\\1. Data Source & Ingestion\\data\\batch\\canteen_transactions_seed.csv",
+      "ground_truth_manifest": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\artifacts\\GRP-01\\SCN-E3-CONS\\run_01\\ground_truth_manifest.json",
+      "injected_dataset": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\artifacts\\GRP-01\\SCN-E3-CONS\\run_01\\injected_dataset.json",
+      "valid_output": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\artifacts\\GRP-01\\SCN-E3-CONS\\run_01\\valid_output.json",
+      "quarantine_output": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\artifacts\\GRP-01\\SCN-E3-CONS\\run_01\\quarantine_output.json",
+      "result_json": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\exports\\experiment_results.json",
+      "summary_csv": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\exports\\experiment_summary.csv"
+    },
+    "input_records": 500,
+    "valid_records": 500,
+    "invalid_records": 0,
+    "quarantine_rate_percent": 0.0,
+    "processing_duration_seconds": 0.004468,
+    "per_record_latency_ms": 0.008936,
+    "ingestion_timestamps": {
+      "started_at": "2026-12-01T05:14:12Z",
+      "completed_at": "2026-12-01T05:14:12Z"
+    },
+    "event_timestamps": {
+      "min_event_ts": "2026-11-21T07:01:01Z",
+      "max_event_ts": "2026-11-21T19:59:19Z"
+    },
+    "timeliness_summary": {
+      "time_basis": "UTC (ISO-8601 Z)",
+      "time_basis_consistent": true,
+      "batch_reference_time": "2026-11-21T20:00:00Z",
+      "max_staleness_seconds": 86400,
+      "max_future_skew_seconds": 300,
+      "measurement_modes": [
+        "simulated_arrival_delay"
+      ],
+      "measured_records": 500,
+      "classification_counts": {
+        "on_time": 500,
+        "clock_skew_minor_negative": 0,
+        "future_event_violation": 0,
+        "simulated_delayed_arrival_violation": 0
+      },
+      "positive_delay_stats_seconds": {
+        "count": 500,
+        "min": 41.0,
+        "max": 46739.0,
+        "mean": 23024.17
+      },
+      "negative_lag_stats_seconds": {
+        "count": 0,
+        "min": null,
+        "max": null
+      },
+      "sla_breach_count": 0
+    },
+    "execution_status": {
+      "branch_decision": "VALID",
+      "pipeline_status": "SUCCESS",
+      "evaluation_valid": true,
+      "evaluation_errors": [],
+      "external_pipeline_logs": {
+        "execution_mode": "local_batch_validator_boundary",
+        "live_airflow_e2e_executed": false,
+        "reason": "DAG hardcoded limits (50/50/100) and read-only shared infra constraint."
+      }
+    },
+    "detection_results": {
+      "validator_audit": {
+        "batch_id": "BATCH-GRP-01-SCN-E3-CONS-R01",
+        "total_records": 500,
+        "valid_records": 500,
+        "quarantined_records": 0,
+        "error_rate_percent": 0.0,
+        "status": "PASSED"
+      },
+      "unit_of_analysis": "record_level_observed_input",
+      "precision": null,
+      "recall": 0.0,
+      "f1_score": null,
+      "accuracy": 0.85,
+      "specificity_tnr": 1.0,
+      "false_positive_rate": 0.0,
+      "detection_rate": 0.0,
+      "quarantine_rate_percent": 0.0,
+      "by_dimension": {
+        "E1": {
+          "total": 0,
+          "detected": 0,
+          "missed": 0
+        },
+        "E2": {
+          "total": 0,
+          "detected": 0,
+          "missed": 0
+        },
+        "E3": {
+          "total": 75,
+          "detected": 0,
+          "missed": 75
+        },
+        "E4": {
+          "total": 0,
+          "detected": 0,
+          "missed": 0
+        }
+      }
+    },
+    "ground_truth_comparison": {
+      "evaluation_valid": true,
+      "evaluation_errors": [],
+      "record_level_evaluation": {
+        "unit_of_analysis": "record_level_observed_input",
+        "evaluated_records_count": 500,
+        "observed_input_count": 500,
+        "conservation_valid": true,
+        "confusion_matrix": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "true_negatives": 425,
+          "false_negatives": 75
+        },
+        "metrics": {
+          "precision": null,
+          "recall": 0.0,
+          "f1_score": null,
+          "accuracy": 0.85,
+          "specificity_tnr": 1.0,
+          "false_positive_rate": 0.0,
+          "detection_rate": 0.0,
+          "quarantine_rate_percent": 0.0
+        },
+        "by_dimension": {
+          "E1": {
+            "total": 0,
+            "detected": 0,
+            "missed": 0
+          },
+          "E2": {
+            "total": 0,
+            "detected": 0,
+            "missed": 0
+          },
+          "E3": {
+            "total": 75,
+            "detected": 0,
+            "missed": 75
+          },
+          "E4": {
+            "total": 0,
+            "detected": 0,
+            "missed": 0
+          }
+        },
+        "missed_faults": [
+          {
+            "record_index": 12,
+            "transaction_id": "TXN-20261121-960HM",
+            "original_transaction_id": "TXN-20261121-960HM",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0012",
+            "fault_dimension": "E3",
+            "fault_type": "E3_MENU_STALL_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 30,
+            "transaction_id": "TXN-20261121-37RR2",
+            "original_transaction_id": "TXN-20261121-GB1LS",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0030",
+            "fault_dimension": "E3",
+            "fault_type": "E3_DUPLICATE_CONFLICT",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 41,
+            "transaction_id": "TXN-20261121-QF7HS",
+            "original_transaction_id": "TXN-20261121-QF7HS",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0041",
+            "fault_dimension": "E3",
+            "fault_type": "E3_MENU_STALL_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 47,
+            "transaction_id": "TXN-20261121-BUPMO",
+            "original_transaction_id": "TXN-20261121-BUPMO",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0047",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STALL_NAME_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 50,
+            "transaction_id": "TXN-20261121-UHPGC",
+            "original_transaction_id": "TXN-20261121-UHPGC",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0050",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STALL_NAME_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 51,
+            "transaction_id": "TXN-20261121-59C48",
+            "original_transaction_id": "TXN-20261121-XOMLB",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0051",
+            "fault_dimension": "E3",
+            "fault_type": "E3_DUPLICATE_CONFLICT",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 52,
+            "transaction_id": "TXN-20261121-VOG0O",
+            "original_transaction_id": "TXN-20261121-VOG0O",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0052",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STUDENT_MAJOR_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 76,
+            "transaction_id": "TXN-20261121-WIXTI",
+            "original_transaction_id": "TXN-20261121-WFQD6",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0076",
+            "fault_dimension": "E3",
+            "fault_type": "E3_DUPLICATE_CONFLICT",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 77,
+            "transaction_id": "TXN-20261121-GC17H",
+            "original_transaction_id": "TXN-20261121-GC17H",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0077",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STALL_NAME_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 79,
+            "transaction_id": "TXN-20261121-RJ8F6",
+            "original_transaction_id": "TXN-20261121-QUAQ9",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0079",
+            "fault_dimension": "E3",
+            "fault_type": "E3_DUPLICATE_CONFLICT",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 86,
+            "transaction_id": "TXN-20261121-J61R7",
+            "original_transaction_id": "TXN-20261121-J61R7",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0086",
+            "fault_dimension": "E3",
+            "fault_type": "E3_MENU_STALL_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 92,
+            "transaction_id": "TXN-20261121-X5TP3",
+            "original_transaction_id": "TXN-20261121-X5TP3",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0092",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STALL_NAME_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 97,
+            "transaction_id": "TXN-20261121-O1USA",
+            "original_transaction_id": "TXN-20261121-O1USA",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0097",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STALL_NAME_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 98,
+            "transaction_id": "TXN-20261121-K5SQ5",
+            "original_transaction_id": "TXN-20261121-K5SQ5",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0098",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STALL_NAME_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 103,
+            "transaction_id": "TXN-20261121-XD1V3",
+            "original_transaction_id": "TXN-20261121-XD1V3",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0103",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STUDENT_MAJOR_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 104,
+            "transaction_id": "TXN-20261121-N9A2V",
+            "original_transaction_id": "TXN-20261121-N9A2V",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0104",
+            "fault_dimension": "E3",
+            "fault_type": "E3_MENU_STALL_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 105,
+            "transaction_id": "TXN-20261121-NPXAC",
+            "original_transaction_id": "TXN-20261121-NPXAC",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0105",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STUDENT_MAJOR_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 109,
+            "transaction_id": "TXN-20261121-4GQCT",
+            "original_transaction_id": "TXN-20261121-4GQCT",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0109",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STALL_NAME_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 112,
+            "transaction_id": "TXN-20261121-UZJRE",
+            "original_transaction_id": "TXN-20261121-8ANPJ",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0112",
+            "fault_dimension": "E3",
+            "fault_type": "E3_DUPLICATE_CONFLICT",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 118,
+            "transaction_id": "TXN-20261121-6UM0U",
+            "original_transaction_id": "TXN-20261121-6UM0U",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0118",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STALL_NAME_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 121,
+            "transaction_id": "TXN-20261121-GFFN1",
+            "original_transaction_id": "TXN-20261121-GFFN1",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0121",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STALL_NAME_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 127,
+            "transaction_id": "TXN-20261121-SW34I",
+            "original_transaction_id": "TXN-20261121-2GG9Q",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0127",
+            "fault_dimension": "E3",
+            "fault_type": "E3_DUPLICATE_CONFLICT",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 144,
+            "transaction_id": "TXN-20261121-8UZFG",
+            "original_transaction_id": "TXN-20261121-8UZFG",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0144",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STALL_NAME_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 146,
+            "transaction_id": "TXN-20261121-YR1B7",
+            "original_transaction_id": "TXN-20261121-JAQL4",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0146",
+            "fault_dimension": "E3",
+            "fault_type": "E3_DUPLICATE_CONFLICT",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 156,
+            "transaction_id": "TXN-20261121-PCV1M",
+            "original_transaction_id": "TXN-20261121-MTR6D",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0156",
+            "fault_dimension": "E3",
+            "fault_type": "E3_DUPLICATE_CONFLICT",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 166,
+            "transaction_id": "TXN-20261121-O1O3W",
+            "original_transaction_id": "TXN-20261121-O1O3W",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0166",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STALL_NAME_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 168,
+            "transaction_id": "TXN-20261121-IBRHF",
+            "original_transaction_id": "TXN-20261121-IBRHF",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0168",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STUDENT_MAJOR_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 169,
+            "transaction_id": "TXN-20261121-V071Z",
+            "original_transaction_id": "TXN-20261121-V071Z",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0169",
+            "fault_dimension": "E3",
+            "fault_type": "E3_MENU_STALL_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 177,
+            "transaction_id": "TXN-20261121-VZIJG",
+            "original_transaction_id": "TXN-20261121-VZIJG",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0177",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STALL_NAME_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 196,
+            "transaction_id": "TXN-20261121-TS3VG",
+            "original_transaction_id": "TXN-20261121-HN5IR",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0196",
+            "fault_dimension": "E3",
+            "fault_type": "E3_DUPLICATE_CONFLICT",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 200,
+            "transaction_id": "TXN-20261121-6LW6O",
+            "original_transaction_id": "TXN-20261121-6LW6O",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0200",
+            "fault_dimension": "E3",
+            "fault_type": "E3_MENU_STALL_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 203,
+            "transaction_id": "TXN-20261121-OI5TG",
+            "original_transaction_id": "TXN-20261121-OI5TG",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0203",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STUDENT_MAJOR_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 207,
+            "transaction_id": "TXN-20261121-CD56C",
+            "original_transaction_id": "TXN-20261121-CD56C",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0207",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STUDENT_MAJOR_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 209,
+            "transaction_id": "TXN-20261121-17HE1",
+            "original_transaction_id": "TXN-20261121-17HE1",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0209",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STALL_NAME_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 224,
+            "transaction_id": "TXN-20261121-YC7TD",
+            "original_transaction_id": "TXN-20261121-2YXOG",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0224",
+            "fault_dimension": "E3",
+            "fault_type": "E3_DUPLICATE_CONFLICT",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 236,
+            "transaction_id": "TXN-20261121-1CWLF",
+            "original_transaction_id": "TXN-20261121-1CWLF",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0236",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STUDENT_MAJOR_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 242,
+            "transaction_id": "TXN-20261121-35TAH",
+            "original_transaction_id": "TXN-20261121-35TAH",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0242",
+            "fault_dimension": "E3",
+            "fault_type": "E3_MENU_STALL_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 259,
+            "transaction_id": "TXN-20261121-029YB",
+            "original_transaction_id": "TXN-20261121-029YB",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0259",
+            "fault_dimension": "E3",
+            "fault_type": "E3_MENU_STALL_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 261,
+            "transaction_id": "TXN-20261121-LEAAO",
+            "original_transaction_id": "TXN-20261121-LEAAO",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0261",
+            "fault_dimension": "E3",
+            "fault_type": "E3_MENU_STALL_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 270,
+            "transaction_id": "TXN-20261121-NTHZ5",
+            "original_transaction_id": "TXN-20261121-NTHZ5",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0270",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STALL_NAME_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 281,
+            "transaction_id": "TXN-20261121-11BCY",
+            "original_transaction_id": "TXN-20261121-WPPU9",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0281",
+            "fault_dimension": "E3",
+            "fault_type": "E3_DUPLICATE_CONFLICT",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 295,
+            "transaction_id": "TXN-20261121-2AKZ5",
+            "original_transaction_id": "TXN-20261121-TXFCT",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0295",
+            "fault_dimension": "E3",
+            "fault_type": "E3_DUPLICATE_CONFLICT",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 310,
+            "transaction_id": "TXN-20261121-OPZLQ",
+            "original_transaction_id": "TXN-20261121-OPZLQ",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0310",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STUDENT_MAJOR_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 318,
+            "transaction_id": "TXN-20261121-B61JS",
+            "original_transaction_id": "TXN-20261121-B61JS",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0318",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STUDENT_MAJOR_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 320,
+            "transaction_id": "TXN-20261121-HZGSC",
+            "original_transaction_id": "TXN-20261121-CIVJZ",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0320",
+            "fault_dimension": "E3",
+            "fault_type": "E3_DUPLICATE_CONFLICT",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 328,
+            "transaction_id": "TXN-20261121-TCQAD",
+            "original_transaction_id": "TXN-20261121-TCQAD",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0328",
+            "fault_dimension": "E3",
+            "fault_type": "E3_MENU_STALL_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 334,
+            "transaction_id": "TXN-20261121-CAWCW",
+            "original_transaction_id": "TXN-20261121-CAWCW",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0334",
+            "fault_dimension": "E3",
+            "fault_type": "E3_MENU_STALL_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 335,
+            "transaction_id": "TXN-20261121-BD8KT",
+            "original_transaction_id": "TXN-20261121-BD8KT",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0335",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STUDENT_MAJOR_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 338,
+            "transaction_id": "TXN-20261121-MQ56G",
+            "original_transaction_id": "TXN-20261121-MQ56G",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0338",
+            "fault_dimension": "E3",
+            "fault_type": "E3_MENU_STALL_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 342,
+            "transaction_id": "TXN-20261121-UZJ8L",
+            "original_transaction_id": "TXN-20261121-UZJ8L",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0342",
+            "fault_dimension": "E3",
+            "fault_type": "E3_MENU_STALL_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 345,
+            "transaction_id": "TXN-20261121-M3DZK",
+            "original_transaction_id": "TXN-20261121-5YT6C",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0345",
+            "fault_dimension": "E3",
+            "fault_type": "E3_DUPLICATE_CONFLICT",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 348,
+            "transaction_id": "TXN-20261121-W24F9",
+            "original_transaction_id": "TXN-20261121-MS67S",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0348",
+            "fault_dimension": "E3",
+            "fault_type": "E3_DUPLICATE_CONFLICT",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 359,
+            "transaction_id": "TXN-20261121-B9PN5",
+            "original_transaction_id": "TXN-20261121-B9PN5",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0359",
+            "fault_dimension": "E3",
+            "fault_type": "E3_MENU_STALL_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 362,
+            "transaction_id": "TXN-20261121-WV7EH",
+            "original_transaction_id": "TXN-20261121-WV7EH",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0362",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STUDENT_MAJOR_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 368,
+            "transaction_id": "TXN-20261121-W6XG7",
+            "original_transaction_id": "TXN-20261121-W6XG7",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0368",
+            "fault_dimension": "E3",
+            "fault_type": "E3_MENU_STALL_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 371,
+            "transaction_id": "TXN-20261121-8F74M",
+            "original_transaction_id": "TXN-20261121-8F74M",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0371",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STALL_NAME_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 382,
+            "transaction_id": "TXN-20261121-Z744N",
+            "original_transaction_id": "TXN-20261121-Z744N",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0382",
+            "fault_dimension": "E3",
+            "fault_type": "E3_MENU_STALL_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 392,
+            "transaction_id": "TXN-20261121-TWBD7",
+            "original_transaction_id": "TXN-20261121-K67M6",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0392",
+            "fault_dimension": "E3",
+            "fault_type": "E3_DUPLICATE_CONFLICT",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 393,
+            "transaction_id": "TXN-20261121-OKK5K",
+            "original_transaction_id": "TXN-20261121-OKK5K",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0393",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STALL_NAME_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 405,
+            "transaction_id": "TXN-20261121-F9NNC",
+            "original_transaction_id": "TXN-20261121-Y123P",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0405",
+            "fault_dimension": "E3",
+            "fault_type": "E3_DUPLICATE_CONFLICT",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 406,
+            "transaction_id": "TXN-20261121-0NA9V",
+            "original_transaction_id": "TXN-20261121-YPICK",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0406",
+            "fault_dimension": "E3",
+            "fault_type": "E3_DUPLICATE_CONFLICT",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 415,
+            "transaction_id": "TXN-20261121-7LGLW",
+            "original_transaction_id": "TXN-20261121-QCR82",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0415",
+            "fault_dimension": "E3",
+            "fault_type": "E3_DUPLICATE_CONFLICT",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 416,
+            "transaction_id": "TXN-20261121-I9F34",
+            "original_transaction_id": "TXN-20261121-I9F34",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0416",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STUDENT_MAJOR_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 420,
+            "transaction_id": "TXN-20261121-QKACD",
+            "original_transaction_id": "TXN-20261121-QKACD",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0420",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STALL_NAME_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 431,
+            "transaction_id": "TXN-20261121-LHLEA",
+            "original_transaction_id": "TXN-20261121-LHLEA",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0431",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STUDENT_MAJOR_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 432,
+            "transaction_id": "TXN-20261121-8435R",
+            "original_transaction_id": "TXN-20261121-8435R",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0432",
+            "fault_dimension": "E3",
+            "fault_type": "E3_MENU_STALL_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 435,
+            "transaction_id": "TXN-20261121-5GCFB",
+            "original_transaction_id": "TXN-20261121-5GCFB",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0435",
+            "fault_dimension": "E3",
+            "fault_type": "E3_MENU_STALL_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 442,
+            "transaction_id": "TXN-20261121-Y7OCY",
+            "original_transaction_id": "TXN-20261121-AAWE9",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0442",
+            "fault_dimension": "E3",
+            "fault_type": "E3_DUPLICATE_CONFLICT",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 450,
+            "transaction_id": "TXN-20261121-R1AZY",
+            "original_transaction_id": "TXN-20261121-R1AZY",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0450",
+            "fault_dimension": "E3",
+            "fault_type": "E3_MENU_STALL_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 452,
+            "transaction_id": "TXN-20261121-B6PX5",
+            "original_transaction_id": "TXN-20261121-B6PX5",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0452",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STUDENT_MAJOR_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 460,
+            "transaction_id": "TXN-20261121-79SE2",
+            "original_transaction_id": "TXN-20261121-OBF1S",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0460",
+            "fault_dimension": "E3",
+            "fault_type": "E3_DUPLICATE_CONFLICT",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 478,
+            "transaction_id": "TXN-20261121-DM4N3",
+            "original_transaction_id": "TXN-20261121-DM4N3",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0478",
+            "fault_dimension": "E3",
+            "fault_type": "E3_MENU_STALL_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 480,
+            "transaction_id": "TXN-20261121-G9JPY",
+            "original_transaction_id": "TXN-20261121-G9JPY",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0480",
+            "fault_dimension": "E3",
+            "fault_type": "E3_STUDENT_MAJOR_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 485,
+            "transaction_id": "TXN-20261121-RZ2PV",
+            "original_transaction_id": "TXN-20261121-N8JSS",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0485",
+            "fault_dimension": "E3",
+            "fault_type": "E3_DUPLICATE_CONFLICT",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 500,
+            "transaction_id": "TXN-20261121-AW87R",
+            "original_transaction_id": "TXN-20261121-AW87R",
+            "injection_id": "INJ-GRP-01-SCN-E3-CONS-0500",
+            "fault_dimension": "E3",
+            "fault_type": "E3_MENU_STALL_MISMATCH",
+            "reason": "passed_existing_contract"
+          }
+        ],
+        "false_rejections": []
+      },
+      "dataset_level_reconciliation": {
+        "unit_of_analysis": "dataset_level",
+        "reconciliation_method": "expected_vs_observed_transaction_id_set",
+        "expected_count": 500,
+        "observed_count": 500,
+        "omission_count": 0,
+        "completeness_rate": 1.0,
+        "omitted_transaction_ids": [],
+        "unaccounted_missing_ids": [],
+        "expected_present_ids_count": 478
+      }
+    },
+    "dataset_level_reconciliation": {
+      "unit_of_analysis": "dataset_level",
+      "reconciliation_method": "expected_vs_observed_transaction_id_set",
+      "expected_count": 500,
+      "observed_count": 500,
+      "omission_count": 0,
+      "completeness_rate": 1.0,
+      "omitted_transaction_ids": [],
+      "unaccounted_missing_ids": [],
+      "expected_present_ids_count": 478
+    }
+  },
+  {
+    "experiment_id": "GRP-01-SCN-E4-TIME",
+    "group_id": "GRP-01",
+    "scenario_id": "SCN-E4-TIME",
+    "scenario_type": "instructor_standard",
+    "dataset_id": "seed_csv_l1",
+    "run_number": 1,
+    "seed": 262464867,
+    "batch_id": "BATCH-GRP-01-SCN-E4-TIME-R01",
+    "input_checksum_sha256": "43b9293f72c668c5e6b51eccd3e35520ab3b06c961517be7e4acaa650ecc3d54",
+    "injected_payload_checksum_sha256": "89f719e737016fef37cb0277023ea27f9a717cb3cd9cb4121f9295f2ec004cd5",
+    "fault_profile": {
+      "profile_id": "E4_TIMELINESS",
+      "description": "E4 Timeliness faults (simulated delayed arrival lag > SLA, future event timestamp, TXN date mismatch).",
+      "fault_rate": 0.15,
+      "dimension_weights": {
+        "E1": 0.0,
+        "E2": 0.0,
+        "E3": 0.0,
+        "E4": 1.0
+      },
+      "e1_types": [
+        "E1_SEMANTIC_PRICE_MISMATCH",
+        "E1_SEMANTIC_UNKNOWN_ITEM",
+        "E1_ARITHMETIC_TOTAL_MISMATCH",
+        "E1_OUT_OF_RANGE_QTY",
+        "E1_INVALID_ENUM"
+      ],
+      "e2_types": [
+        "E2_MISSING_FIELD",
+        "E2_MISSING_VALUE",
+        "E2_RECORD_OMISSION"
+      ],
+      "e3_types": [
+        "E3_STALL_NAME_MISMATCH",
+        "E3_STUDENT_MAJOR_MISMATCH",
+        "E3_MENU_STALL_MISMATCH",
+        "E3_DUPLICATE_CONFLICT"
+      ],
+      "e4_types": [
+        "E4_DELAYED_ARRIVAL",
+        "E4_FUTURE_EVENT_TIMESTAMP",
+        "E4_TXN_DATE_MISMATCH"
+      ],
+      "staleness_hours": 48,
+      "future_skew_hours": 24,
+      "max_staleness_seconds": 86400,
+      "batch_reference_time": "2026-11-21T20:00:00Z"
+    },
+    "execution_started_at": "2026-12-01T05:14:12Z",
+    "execution_completed_at": "2026-12-01T05:14:12Z",
+    "output_locations": {
+      "input_dataset": "D:\\Development\\DPW\\Pertemuan 14\\1. Data Source & Ingestion\\data\\batch\\canteen_transactions_seed.csv",
+      "ground_truth_manifest": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\artifacts\\GRP-01\\SCN-E4-TIME\\run_01\\ground_truth_manifest.json",
+      "injected_dataset": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\artifacts\\GRP-01\\SCN-E4-TIME\\run_01\\injected_dataset.json",
+      "valid_output": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\artifacts\\GRP-01\\SCN-E4-TIME\\run_01\\valid_output.json",
+      "quarantine_output": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\artifacts\\GRP-01\\SCN-E4-TIME\\run_01\\quarantine_output.json",
+      "result_json": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\exports\\experiment_results.json",
+      "summary_csv": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\pilot_results\\GRP-01\\exports\\experiment_summary.csv"
+    },
+    "input_records": 500,
+    "valid_records": 500,
+    "invalid_records": 0,
+    "quarantine_rate_percent": 0.0,
+    "processing_duration_seconds": 0.003961,
+    "per_record_latency_ms": 0.007922,
+    "ingestion_timestamps": {
+      "started_at": "2026-12-01T05:14:12Z",
+      "completed_at": "2026-12-01T05:14:12Z"
+    },
+    "event_timestamps": {
+      "min_event_ts": "2026-11-19T07:03:17Z",
+      "max_event_ts": "2026-11-22T20:00:00Z"
+    },
+    "timeliness_summary": {
+      "time_basis": "UTC (ISO-8601 Z)",
+      "time_basis_consistent": true,
+      "batch_reference_time": "2026-11-21T20:00:00Z",
+      "max_staleness_seconds": 86400,
+      "max_future_skew_seconds": 300,
+      "measurement_modes": [
+        "simulated_arrival_delay"
+      ],
+      "measured_records": 500,
+      "classification_counts": {
+        "on_time": 425,
+        "clock_skew_minor_negative": 0,
+        "future_event_violation": 27,
+        "simulated_delayed_arrival_violation": 48
+      },
+      "positive_delay_stats_seconds": {
+        "count": 473,
+        "min": 41.0,
+        "max": 345600.0,
+        "mean": 47758.33
+      },
+      "negative_lag_stats_seconds": {
+        "count": 27,
+        "min": -86400.0,
+        "max": -86400.0
+      },
+      "sla_breach_count": 75
+    },
+    "execution_status": {
+      "branch_decision": "VALID",
+      "pipeline_status": "SUCCESS",
+      "evaluation_valid": true,
+      "evaluation_errors": [],
+      "external_pipeline_logs": {
+        "execution_mode": "local_batch_validator_boundary",
+        "live_airflow_e2e_executed": false,
+        "reason": "DAG hardcoded limits (50/50/100) and read-only shared infra constraint."
+      }
+    },
+    "detection_results": {
+      "validator_audit": {
+        "batch_id": "BATCH-GRP-01-SCN-E4-TIME-R01",
+        "total_records": 500,
+        "valid_records": 500,
+        "quarantined_records": 0,
+        "error_rate_percent": 0.0,
+        "status": "PASSED"
+      },
+      "unit_of_analysis": "record_level_observed_input",
+      "precision": null,
+      "recall": 0.0,
+      "f1_score": null,
+      "accuracy": 0.85,
+      "specificity_tnr": 1.0,
+      "false_positive_rate": 0.0,
+      "detection_rate": 0.0,
+      "quarantine_rate_percent": 0.0,
+      "by_dimension": {
+        "E1": {
+          "total": 0,
+          "detected": 0,
+          "missed": 0
+        },
+        "E2": {
+          "total": 0,
+          "detected": 0,
+          "missed": 0
+        },
+        "E3": {
+          "total": 0,
+          "detected": 0,
+          "missed": 0
+        },
+        "E4": {
+          "total": 75,
+          "detected": 0,
+          "missed": 75
+        }
+      }
+    },
+    "ground_truth_comparison": {
+      "evaluation_valid": true,
+      "evaluation_errors": [],
+      "record_level_evaluation": {
+        "unit_of_analysis": "record_level_observed_input",
+        "evaluated_records_count": 500,
+        "observed_input_count": 500,
+        "conservation_valid": true,
+        "confusion_matrix": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "true_negatives": 425,
+          "false_negatives": 75
+        },
+        "metrics": {
+          "precision": null,
+          "recall": 0.0,
+          "f1_score": null,
+          "accuracy": 0.85,
+          "specificity_tnr": 1.0,
+          "false_positive_rate": 0.0,
+          "detection_rate": 0.0,
+          "quarantine_rate_percent": 0.0
+        },
+        "by_dimension": {
+          "E1": {
+            "total": 0,
+            "detected": 0,
+            "missed": 0
+          },
+          "E2": {
+            "total": 0,
+            "detected": 0,
+            "missed": 0
+          },
+          "E3": {
+            "total": 0,
+            "detected": 0,
+            "missed": 0
+          },
+          "E4": {
+            "total": 75,
+            "detected": 0,
+            "missed": 75
+          }
+        },
+        "missed_faults": [
+          {
+            "record_index": 21,
+            "transaction_id": "TXN-20261121-47XNQ",
+            "original_transaction_id": "TXN-20261121-47XNQ",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0021",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 23,
+            "transaction_id": "TXN-20261121-AV1ZV",
+            "original_transaction_id": "TXN-20261121-AV1ZV",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0023",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 29,
+            "transaction_id": "TXN-20261121-2HN8O",
+            "original_transaction_id": "TXN-20261121-2HN8O",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0029",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 35,
+            "transaction_id": "TXN-20261121-RJ2B6",
+            "original_transaction_id": "TXN-20261121-RJ2B6",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0035",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 44,
+            "transaction_id": "TXN-20261121-52PSO",
+            "original_transaction_id": "TXN-20261121-52PSO",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0044",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 48,
+            "transaction_id": "TXN-20261121-SK4VE",
+            "original_transaction_id": "TXN-20261121-SK4VE",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0048",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 50,
+            "transaction_id": "TXN-20261121-UHPGC",
+            "original_transaction_id": "TXN-20261121-UHPGC",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0050",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 51,
+            "transaction_id": "TXN-20261121-XOMLB",
+            "original_transaction_id": "TXN-20261121-XOMLB",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0051",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 64,
+            "transaction_id": "TXN-20261121-59C48",
+            "original_transaction_id": "TXN-20261121-59C48",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0064",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 65,
+            "transaction_id": "TXN-20261121-P84MT",
+            "original_transaction_id": "TXN-20261121-P84MT",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0065",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 69,
+            "transaction_id": "TXN-20261121-7PZKH",
+            "original_transaction_id": "TXN-20261121-7PZKH",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0069",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 90,
+            "transaction_id": "TXN-20261121-AR1YC",
+            "original_transaction_id": "TXN-20261121-AR1YC",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0090",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 91,
+            "transaction_id": "TXN-20261121-UH099",
+            "original_transaction_id": "TXN-20261121-UH099",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0091",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 92,
+            "transaction_id": "TXN-20261121-X5TP3",
+            "original_transaction_id": "TXN-20261121-X5TP3",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0092",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 93,
+            "transaction_id": "TXN-20261121-JUO8I",
+            "original_transaction_id": "TXN-20261121-JUO8I",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0093",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 98,
+            "transaction_id": "TXN-20261121-K5SQ5",
+            "original_transaction_id": "TXN-20261121-K5SQ5",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0098",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 111,
+            "transaction_id": "TXN-20261121-NLP2B",
+            "original_transaction_id": "TXN-20261121-NLP2B",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0111",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 114,
+            "transaction_id": "TXN-20261121-KJ3H1",
+            "original_transaction_id": "TXN-20261121-KJ3H1",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0114",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 118,
+            "transaction_id": "TXN-20261121-6UM0U",
+            "original_transaction_id": "TXN-20261121-6UM0U",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0118",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 126,
+            "transaction_id": "TXN-20261121-I0H44",
+            "original_transaction_id": "TXN-20261121-I0H44",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0126",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 130,
+            "transaction_id": "TXN-20261121-F6MDV",
+            "original_transaction_id": "TXN-20261121-F6MDV",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0130",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 131,
+            "transaction_id": "TXN-20261121-QJI68",
+            "original_transaction_id": "TXN-20261121-QJI68",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0131",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 134,
+            "transaction_id": "TXN-20261121-DP8KT",
+            "original_transaction_id": "TXN-20261121-DP8KT",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0134",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 137,
+            "transaction_id": "TXN-20261121-LLJIU",
+            "original_transaction_id": "TXN-20261121-LLJIU",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0137",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 141,
+            "transaction_id": "TXN-20261121-HI6LU",
+            "original_transaction_id": "TXN-20261121-HI6LU",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0141",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 143,
+            "transaction_id": "TXN-20261121-I8SVO",
+            "original_transaction_id": "TXN-20261121-I8SVO",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0143",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 148,
+            "transaction_id": "TXN-20261121-ERZ0F",
+            "original_transaction_id": "TXN-20261121-ERZ0F",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0148",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 153,
+            "transaction_id": "TXN-20261121-55VH7",
+            "original_transaction_id": "TXN-20261121-55VH7",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0153",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 161,
+            "transaction_id": "TXN-20261121-WHT9D",
+            "original_transaction_id": "TXN-20261121-WHT9D",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0161",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 176,
+            "transaction_id": "TXN-20261121-0IDD8",
+            "original_transaction_id": "TXN-20261121-0IDD8",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0176",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 193,
+            "transaction_id": "TXN-20261121-SPM0U",
+            "original_transaction_id": "TXN-20261121-SPM0U",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0193",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 204,
+            "transaction_id": "TXN-20261121-PEQQ1",
+            "original_transaction_id": "TXN-20261121-PEQQ1",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0204",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 206,
+            "transaction_id": "TXN-20261121-8G0G4",
+            "original_transaction_id": "TXN-20261121-8G0G4",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0206",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 207,
+            "transaction_id": "TXN-20261121-CD56C",
+            "original_transaction_id": "TXN-20261121-CD56C",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0207",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 219,
+            "transaction_id": "TXN-20261121-2C6CN",
+            "original_transaction_id": "TXN-20261121-2C6CN",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0219",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 222,
+            "transaction_id": "TXN-20261121-MCTQE",
+            "original_transaction_id": "TXN-20261121-MCTQE",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0222",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 228,
+            "transaction_id": "TXN-20261121-9UXOU",
+            "original_transaction_id": "TXN-20261121-9UXOU",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0228",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 230,
+            "transaction_id": "TXN-20261121-CH6OE",
+            "original_transaction_id": "TXN-20261121-CH6OE",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0230",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 236,
+            "transaction_id": "TXN-20261121-1CWLF",
+            "original_transaction_id": "TXN-20261121-1CWLF",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0236",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 245,
+            "transaction_id": "TXN-20261121-4EW07",
+            "original_transaction_id": "TXN-20261121-4EW07",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0245",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 248,
+            "transaction_id": "TXN-20261121-X7A4K",
+            "original_transaction_id": "TXN-20261121-X7A4K",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0248",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 249,
+            "transaction_id": "TXN-20261121-F9NNC",
+            "original_transaction_id": "TXN-20261121-F9NNC",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0249",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 262,
+            "transaction_id": "TXN-20261121-FR8NZ",
+            "original_transaction_id": "TXN-20261121-FR8NZ",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0262",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 283,
+            "transaction_id": "TXN-20261121-WLD30",
+            "original_transaction_id": "TXN-20261121-WLD30",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0283",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 285,
+            "transaction_id": "TXN-20261121-Y66W4",
+            "original_transaction_id": "TXN-20261121-Y66W4",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0285",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 286,
+            "transaction_id": "TXN-20261121-571CW",
+            "original_transaction_id": "TXN-20261121-571CW",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0286",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 298,
+            "transaction_id": "TXN-20261121-8BEBK",
+            "original_transaction_id": "TXN-20261121-8BEBK",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0298",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 301,
+            "transaction_id": "TXN-20261121-DS1G7",
+            "original_transaction_id": "TXN-20261121-DS1G7",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0301",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 319,
+            "transaction_id": "TXN-20261121-8UUMZ",
+            "original_transaction_id": "TXN-20261121-8UUMZ",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0319",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 322,
+            "transaction_id": "TXN-20261121-TW3EJ",
+            "original_transaction_id": "TXN-20261121-TW3EJ",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0322",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 324,
+            "transaction_id": "TXN-20261121-G77O5",
+            "original_transaction_id": "TXN-20261121-G77O5",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0324",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 337,
+            "transaction_id": "TXN-20261121-6ORXZ",
+            "original_transaction_id": "TXN-20261121-6ORXZ",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0337",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 344,
+            "transaction_id": "TXN-20261121-YALPG",
+            "original_transaction_id": "TXN-20261121-YALPG",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0344",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 347,
+            "transaction_id": "TXN-20261121-IXF8A",
+            "original_transaction_id": "TXN-20261121-IXF8A",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0347",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 354,
+            "transaction_id": "TXN-20261121-SL66C",
+            "original_transaction_id": "TXN-20261121-SL66C",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0354",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 367,
+            "transaction_id": "TXN-20261121-11BCY",
+            "original_transaction_id": "TXN-20261121-11BCY",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0367",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 374,
+            "transaction_id": "TXN-20261121-835DD",
+            "original_transaction_id": "TXN-20261121-835DD",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0374",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 376,
+            "transaction_id": "TXN-20261121-479N1",
+            "original_transaction_id": "TXN-20261121-479N1",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0376",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 395,
+            "transaction_id": "TXN-20261121-QO3GF",
+            "original_transaction_id": "TXN-20261121-QO3GF",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0395",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 396,
+            "transaction_id": "TXN-20261121-HCOC8",
+            "original_transaction_id": "TXN-20261121-HCOC8",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0396",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 401,
+            "transaction_id": "TXN-20261121-B3KBW",
+            "original_transaction_id": "TXN-20261121-B3KBW",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0401",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 403,
+            "transaction_id": "TXN-20261121-5PJL7",
+            "original_transaction_id": "TXN-20261121-5PJL7",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0403",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 407,
+            "transaction_id": "TXN-20261121-UV23Y",
+            "original_transaction_id": "TXN-20261121-UV23Y",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0407",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 412,
+            "transaction_id": "TXN-20261121-1EMKP",
+            "original_transaction_id": "TXN-20261121-1EMKP",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0412",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 414,
+            "transaction_id": "TXN-20261121-E6YFV",
+            "original_transaction_id": "TXN-20261121-E6YFV",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0414",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 436,
+            "transaction_id": "TXN-20261121-TA3WF",
+            "original_transaction_id": "TXN-20261121-TA3WF",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0436",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 445,
+            "transaction_id": "TXN-20261121-H9J3C",
+            "original_transaction_id": "TXN-20261121-H9J3C",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0445",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 448,
+            "transaction_id": "TXN-20261121-AV6AX",
+            "original_transaction_id": "TXN-20261121-AV6AX",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0448",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 451,
+            "transaction_id": "TXN-20261121-3GAUE",
+            "original_transaction_id": "TXN-20261121-3GAUE",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0451",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 465,
+            "transaction_id": "TXN-20261121-GEU5H",
+            "original_transaction_id": "TXN-20261121-GEU5H",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0465",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 476,
+            "transaction_id": "TXN-20261121-5KG5R",
+            "original_transaction_id": "TXN-20261121-5KG5R",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0476",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 483,
+            "transaction_id": "TXN-20261121-05YZV",
+            "original_transaction_id": "TXN-20261121-05YZV",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0483",
+            "fault_dimension": "E4",
+            "fault_type": "E4_DELAYED_ARRIVAL",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 486,
+            "transaction_id": "TXN-20261121-F2TVQ",
+            "original_transaction_id": "TXN-20261121-F2TVQ",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0486",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 491,
+            "transaction_id": "TXN-20261121-VZEX2",
+            "original_transaction_id": "TXN-20261121-VZEX2",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0491",
+            "fault_dimension": "E4",
+            "fault_type": "E4_FUTURE_EVENT_TIMESTAMP",
+            "reason": "passed_existing_contract"
+          },
+          {
+            "record_index": 496,
+            "transaction_id": "TXN-20261121-9F34Q",
+            "original_transaction_id": "TXN-20261121-9F34Q",
+            "injection_id": "INJ-GRP-01-SCN-E4-TIME-0496",
+            "fault_dimension": "E4",
+            "fault_type": "E4_TXN_DATE_MISMATCH",
+            "reason": "passed_existing_contract"
+          }
+        ],
+        "false_rejections": []
+      },
+      "dataset_level_reconciliation": {
+        "unit_of_analysis": "dataset_level",
+        "reconciliation_method": "expected_vs_observed_transaction_id_set",
+        "expected_count": 500,
+        "observed_count": 500,
+        "omission_count": 0,
+        "completeness_rate": 1.0,
+        "omitted_transaction_ids": [],
+        "unaccounted_missing_ids": [],
+        "expected_present_ids_count": 500
+      }
+    },
+    "dataset_level_reconciliation": {
+      "unit_of_analysis": "dataset_level",
+      "reconciliation_method": "expected_vs_observed_transaction_id_set",
+      "expected_count": 500,
+      "observed_count": 500,
+      "omission_count": 0,
+      "completeness_rate": 1.0,
+      "omitted_transaction_ids": [],
+      "unaccounted_missing_ids": [],
+      "expected_present_ids_count": 500
+    }
+  }
+]

@@ -1,0 +1,79 @@
+{
+  "group_id": "GRP-01",
+  "dataset_id": "DS-GRP-01",
+  "dataset_path": "experiments\\results\\GRP-01\\SCN-E0-BASE\\run_01\\injected_dataset.json",
+  "dataset_canonical_sha256_before": "a226166e40541375527253aafc3811c03259f3350c8d133c5a01a2f7e863f7dc",
+  "dataset_canonical_sha256_after": "a226166e40541375527253aafc3811c03259f3350c8d133c5a01a2f7e863f7dc",
+  "dataset_immutability_verified": true,
+  "production_warehouse_db_before": {
+    "db_name": "warehouse_db",
+    "staging_total_rows": 238,
+    "staging_batch_rows": null,
+    "gold_fct_rows": 238,
+    "gold_distinct_txn_ids": 238,
+    "gold_agg_rows": 5
+  },
+  "production_warehouse_db_after": {
+    "db_name": "warehouse_db",
+    "staging_total_rows": 238,
+    "staging_batch_rows": null,
+    "gold_fct_rows": 238,
+    "gold_distinct_txn_ids": 238,
+    "gold_agg_rows": 5
+  },
+  "production_db_untouched": true,
+  "generation_seed": 202601,
+  "reference_time": "2026-11-22T20:00:00Z",
+  "execution_mode": "fullstack",
+  "namespace_prefix": "experiments/fullstack_pilot",
+  "planned_runs": 5,
+  "completed_runs": 5,
+  "failed_runs_count": 0,
+  "failed_runs": [],
+  "overall_status": "COMPLETED",
+  "runs": [
+    {
+      "scenario_id": "SCN-E0-BASE",
+      "run_number": 1,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E0-BASE-R01",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack_pilot\\GRP-01\\SCN-E0-BASE\\run_01"
+    },
+    {
+      "scenario_id": "SCN-E1-ACC",
+      "run_number": 1,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E1-ACC-R01",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack_pilot\\GRP-01\\SCN-E1-ACC\\run_01"
+    },
+    {
+      "scenario_id": "SCN-E2-COMP",
+      "run_number": 1,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E2-COMP-R01",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack_pilot\\GRP-01\\SCN-E2-COMP\\run_01"
+    },
+    {
+      "scenario_id": "SCN-E3-CONS",
+      "run_number": 1,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E3-CONS-R01",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack_pilot\\GRP-01\\SCN-E3-CONS\\run_01"
+    },
+    {
+      "scenario_id": "SCN-E4-TIME",
+      "run_number": 1,
+      "batch_id": "FS-BATCH-GRP-01-SCN-E4-TIME-R01",
+      "status": "SKIPPED_ALREADY_COMPLETED",
+      "run_dir": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack_pilot\\GRP-01\\SCN-E4-TIME\\run_01"
+    }
+  ],
+  "export_files": {
+    "experiment_results_json": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack_pilot\\GRP-01\\experiment_results.json",
+    "experiment_summary_csv": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack_pilot\\GRP-01\\experiment_summary.csv",
+    "fullstack_run_summary_json": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack_pilot\\GRP-01\\fullstack_run_summary.json",
+    "fullstack_run_summary_csv": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack_pilot\\GRP-01\\fullstack_run_summary.csv",
+    "fullstack_comparison_csv": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack_pilot\\GRP-01\\fullstack_comparison.csv"
+  },
+  "sha256_manifest": "D:\\Development\\DPW\\Pertemuan 14\\experiments\\results_fullstack_pilot\\GRP-01\\fullstack_artifacts.sha256"
+}

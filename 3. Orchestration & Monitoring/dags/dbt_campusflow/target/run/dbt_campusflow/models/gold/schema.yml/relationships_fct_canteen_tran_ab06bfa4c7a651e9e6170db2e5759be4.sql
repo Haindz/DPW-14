@@ -13,13 +13,13 @@
 
 with child as (
     select stall_key as from_field
-    from "warehouse_db"."gold"."fct_canteen_transactions"
+    from "warehouse_exp_db"."gold"."fct_canteen_transactions"
     where stall_key is not null
 ),
 
 parent as (
     select stall_key as to_field
-    from "warehouse_db"."gold"."dim_canteen_stalls"
+    from "warehouse_exp_db"."gold"."dim_canteen_stalls"
 )
 
 select

@@ -13,13 +13,13 @@
 
 with child as (
     select student_key as from_field
-    from "warehouse_db"."gold"."fct_canteen_transactions"
+    from "warehouse_exp_db"."gold"."fct_canteen_transactions"
     where student_key is not null
 ),
 
 parent as (
     select student_key as to_field
-    from "warehouse_db"."gold"."dim_students"
+    from "warehouse_exp_db"."gold"."dim_students"
 )
 
 select

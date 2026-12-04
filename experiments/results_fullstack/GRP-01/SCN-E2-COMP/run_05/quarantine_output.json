@@ -1,0 +1,1344 @@
+[
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-RQ2QH",
+      "timestamp": "2026-11-22T11:33:34Z",
+      "student_id": "STD-2024-017",
+      "student_name": "Yoga Pratama",
+      "campus_major": "Teknik Telekomunikasi",
+      "canteen_stall_id": "STALL-01",
+      "canteen_stall_name": "Kantin Barokah",
+      "item_name": null,
+      "item_category": "SNACK",
+      "quantity": 1,
+      "unit_price": 5000.0,
+      "total_amount": 5000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "item_name",
+        "message": "Input should be a valid string",
+        "type": "string_type"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 3
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-TK4XN",
+      "timestamp": "2026-11-22T09:43:04Z",
+      "student_id": "",
+      "student_name": "Nabila Azzahra",
+      "campus_major": "Teknik Informatika",
+      "canteen_stall_id": "STALL-02",
+      "canteen_stall_name": "Warung Soto Lamongan",
+      "item_name": "Soto Ayam Komplit",
+      "item_category": "FOOD",
+      "quantity": 2,
+      "unit_price": 18000.0,
+      "total_amount": 36000.0,
+      "payment_method": "KTM_PAY",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_id",
+        "message": "String should match pattern '^STD-\\d{4}-\\d{3}$'",
+        "type": "string_pattern_mismatch"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 4
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-39XSM",
+      "timestamp": "2026-11-22T11:09:29Z",
+      "student_id": "STD-2024-001",
+      "student_name": "Rizky Pratama",
+      "campus_major": "Sains Data Terapan",
+      "canteen_stall_name": "Kedai Kopi Mahasiswa",
+      "item_name": "Americano Ice",
+      "item_category": "BEVERAGE",
+      "quantity": 2,
+      "unit_price": 10000.0,
+      "total_amount": 20000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "canteen_stall_id",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 19
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-J60VE",
+      "timestamp": "2026-11-22T15:12:05Z",
+      "student_id": "STD-2024-017",
+      "student_name": "Yoga Pratama",
+      "campus_major": "Teknik Telekomunikasi",
+      "canteen_stall_id": "STALL-01",
+      "canteen_stall_name": "Kantin Barokah",
+      "item_name": "",
+      "item_category": "FOOD",
+      "quantity": 1,
+      "unit_price": 13000.0,
+      "total_amount": 13000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "item_name",
+        "message": "String should have at least 2 characters",
+        "type": "string_too_short"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 55
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-VBMQ8",
+      "timestamp": "2026-11-22T17:27:10Z",
+      "student_id": "STD-2024-008",
+      "student_name": "Fajar Nugraha",
+      "campus_major": "Teknik Elektro",
+      "canteen_stall_id": "STALL-04",
+      "canteen_stall_name": "Kedai Kopi Mahasiswa",
+      "item_name": "",
+      "item_category": "SNACK",
+      "quantity": 1,
+      "unit_price": 10000.0,
+      "total_amount": 10000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "item_name",
+        "message": "String should have at least 2 characters",
+        "type": "string_too_short"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 62
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-80KBO",
+      "timestamp": "2026-11-22T19:22:12Z",
+      "student_id": "",
+      "student_name": "Hendra Kurniawan",
+      "campus_major": "Teknik Telekomunikasi",
+      "canteen_stall_id": "STALL-04",
+      "canteen_stall_name": "Kedai Kopi Mahasiswa",
+      "item_name": "Americano Ice",
+      "item_category": "BEVERAGE",
+      "quantity": 4,
+      "unit_price": 10000.0,
+      "total_amount": 40000.0,
+      "payment_method": "BANK_TRANSFER",
+      "payment_status": "FAILED",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_id",
+        "message": "String should match pattern '^STD-\\d{4}-\\d{3}$'",
+        "type": "string_pattern_mismatch"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 72
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-M76HA",
+      "timestamp": "2026-11-22T14:33:40Z",
+      "student_id": "STD-2024-020",
+      "campus_major": "Teknik Komputer",
+      "canteen_stall_id": "STALL-01",
+      "canteen_stall_name": "Kantin Barokah",
+      "item_name": "Nasi Kuning Komplit",
+      "item_category": "FOOD",
+      "quantity": 5,
+      "unit_price": 13000.0,
+      "total_amount": 65000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_name",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 103
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-VZ94D",
+      "timestamp": "2026-11-22T12:25:53Z",
+      "student_id": "STD-2024-009",
+      "student_name": "Aditya Wijaya",
+      "campus_major": "Sains Data Terapan",
+      "canteen_stall_id": "STALL-04",
+      "canteen_stall_name": "Kedai Kopi Mahasiswa",
+      "item_name": null,
+      "item_category": "SNACK",
+      "quantity": 3,
+      "unit_price": 10000.0,
+      "total_amount": 30000.0,
+      "payment_method": "BANK_TRANSFER",
+      "payment_status": "PENDING",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "item_name",
+        "message": "Input should be a valid string",
+        "type": "string_type"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 104
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-V3FXD",
+      "timestamp": "2026-11-22T10:15:13Z",
+      "student_id": "STD-2024-005",
+      "campus_major": "Teknik Elektro",
+      "canteen_stall_id": "STALL-04",
+      "canteen_stall_name": "Kedai Kopi Mahasiswa",
+      "item_name": "Kopi Susu Gula Aren",
+      "item_category": "BEVERAGE",
+      "quantity": 1,
+      "unit_price": 12000.0,
+      "total_amount": 12000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_name",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 110
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-FRQEH",
+      "timestamp": "2026-11-22T08:32:30Z",
+      "student_id": "STD-2024-021",
+      "student_name": "Kevin Sanjaya",
+      "campus_major": "Teknik Elektro",
+      "canteen_stall_name": "Kedai Kopi Mahasiswa",
+      "item_name": "Kopi Susu Gula Aren",
+      "item_category": "BEVERAGE",
+      "quantity": 1,
+      "unit_price": 12000.0,
+      "total_amount": 12000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "canteen_stall_id",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 122
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-CRXNZ",
+      "timestamp": "2026-11-22T19:21:14Z",
+      "student_id": "STD-2024-010",
+      "student_name": "",
+      "campus_major": "Teknik Komputer",
+      "canteen_stall_id": "STALL-04",
+      "canteen_stall_name": "Kedai Kopi Mahasiswa",
+      "item_name": "Americano Ice",
+      "item_category": "BEVERAGE",
+      "quantity": 2,
+      "unit_price": 10000.0,
+      "total_amount": 20000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_name",
+        "message": "String should have at least 2 characters",
+        "type": "string_too_short"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 127
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-V1W68",
+      "timestamp": "2026-11-22T14:49:56Z",
+      "student_id": "STD-2024-014",
+      "student_name": null,
+      "campus_major": "Teknik Informatika",
+      "canteen_stall_id": "STALL-04",
+      "canteen_stall_name": "Kedai Kopi Mahasiswa",
+      "item_name": "Roti Bakar Coklat Keju",
+      "item_category": "SNACK",
+      "quantity": 2,
+      "unit_price": 12000.0,
+      "total_amount": 24000.0,
+      "payment_method": "CASH",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_name",
+        "message": "Input should be a valid string",
+        "type": "string_type"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 128
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-0XJSP",
+      "timestamp": "2026-11-22T12:04:30Z",
+      "student_id": "",
+      "student_name": "Nur Hidayah",
+      "campus_major": "Teknik Informatika",
+      "canteen_stall_id": "STALL-02",
+      "canteen_stall_name": "Warung Soto Lamongan",
+      "item_name": "Soto Daging Sapi",
+      "item_category": "FOOD",
+      "quantity": 1,
+      "unit_price": 22000.0,
+      "total_amount": 22000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_id",
+        "message": "String should match pattern '^STD-\\d{4}-\\d{3}$'",
+        "type": "string_pattern_mismatch"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 133
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-ZRW2K",
+      "timestamp": "2026-11-22T18:01:16Z",
+      "student_id": "STD-2024-005",
+      "student_name": "Budi Santoso",
+      "campus_major": "Teknik Elektro",
+      "canteen_stall_name": "Warung Soto Lamongan",
+      "item_name": "Es Jeruk Peras",
+      "item_category": "BEVERAGE",
+      "quantity": 2,
+      "unit_price": 5000.0,
+      "total_amount": 10000.0,
+      "payment_method": "QRIS",
+      "payment_status": "FAILED",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "canteen_stall_id",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 134
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-T3AE0",
+      "timestamp": "2026-11-22T08:35:44Z",
+      "student_id": "STD-2024-022",
+      "student_name": "Clarissa Olivia",
+      "campus_major": "Sains Data Terapan",
+      "canteen_stall_id": "STALL-02",
+      "canteen_stall_name": "Warung Soto Lamongan",
+      "item_category": "FOOD",
+      "quantity": 1,
+      "unit_price": 22000.0,
+      "total_amount": 22000.0,
+      "payment_method": "KTM_PAY",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "item_name",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 146
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-JW2S9",
+      "timestamp": "2026-11-22T15:39:42Z",
+      "student_id": "STD-2024-018",
+      "student_name": "Tiara Andini",
+      "campus_major": "Sains Data Terapan",
+      "canteen_stall_id": null,
+      "canteen_stall_name": "Kedai Kopi Mahasiswa",
+      "item_name": "Roti Bakar Coklat Keju",
+      "item_category": "SNACK",
+      "quantity": 1,
+      "unit_price": 12000.0,
+      "total_amount": 12000.0,
+      "payment_method": "KTM_PAY",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "canteen_stall_id",
+        "message": "Input should be a valid string",
+        "type": "string_type"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 179
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-QAQJC",
+      "timestamp": "2026-11-22T07:36:08Z",
+      "student_id": "STD-2024-004",
+      "student_name": "Siti Rahma",
+      "campus_major": "Sains Data Terapan",
+      "canteen_stall_name": "Kantin Barokah",
+      "item_name": "Es Teh Manis",
+      "item_category": "BEVERAGE",
+      "quantity": 1,
+      "unit_price": 4000.0,
+      "total_amount": 4000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "canteen_stall_id",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 182
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-3JWMS",
+      "timestamp": "2026-11-22T11:39:57Z",
+      "student_id": "STD-2024-015",
+      "campus_major": "Teknik Komputer",
+      "canteen_stall_id": "STALL-04",
+      "canteen_stall_name": "Kedai Kopi Mahasiswa",
+      "item_name": "Roti Bakar Coklat Keju",
+      "item_category": "SNACK",
+      "quantity": 1,
+      "unit_price": 12000.0,
+      "total_amount": 12000.0,
+      "payment_method": "CASH",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_name",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 216
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-5YV4F",
+      "timestamp": "2026-11-22T19:02:32Z",
+      "student_id": "STD-2024-016",
+      "student_name": "Maya Anggraini",
+      "campus_major": "Teknik Elektro",
+      "canteen_stall_name": "Kantin Barokah",
+      "item_name": "Nasi Rames Barokah",
+      "item_category": "FOOD",
+      "quantity": 1,
+      "unit_price": 15000.0,
+      "total_amount": 15000.0,
+      "payment_method": "KTM_PAY",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "canteen_stall_id",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 240
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-DWIUA",
+      "timestamp": "2026-11-22T17:35:45Z",
+      "student_name": "Gilang Ramadhan",
+      "campus_major": "Teknik Informatika",
+      "canteen_stall_id": "STALL-03",
+      "canteen_stall_name": "Ayam Geprek Kampus",
+      "item_name": "Es Lemon Tea",
+      "item_category": "BEVERAGE",
+      "quantity": 2,
+      "unit_price": 6000.0,
+      "total_amount": 12000.0,
+      "payment_method": "QRIS",
+      "payment_status": "FAILED",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_id",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 245
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-O9Q70",
+      "timestamp": "2026-11-22T16:32:16Z",
+      "student_id": "STD-2024-024",
+      "student_name": "",
+      "campus_major": "Teknik Informatika",
+      "canteen_stall_id": "STALL-02",
+      "canteen_stall_name": "Warung Soto Lamongan",
+      "item_name": "Soto Daging Sapi",
+      "item_category": "FOOD",
+      "quantity": 1,
+      "unit_price": 22000.0,
+      "total_amount": 22000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_name",
+        "message": "String should have at least 2 characters",
+        "type": "string_too_short"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 249
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-5FAQC",
+      "timestamp": "2026-11-22T15:02:45Z",
+      "student_id": "STD-2024-024",
+      "campus_major": "Teknik Informatika",
+      "canteen_stall_id": "STALL-03",
+      "canteen_stall_name": "Ayam Geprek Kampus",
+      "item_name": "Es Lemon Tea",
+      "item_category": "BEVERAGE",
+      "quantity": 1,
+      "unit_price": 6000.0,
+      "total_amount": 6000.0,
+      "payment_method": "KTM_PAY",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_name",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 269
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-O4V7M",
+      "timestamp": "2026-11-22T14:01:47Z",
+      "student_id": "STD-2024-006",
+      "campus_major": "Teknik Telekomunikasi",
+      "canteen_stall_id": "STALL-01",
+      "canteen_stall_name": "Kantin Barokah",
+      "item_name": "Nasi Rames Barokah",
+      "item_category": "FOOD",
+      "quantity": 1,
+      "unit_price": 15000.0,
+      "total_amount": 15000.0,
+      "payment_method": "CASH",
+      "payment_status": "PENDING",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_name",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 286
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-RRKX0",
+      "timestamp": "2026-11-22T07:16:59Z",
+      "student_id": "STD-2024-007",
+      "student_name": "Putri Maharani",
+      "campus_major": "Teknik Komputer",
+      "canteen_stall_name": "Dapur Mbak Sri",
+      "item_name": "Pisang Coklat Crispy",
+      "item_category": "SNACK",
+      "quantity": 2,
+      "unit_price": 8000.0,
+      "total_amount": 16000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "canteen_stall_id",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 289
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-B257I",
+      "timestamp": "2026-11-22T14:24:06Z",
+      "student_id": "STD-2024-021",
+      "student_name": "Kevin Sanjaya",
+      "campus_major": "Teknik Elektro",
+      "canteen_stall_id": "STALL-05",
+      "canteen_stall_name": "Dapur Mbak Sri",
+      "item_category": "BEVERAGE",
+      "quantity": 2,
+      "unit_price": 3000.0,
+      "total_amount": 6000.0,
+      "payment_method": "CASH",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "item_name",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 297
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-H595C",
+      "timestamp": "2026-11-22T14:44:20Z",
+      "student_id": "STD-2024-025",
+      "student_name": "Ilham Pratama",
+      "campus_major": "Teknik Komputer",
+      "canteen_stall_id": "",
+      "canteen_stall_name": "Kantin Barokah",
+      "item_name": "Es Teh Manis",
+      "item_category": "BEVERAGE",
+      "quantity": 1,
+      "unit_price": 4000.0,
+      "total_amount": 4000.0,
+      "payment_method": "KTM_PAY",
+      "payment_status": "PENDING",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "canteen_stall_id",
+        "message": "String should match pattern '^STALL-\\d{2}$'",
+        "type": "string_pattern_mismatch"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 298
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-34XOK",
+      "timestamp": "2026-11-22T12:12:46Z",
+      "student_id": "STD-2024-013",
+      "student_name": "Farhan Maulana",
+      "campus_major": "Sains Data Terapan",
+      "canteen_stall_id": "STALL-04",
+      "canteen_stall_name": "Kedai Kopi Mahasiswa",
+      "item_category": "BEVERAGE",
+      "quantity": 2,
+      "unit_price": 10000.0,
+      "total_amount": 20000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "item_name",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 299
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-LJWN1",
+      "timestamp": "2026-11-22T08:37:02Z",
+      "student_id": "STD-2024-010",
+      "student_name": "Annisa Permata",
+      "campus_major": "Teknik Komputer",
+      "canteen_stall_id": "STALL-01",
+      "canteen_stall_name": "Kantin Barokah",
+      "item_name": "",
+      "item_category": "BEVERAGE",
+      "quantity": 1,
+      "unit_price": 4000.0,
+      "total_amount": 4000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "item_name",
+        "message": "String should have at least 2 characters",
+        "type": "string_too_short"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 304
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-3BKSI",
+      "timestamp": "2026-11-22T14:29:52Z",
+      "student_name": "Alifia Zahra",
+      "campus_major": "Teknik Informatika",
+      "canteen_stall_id": "STALL-03",
+      "canteen_stall_name": "Ayam Geprek Kampus",
+      "item_name": "Ayam Geprek Sambal Korek",
+      "item_category": "FOOD",
+      "quantity": 2,
+      "unit_price": 15000.0,
+      "total_amount": 30000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_id",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 312
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-N8OEC",
+      "timestamp": "2026-11-22T17:46:50Z",
+      "student_id": "",
+      "student_name": "Budi Santoso",
+      "campus_major": "Teknik Elektro",
+      "canteen_stall_id": "STALL-04",
+      "canteen_stall_name": "Kedai Kopi Mahasiswa",
+      "item_name": "Roti Bakar Coklat Keju",
+      "item_category": "SNACK",
+      "quantity": 1,
+      "unit_price": 12000.0,
+      "total_amount": 12000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_id",
+        "message": "String should match pattern '^STD-\\d{4}-\\d{3}$'",
+        "type": "string_pattern_mismatch"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 321
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-FXESC",
+      "timestamp": "2026-11-22T11:03:35Z",
+      "student_id": "STD-2024-025",
+      "student_name": "Ilham Pratama",
+      "campus_major": "Teknik Komputer",
+      "canteen_stall_id": "STALL-03",
+      "canteen_stall_name": "Ayam Geprek Kampus",
+      "item_category": "FOOD",
+      "quantity": 4,
+      "unit_price": 20000.0,
+      "total_amount": 80000.0,
+      "payment_method": "CASH",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "item_name",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 322
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-VL20Z",
+      "timestamp": "2026-11-22T07:30:16Z",
+      "student_id": "STD-2024-020",
+      "campus_major": "Teknik Komputer",
+      "canteen_stall_id": "STALL-01",
+      "canteen_stall_name": "Kantin Barokah",
+      "item_name": "Nasi Kuning Komplit",
+      "item_category": "FOOD",
+      "quantity": 1,
+      "unit_price": 13000.0,
+      "total_amount": 13000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_name",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 326
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-VUPYS",
+      "timestamp": "2026-11-22T08:46:04Z",
+      "student_id": "STD-2024-018",
+      "student_name": "Tiara Andini",
+      "campus_major": "Sains Data Terapan",
+      "canteen_stall_id": "STALL-03",
+      "canteen_stall_name": "Ayam Geprek Kampus",
+      "item_category": "FOOD",
+      "quantity": 1,
+      "unit_price": 20000.0,
+      "total_amount": 20000.0,
+      "payment_method": "CASH",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "item_name",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 333
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-TFMQ7",
+      "timestamp": "2026-11-22T17:59:20Z",
+      "student_id": "STD-2024-001",
+      "student_name": "Rizky Pratama",
+      "campus_major": "Sains Data Terapan",
+      "canteen_stall_name": "Warung Soto Lamongan",
+      "item_name": "Es Jeruk Peras",
+      "item_category": "BEVERAGE",
+      "quantity": 4,
+      "unit_price": 5000.0,
+      "total_amount": 20000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "canteen_stall_id",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 346
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-NVWAO",
+      "timestamp": "2026-11-22T16:54:09Z",
+      "student_id": "STD-2024-020",
+      "student_name": "Fitri Handayani",
+      "campus_major": "Teknik Komputer",
+      "canteen_stall_id": "STALL-01",
+      "canteen_stall_name": "Kantin Barokah",
+      "item_name": "",
+      "item_category": "FOOD",
+      "quantity": 1,
+      "unit_price": 13000.0,
+      "total_amount": 13000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "item_name",
+        "message": "String should have at least 2 characters",
+        "type": "string_too_short"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 348
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-NI4RK",
+      "timestamp": "2026-11-22T18:00:03Z",
+      "student_id": "STD-2024-014",
+      "student_name": "Nabila Azzahra",
+      "campus_major": "Teknik Informatika",
+      "canteen_stall_id": "STALL-01",
+      "canteen_stall_name": "Kantin Barokah",
+      "item_category": "SNACK",
+      "quantity": 1,
+      "unit_price": 5000.0,
+      "total_amount": 5000.0,
+      "payment_method": "BANK_TRANSFER",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "item_name",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 358
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-OQX01",
+      "timestamp": "2026-11-22T07:12:33Z",
+      "student_id": "STD-2024-025",
+      "campus_major": "Teknik Komputer",
+      "canteen_stall_id": "STALL-04",
+      "canteen_stall_name": "Kedai Kopi Mahasiswa",
+      "item_name": "Americano Ice",
+      "item_category": "BEVERAGE",
+      "quantity": 1,
+      "unit_price": 10000.0,
+      "total_amount": 10000.0,
+      "payment_method": "CASH",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_name",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 365
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-E65DV",
+      "timestamp": "2026-11-22T14:24:46Z",
+      "student_id": "STD-2024-009",
+      "student_name": null,
+      "campus_major": "Sains Data Terapan",
+      "canteen_stall_id": "STALL-04",
+      "canteen_stall_name": "Kedai Kopi Mahasiswa",
+      "item_name": "Americano Ice",
+      "item_category": "BEVERAGE",
+      "quantity": 1,
+      "unit_price": 10000.0,
+      "total_amount": 10000.0,
+      "payment_method": "QRIS",
+      "payment_status": "PENDING",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_name",
+        "message": "Input should be a valid string",
+        "type": "string_type"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 370
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-XVD1L",
+      "timestamp": "2026-11-22T18:34:30Z",
+      "student_name": "Gilang Ramadhan",
+      "campus_major": "Teknik Informatika",
+      "canteen_stall_id": "STALL-04",
+      "canteen_stall_name": "Kedai Kopi Mahasiswa",
+      "item_name": "Americano Ice",
+      "item_category": "BEVERAGE",
+      "quantity": 2,
+      "unit_price": 10000.0,
+      "total_amount": 20000.0,
+      "payment_method": "CASH",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_id",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 371
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-GDRBA",
+      "timestamp": "2026-11-22T18:17:22Z",
+      "student_id": "STD-2024-012",
+      "student_name": "Intan Nuraini",
+      "campus_major": "Teknik Telekomunikasi",
+      "canteen_stall_id": "STALL-05",
+      "canteen_stall_name": "Dapur Mbak Sri",
+      "item_name": "",
+      "item_category": "BEVERAGE",
+      "quantity": 3,
+      "unit_price": 10000.0,
+      "total_amount": 30000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "item_name",
+        "message": "String should have at least 2 characters",
+        "type": "string_too_short"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 377
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-NT8JF",
+      "timestamp": "2026-11-22T18:51:59Z",
+      "student_id": "STD-2024-018",
+      "student_name": "Tiara Andini",
+      "campus_major": "Sains Data Terapan",
+      "canteen_stall_id": null,
+      "canteen_stall_name": "Ayam Geprek Kampus",
+      "item_name": "Es Lemon Tea",
+      "item_category": "BEVERAGE",
+      "quantity": 3,
+      "unit_price": 6000.0,
+      "total_amount": 18000.0,
+      "payment_method": "KTM_PAY",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "canteen_stall_id",
+        "message": "Input should be a valid string",
+        "type": "string_type"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 388
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-PTEPI",
+      "timestamp": "2026-11-22T08:17:31Z",
+      "student_id": "STD-2024-005",
+      "campus_major": "Teknik Elektro",
+      "canteen_stall_id": "STALL-01",
+      "canteen_stall_name": "Kantin Barokah",
+      "item_name": "Tempe Mendoan",
+      "item_category": "SNACK",
+      "quantity": 1,
+      "unit_price": 5000.0,
+      "total_amount": 5000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_name",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 390
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-LIXP6",
+      "timestamp": "2026-11-22T08:00:35Z",
+      "student_id": "STD-2024-017",
+      "student_name": "Yoga Pratama",
+      "campus_major": "Teknik Telekomunikasi",
+      "canteen_stall_id": "STALL-05",
+      "canteen_stall_name": "Dapur Mbak Sri",
+      "item_name": null,
+      "item_category": "FOOD",
+      "quantity": 3,
+      "unit_price": 15000.0,
+      "total_amount": 45000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "item_name",
+        "message": "Input should be a valid string",
+        "type": "string_type"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 398
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-ZNHXU",
+      "timestamp": "2026-11-22T08:56:07Z",
+      "student_id": "STD-2024-021",
+      "student_name": "Kevin Sanjaya",
+      "campus_major": "Teknik Elektro",
+      "canteen_stall_name": "Dapur Mbak Sri",
+      "item_name": "Air Mineral",
+      "item_category": "BEVERAGE",
+      "quantity": 2,
+      "unit_price": 3000.0,
+      "total_amount": 6000.0,
+      "payment_method": "KTM_PAY",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "canteen_stall_id",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 400
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-DRJYQ",
+      "timestamp": "2026-11-22T19:43:27Z",
+      "student_id": "STD-2024-007",
+      "student_name": "Putri Maharani",
+      "campus_major": "Teknik Komputer",
+      "canteen_stall_name": "Kantin Barokah",
+      "item_name": "Nasi Kuning Komplit",
+      "item_category": "FOOD",
+      "quantity": 2,
+      "unit_price": 13000.0,
+      "total_amount": 26000.0,
+      "payment_method": "CASH",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "canteen_stall_id",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 407
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-LK95I",
+      "timestamp": "2026-11-22T19:17:42Z",
+      "student_name": "Yoga Pratama",
+      "campus_major": "Teknik Telekomunikasi",
+      "canteen_stall_id": "STALL-03",
+      "canteen_stall_name": "Ayam Geprek Kampus",
+      "item_name": "Ayam Geprek Sambal Korek",
+      "item_category": "FOOD",
+      "quantity": 3,
+      "unit_price": 15000.0,
+      "total_amount": 45000.0,
+      "payment_method": "CASH",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_id",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 424
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-RBSI6",
+      "timestamp": "2026-11-22T19:21:24Z",
+      "student_name": "Siti Rahma",
+      "campus_major": "Sains Data Terapan",
+      "canteen_stall_id": "STALL-02",
+      "canteen_stall_name": "Warung Soto Lamongan",
+      "item_name": "Kerupuk Kaleng",
+      "item_category": "SNACK",
+      "quantity": 1,
+      "unit_price": 2000.0,
+      "total_amount": 2000.0,
+      "payment_method": "KTM_PAY",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_id",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 436
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-U5DBV",
+      "timestamp": "2026-11-22T13:58:13Z",
+      "student_id": "STD-2024-013",
+      "campus_major": "Sains Data Terapan",
+      "canteen_stall_id": "STALL-02",
+      "canteen_stall_name": "Warung Soto Lamongan",
+      "item_name": "Soto Daging Sapi",
+      "item_category": "FOOD",
+      "quantity": 3,
+      "unit_price": 22000.0,
+      "total_amount": 66000.0,
+      "payment_method": "CASH",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_name",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 441
+  },
+  {
+    "record": {
+      "transaction_id": "TXN-20261122-3KJKA",
+      "timestamp": "2026-11-22T13:53:06Z",
+      "student_id": "STD-2024-024",
+      "campus_major": "Teknik Informatika",
+      "canteen_stall_id": "STALL-05",
+      "canteen_stall_name": "Dapur Mbak Sri",
+      "item_name": "Mie Goreng Jawa",
+      "item_category": "FOOD",
+      "quantity": 2,
+      "unit_price": 15000.0,
+      "total_amount": 30000.0,
+      "payment_method": "QRIS",
+      "payment_status": "SUCCESS",
+      "source_channel": "CSV_BATCH"
+    },
+    "error_reasons": [
+      {
+        "field": "student_name",
+        "message": "Field required",
+        "type": "missing"
+      }
+    ],
+    "rejected_at": "2026-12-02T04:25:07Z",
+    "source_record": 468
+  }
+]
