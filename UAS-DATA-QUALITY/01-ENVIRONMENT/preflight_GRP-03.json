@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "onboarding_classification": "READY",
+  "timestamp_utc": "2026-12-11T14:54:31Z",
+  "group_id": "GRP-03",
+  "dataset_id": "DS-GRP-03",
+  "group_date": "2026-11-24",
+  "disk_free_gb": 16.44,
+  "locked_checksums": {
+    "1. Data Source & Ingestion/data/batch/canteen_transactions_seed.csv": "4c76492c66757744f02203c9819d37344fbbd5baaec9af826461adf611828494",
+    "experiments/configs/experiment_matrix.json": "cf06ec774f41582a7cc9f186455bd1dd7b91741fc2bcf469f2a59f803a0f0f69",
+    "UAS-DATA-QUALITY/config/uas_locked_matrix.json": "264449bb0310f559be200697b089064177bdb7f5c36a0a91382a6635b345bd8b"
+  },
+  "python_environment": {
+    "python_version": "3.12.3",
+    "pydantic_version": "2.14.1",
+    "pytest_version": "9.2.0",
+    "dataset_a_records": 500,
+    "dataset_a_canonical_sha256": "43b9293f72c668c5e6b51eccd3e35520ab3b06c961517be7e4acaa650ecc3d54",
+    "core_runs_configured": 25
+  },
+  "docker_status": "ACTIVE_CONTAINERS=13",
+  "airflow_api_status": "HEALTHY",
+  "dbt_runtime_status": "READY",
+  "experiment_db_status": "READY (warehouse_exp_db)",
+  "pipeline_capabilities": {
+    "validation_mode": "READY",
+    "quality_analysis": "READY",
+    "fullstack_mode": "READY"
+  }
+}

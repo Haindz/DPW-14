@@ -1,0 +1,16 @@
+{
+  "_comment": "Salin file ini menjadi config/group_config.json lalu edit group_id, members, dataset_id, group_date, dan generation_seed kelompok Anda. Field target_records dan uas_locked_matrix.json terkunci oleh dosen.",
+  "group_id": "GRP-03",
+  "members": [
+    { "nim": "332600010", "name": "Faiz Raditya Hadi"},
+    { "nim": "332460013", "name": "Randi Nandika Danendra"},
+    { "nim": "332460012", "name": "Much. Hafidz Indrajid"},
+    { "nim": "332460003", "name": "Christine Aulina Anugrah"}
+  ],
+  "dataset_id": "DS-GRP-03",
+  "group_date": "2026-11-24",
+  "target_records": 500,
+  "generation_seed": 202601,
+  "seed_policy_note": "generation_seed hanya digunakan untuk membangkitkan Dataset B dan terpisah dari fault_injection_seed pada E0-E4.",
+  "source_channels": ["CSV_BATCH"]
+}
