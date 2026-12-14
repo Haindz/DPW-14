@@ -1,0 +1,5 @@
+[2026-12-14T09:15:07Z] START FULLSTACK group=GRP-03 scenario=SCN-E4-TIME run=1 batch_id=FS-BATCH-GRP-03-SCN-E4-TIME-R01
+  dataset_id=DS-GRP-03 canon_sha256=00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64
+  fault_seed=1916820495 reference_time=2026-11-24T20:00:00Z
+  uploaded_input_minio=s3://campusflow/experiments/fullstack/GRP-03/SCN-E4-TIME/run_01/input/FS-BATCH-GRP-03-SCN-E4-TIME-R01_input.json records=500
+[2026-12-14T09:15:34Z] ERROR: HTTPConnectionPool(host='localhost', port=8080): Read timed out. (read timeout=15)

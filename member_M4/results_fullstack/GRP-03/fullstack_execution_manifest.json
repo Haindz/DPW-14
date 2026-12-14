@@ -1,0 +1,50 @@
+{
+  "group_id": "GRP-03",
+  "dataset_id": "DS-GRP-03",
+  "dataset_path": "C:\\Users\\ACER\\AppData\\Local\\Temp\\GRP-03_DS-GRP-03_LF.csv",
+  "dataset_canonical_sha256_before": "00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64",
+  "dataset_canonical_sha256_after": "00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64",
+  "dataset_immutability_verified": null,
+  "production_warehouse_db_before": null,
+  "production_warehouse_db_after": null,
+  "production_db_untouched": null,
+  "generation_seed": 202601,
+  "reference_time": "2026-11-24T20:00:00Z",
+  "execution_mode": "fullstack",
+  "namespace_prefix": "experiments/fullstack",
+  "planned_runs": 1,
+  "completed_runs": 1,
+  "failed_runs_count": 0,
+  "failed_runs": [],
+  "overall_status": "COMPLETED",
+  "runs": [
+    {
+      "scenario_id": "SCN-E4-TIME",
+      "run_number": 1,
+      "batch_id": "FS-BATCH-GRP-03-SCN-E4-TIME-R01",
+      "status": "COMPLETED",
+      "branch_decision": "VALID",
+      "dag_run_id": "fs_GRP-03_SCN-E4-TIME_r01_retry_20261214T2218",
+      "run_dir": "C:\\DPW-WORK\\DPW-14-Kelompok\\member_M4\\results_fullstack\\GRP-03\\SCN-E4-TIME\\run_01",
+      "evidence_source": "successful_retry_artifacts"
+    }
+  ],
+  "export_files": {
+    "experiment_results_json": "C:\\DPW-WORK\\DPW-14-Kelompok\\member_M4\\results_fullstack\\GRP-03\\experiment_results.json",
+    "experiment_summary_csv": "C:\\DPW-WORK\\DPW-14-Kelompok\\member_M4\\results_fullstack\\GRP-03\\experiment_summary.csv",
+    "fullstack_run_summary_json": "C:\\DPW-WORK\\DPW-14-Kelompok\\member_M4\\results_fullstack\\GRP-03\\fullstack_run_summary.json",
+    "fullstack_run_summary_csv": "C:\\DPW-WORK\\DPW-14-Kelompok\\member_M4\\results_fullstack\\GRP-03\\fullstack_run_summary.csv",
+    "fullstack_comparison_csv": ""
+  },
+  "sha256_manifest": "C:\\DPW-WORK\\DPW-14-Kelompok\\member_M4\\results_fullstack\\GRP-03\\fullstack_artifacts.sha256",
+  "reconstruction_metadata": {
+    "artifact_type": "reconstructed_retry_evidence",
+    "generated_at_utc": "2026-12-14T17:43:06.342269+00:00",
+    "original_attempt_failed": true,
+    "retry_airflow_state": "success",
+    "retry_airflow_duration_seconds": 48.510576,
+    "production_database_before_after_snapshot": "NOT_CAPTURED_FOR_RETRY",
+    "dataset_immutability_verification": "NOT_ASSERTED",
+    "execution_start_end_timestamps": "NOT_CAPTURED_FOR_RETRY"
+  }
+}
