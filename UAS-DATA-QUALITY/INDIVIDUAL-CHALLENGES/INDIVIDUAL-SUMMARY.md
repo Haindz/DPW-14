@@ -1,12 +1,12 @@
-# INDIVIDUAL CHALLENGE SUMMARY — `3324600003 (Christine Aulina A.)`
+﻿# INDIVIDUAL CHALLENGE SUMMARY â€” `3324600003 (Christine Aulina A.)`
 
 - **Group ID:** `GRP-03` | **Member Role:** `M4`
 - **Tanggal Penyelesaian:** `2026-12-14`
-- **Status Kesiapan Random Demonstration:** `SIAP UNTUK SEMUA C01–C04`
+- **Status Kesiapan Random Demonstration:** `SIAP UNTUK SEMUA C01â€“C04`
 
 ---
 
-## Ringkasan Pelaksanaan C01–C04 (Infrastruktur Lokal Sendiri)
+## Ringkasan Pelaksanaan C01â€“C04 (Infrastruktur Lokal Sendiri)
 
 | Challenge | Judul | Status Eksekusi | Path Bukti Utama | Temuan Kunci & Checksum / Angka Aktual |
 | :---: | :--- | :---: | :--- | :--- |
@@ -26,3 +26,4 @@
 3. **C03 (Data Quality Trade-off):** Pada E2, rata-rata quarantine mencapai 10.32%, dengan dua run melewati batas 10% sehingga pipeline ditolak. Pada E4, setiap run mencatat 75 SLA breach, tetapi seluruh 500 record tetap valid dan tidak masuk quarantine. Ini menunjukkan bahwa keterlambatan pemrosesan tidak otomatis ditangani sebagai kesalahan validasi data.
 
 4. **C04 (Reproducibility):** Dua kali pembangkitan menggunakan Seed A menghasilkan canonical SHA-256 yang sama, yaitu `00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64`. Seed B menghasilkan SHA-256 berbeda, yaitu `3759af04a867f0f2cd520227e455d287eee7cfbff833e0519d9f2df229b0b205`. Hasil ini membuktikan bahwa seed yang sama menghasilkan dataset konsisten, sedangkan seed berbeda menghasilkan dataset berbeda.
+
