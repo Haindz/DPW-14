@@ -8,6 +8,8 @@
 - Nama: Christine Aulina Anugrah
 - Tanggal pengerjaan: 14 Desember 2026
 
+**Status C01:** PASS dengan catatan perbedaan slice E3 R01 dan E3 R05.
+
 ## 1. Tujuan
 
 Mengidentifikasi kemampuan BatchValidator dalam mendeteksi kesalahan data pada skenario E1 Accuracy dan E3 Consistency. Pengujian dilakukan untuk mengetahui jenis kesalahan yang berhasil dikarantina serta kesalahan yang masih lolos ke valid output.
@@ -23,11 +25,13 @@ Dataset asli menggunakan format baris CRLF sehingga hash file mentah berbeda dar
 
 Kedua eksperimen dijalankan dalam mode validation dengan satu repetisi. E3 dijalankan menggunakan opsi --resume agar hasil E1 sebelumnya tetap tersedia.
 
+Hasil E3 yang digunakan dalam laporan ini berasal dari `SCN-E3-CONS/run_01`. Slice resmi M4 untuk E3 adalah `SCN-E3-CONS/run_05`. Alasan penggunaan E3 R01 sebagai sumber hasil belum terdokumentasi. Oleh karena itu, E3 R01 tidak disebut sebagai slice resmi M4.
+
 ## 3. Hasil Pengujian
 
 ### 3.1 Perbandingan Expected dan Actual
 
-| Indikator | Expected E1 | Actual E1 | Expected E3 | Actual E3 |
+| Indikator | Expected E1 | Actual E1 | Expected E3 | Actual E3 R01 |
 |---|---:|---:|---:|---:|
 | Total record | 500 | 500 | 500 | 500 |
 | Total fault | 75 | 75 | 75 | 75 |
@@ -42,7 +46,7 @@ Kedua eksperimen dijalankan dalam mode validation dengan satu repetisi. E3 dijal
 
 Hasil E1 sesuai dengan rentang recall yang diharapkan. BatchValidator berhasil mendeteksi 47 dari 75 fault, sedangkan 28 fault masih lolos.
 
-Hasil E3 juga sesuai dengan expected result. Seluruh 75 fault tidak terdeteksi dan tidak ada record yang masuk quarantine.
+Hasil E3 R01 juga sesuai dengan expected result. Seluruh 75 fault tidak terdeteksi dan tidak ada record yang masuk quarantine.
 
 ### 3.2 Hasil E1 — Accuracy
 
@@ -79,7 +83,7 @@ Kedua record tersebut termasuk fault `E1_SEMANTIC_UNKNOWN_ITEM` dengan alasan `p
 
 Hal ini menunjukkan bahwa BatchValidator dapat memeriksa kontrak dan format data, tetapi belum memastikan bahwa nama item benar-benar terdaftar dalam katalog. Kesalahan semantik seperti ketidaksesuaian harga juga termasuk jenis fault yang masih dapat lolos.
 
-### 3.3 Hasil E3 — Consistency
+### 3.3 Hasil E3 R01 — Consistency
 
 Dari 500 record, seluruhnya masuk valid output dan tidak ada record yang dikarantina.
 
@@ -143,7 +147,7 @@ Contohnya:
 
 Pengujian menunjukkan bahwa BatchValidator cukup baik dalam mendeteksi kesalahan berbasis kontrak pada E1, dengan recall 62.67% dan precision 100%. Namun, masih terdapat 28 false negative yang terutama berasal dari kesalahan semantik.
 
-Pada E3, BatchValidator tidak berhasil mendeteksi seluruh 75 fault sehingga recall sebesar 0%. Hal ini menunjukkan bahwa validasi saat ini belum mampu memeriksa konsistensi relasional dan konflik antarrecord.
+Pada E3 R01, BatchValidator tidak berhasil mendeteksi seluruh 75 fault sehingga recall sebesar 0%. Hal ini menunjukkan bahwa validasi saat ini belum mampu memeriksa konsistensi relasional dan konflik antarrecord. Laporan ini memakai hasil E3 R01, sedangkan slice resmi M4 adalah E3 R05; alasan penggunaan E3 R01 belum terdokumentasi.
 
 Dengan demikian, validasi berbasis kontrak perlu dilengkapi pemeriksaan semantik dan relasional agar data yang diteruskan ke tahap berikutnya memiliki kualitas yang lebih baik.
 
@@ -152,7 +156,9 @@ Dengan demikian, validasi berbasis kontrak perlu dilengkapi pemeriksaan semantik
 Seluruh bukti eksperimen tersimpan di:
 
 - `work/GRP-03/SCN-E1-ACC/run_01/`
-- `work/GRP-03/SCN-E3-CONS/run_01/`
+- `work/GRP-03/SCN-E3-CONS/run_01/` (sumber hasil E3 yang digunakan dalam laporan ini)
+
+Slice resmi M4 untuk E3 adalah `member_M4/results/GRP-03/SCN-E3-CONS/run_05/`. Laporan ini tidak menyatakan E3 R01 sebagai slice resmi M4.
 
 Artefak utama:
 - `execution_log.txt`

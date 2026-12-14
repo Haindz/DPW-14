@@ -9,7 +9,7 @@
 
 ## 1. Tujuan
 
-Melakukan pemeriksaan infrastruktur CampusFlow, menjalankan eksperimen validasi secara terkontrol, mensimulasikan kehilangan manifest pada salah satu run, dan memulihkan eksekusi menggunakan mekanisme `--resume` tanpa mengulang run yang telah selesai.
+Melakukan pemeriksaan infrastruktur CampusFlow, menjalankan eksperimen validasi secara terkontrol, melakukan prosedur simulasi kehilangan manifest pada salah satu run, dan mengevaluasi pemulihan eksekusi menggunakan mekanisme `--resume` tanpa mengulang run yang telah selesai.
 
 ## 2. Pemeriksaan Awal Lingkungan
 
@@ -56,7 +56,7 @@ Seluruh hasil tersimpan pada direktori `work/GRP-03/SCN-E0-BASE/`.
 
 ## 5. Simulasi Interupsi dan Recovery
 
-Simulasi dilakukan dengan menghapus hanya file `run_manifest.json` pada `run_04`. File artefak lainnya tetap dipertahankan.
+Prosedur simulasi yang dicatat adalah penghapusan hanya file `run_manifest.json` pada `run_04`, sementara artefak lainnya dipertahankan. Namun, tidak tersedia log atau artefak pendukung yang merekam langkah penghapusan tersebut. Oleh karena itu, penghapusan manifest tidak dapat dinyatakan terbukti secara independen.
 
 Selanjutnya, perintah eksperimen yang sama dijalankan kembali dengan opsi `--resume`.
 
@@ -70,7 +70,7 @@ Hasil recovery berdasarkan `group_execution_summary.json`:
 | run_04 | COMPLETED |
 | run_05 | SKIPPED_ALREADY_COMPLETED |
 
-Run 04 berhasil dibuat kembali dengan waktu eksekusi baru. Empat run lainnya tidak dieksekusi ulang.
+Run_04 tercatat `COMPLETED` dan dieksekusi ulang dengan waktu eksekusi baru; empat run lainnya tidak dieksekusi ulang dan tercatat `SKIPPED_ALREADY_COMPLETED`. Berdasarkan artefak yang tersedia, recovery dinilai **LIMITED PASS**: eksekusi ulang run_04 terbukti, sedangkan langkah penghapusan manifest sebelum resume tidak terdokumentasi.
 
 Hasil akhir:
 - Completed runs: 5.
@@ -90,7 +90,7 @@ Endpoint `/health` dan `/api/v1/health` menghasilkan HTTP 404. Namun, endpoint m
 
 ### Pemeriksaan Database
 
-Hasil query read-only:
+Ringkasan pemeriksaan read-only yang dicatat dalam laporan adalah sebagai berikut. Angka pada tabel tidak didukung oleh artefak query atau snapshot mentah yang tersimpan di C02.
 
 | Database | Tabel | Jumlah Baris |
 |---|---|---:|
@@ -103,16 +103,24 @@ Hasil query read-only:
 
 Database eksperimen tidak menunjukkan adanya data pada ketiga tabel yang diperiksa.
 
-Namun, jumlah data produksi `warehouse_db` tidak sesuai dengan baseline yang dipersyaratkan, yaitu 238 baris. Jumlah aktual pada tabel staging dan gold fact adalah 91 baris.
+Angka `warehouse_db` 91 pada staging dan gold fact serta 5 pada aggregate berasal dari ringkasan pemeriksaan read-only tersebut. Karena tidak tersedia artefak query atau snapshot mentah, angka 91 berstatus **NOT VERIFIED**.
 
-Ketidaksesuaian tersebut diketahui berasal dari masalah isolasi pada eksekusi Fullstack sebelumnya. Tidak dilakukan perubahan, penghapusan, reset, maupun inisialisasi ulang database karena berisiko mengubah data produksi.
+Angka baseline 238 hanya disebut sebagai angka acuan. Tidak ada sumber, definisi, atau artefak yang membuktikannya di C02, sehingga baseline 238 berstatus **NOT VERIFIED**. Selisih `238 - 91 = 147` berstatus **UNEXPLAINED** dan belum dapat dijelaskan dari bukti yang tersedia.
+
+Dugaan bahwa selisih berasal dari masalah isolasi pada eksekusi Full-Stack sebelumnya berstatus **UNPROVEN** karena tidak didukung bukti di C02. Tidak dilakukan perubahan, penghapusan, reset, maupun inisialisasi ulang database karena berisiko mengubah data produksi.
+
+### Status Verifikasi
+
+- Baseline 238: **NOT VERIFIED**.
+- Jumlah 91 pada `warehouse_db`: **NOT VERIFIED**.
+- Selisih 147: **UNEXPLAINED**.
+- Dugaan isolation issue: **UNPROVEN**.
+- Recovery run_04: **LIMITED PASS** (run_04 `COMPLETED`; empat run lain `SKIPPED_ALREADY_COMPLETED`).
 
 ## 7. Kesimpulan
 
-Eksperimen C02 berhasil menyelesaikan simulasi interupsi dan recovery menggunakan mekanisme `--resume`. Empat run yang sudah selesai berhasil dilewati, sedangkan run_04 berhasil dipulihkan. Seluruh lima run berstatus selesai tanpa kegagalan dan integritas dataset tetap terjaga.
+Recovery C02 berstatus **LIMITED PASS**. Berdasarkan `group_execution_summary.json`, run_04 tercatat `COMPLETED`, sedangkan empat run lainnya tercatat `SKIPPED_ALREADY_COMPLETED`. Langkah penghapusan `run_manifest.json` sebelum resume tidak memiliki log atau artefak pendukung, sehingga tidak dapat dinyatakan terbukti secara independen. Seluruh lima run berstatus selesai tanpa kegagalan dan integritas dataset tetap terjaga.
 
 Infrastruktur CampusFlow juga tetap aktif dan komponen utama Airflow berstatus healthy.
 
-Akan tetapi, persyaratan baseline produksi 238 baris belum terpenuhi karena kondisi aktual `warehouse_db` menunjukkan 91 baris pada tabel staging dan gold fact. Temuan ini perlu dikonfirmasi dan ditindaklanjuti bersama dosen atau maintainer sebelum dilakukan tindakan terhadap database produksi.
-
-Dengan demikian, **proses recovery eksperimen berhasil, tetapi verifikasi kesesuaian baseline database produksi masih belum terpenuhi.**
+Status baseline dan angka database tidak dapat diverifikasi. Baseline 238 berstatus **NOT VERIFIED**, jumlah 91 pada `warehouse_db` berstatus **NOT VERIFIED**, dan selisih 147 berstatus **UNEXPLAINED**. Dugaan isolation issue berstatus **UNPROVEN**. Angka 91/5/0 berasal dari ringkasan pemeriksaan read-only tanpa artefak query atau snapshot mentah. Tidak ada pernyataan bahwa baseline 238 telah terpenuhi.

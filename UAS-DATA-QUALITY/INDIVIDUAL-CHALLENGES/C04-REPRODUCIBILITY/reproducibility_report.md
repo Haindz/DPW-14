@@ -1,5 +1,7 @@
 ﻿# C04 – Reproducibility Report
 
+**Status:** Checksum PASS; no-quarantine NOT VERIFIED.
+
 ## 1. Tujuan
 Menguji konsistensi hasil pembangkitan Dataset B menggunakan generation seed yang sama dan membuktikan bahwa perubahan seed menghasilkan dataset berbeda.
 
@@ -27,11 +29,11 @@ Seed A1 dan Seed A2 menggunakan generation_seed yang sama, yaitu 202601. Keduany
 
 Seed B menggunakan generation_seed 202701. Hasil canonical SHA-256 berbeda dari Seed A1 dan Seed A2. Hal ini menunjukkan bahwa perubahan seed menghasilkan dataset yang berbeda.
 
-Ketiga dataset berhasil melewati verifikasi dengan 500 record dan tanpa record karantina.
+Checksum ketiga file berstatus PASS. Checksum tersebut membuktikan integritas file yang diperiksa, bukan otomatis membuktikan klaim no-quarantine. Klaim no-quarantine berstatus **NOT VERIFIED** karena tidak tersedia artefak pemeriksaan pipeline atau quarantine yang memadai.
 
 ## 5. Kesimpulan
 
-Eksperimen C04 berhasil membuktikan reproducibility generator Dataset B. Seed yang sama menghasilkan dataset identik, sedangkan seed yang berbeda menghasilkan dataset berbeda. Dataset Seed A juga terbukti sesuai dengan Dataset B resmi berdasarkan canonical SHA-256.
+Eksperimen C04 membuktikan konsistensi checksum file Dataset B dan pengaruh perubahan seed terhadap checksum. Seed yang sama menghasilkan checksum identik, sedangkan seed yang berbeda menghasilkan checksum berbeda. Dataset Seed A juga sesuai dengan Dataset B resmi berdasarkan canonical SHA-256. Checksum PASS tidak dengan sendirinya membuktikan klaim no-quarantine; status klaim tersebut adalah NOT VERIFIED.
 
 ## 6. Bukti
 
