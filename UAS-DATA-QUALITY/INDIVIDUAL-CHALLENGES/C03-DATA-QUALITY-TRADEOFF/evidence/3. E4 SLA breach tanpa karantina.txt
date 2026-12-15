@@ -1,0 +1,22 @@
+﻿
+
+measured_records      : 500
+sla_breach_count      : 75
+max_staleness_seconds : 86400
+
+
+
+
+on_time clock_skew_minor_negative future_event_violation simulated_delayed_arrival_violation
+------- ------------------------- ---------------------- -----------------------------------
+    425                         0                     26                                  49
+
+
+
+
+recall    : 0.0
+precision : 
+accuracy  : 0.85
+
+
+

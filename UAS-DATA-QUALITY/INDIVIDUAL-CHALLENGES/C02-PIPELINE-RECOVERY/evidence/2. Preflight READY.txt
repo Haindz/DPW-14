@@ -1,0 +1,6 @@
+﻿status      : PASS | klasifikasi: READY
+container   : ACTIVE_CONTAINERS=13
+airflow api : HEALTHY
+dbt runtime : READY
+exp database: READY (warehouse_exp_db)
+disk free   : 277.93 GB

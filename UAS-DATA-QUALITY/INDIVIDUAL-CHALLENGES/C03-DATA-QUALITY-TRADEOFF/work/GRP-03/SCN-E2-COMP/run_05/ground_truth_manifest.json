@@ -45,7 +45,7 @@
   "max_staleness_seconds": 86400,
   "input_checksum_sha256": "00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64",
   "injected_payload_checksum_sha256": "b6228bbb7d52467882f7793c83b8430b97463696c7e9d6d9935fa7dab4c3ee7e",
-  "generated_at": "2026-12-14T13:37:27Z",
+  "generated_at": "2026-12-14T13:41:13Z",
   "baseline_records_count": 500,
   "output_records_count": 465,
   "expected_valid_count": 425,

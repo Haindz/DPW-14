@@ -1,0 +1,20 @@
+﻿run_01: input=485 ditolak=60 qrate=12.3711% completeness=0.97 -> INVALID_REJECT
+
+Count Name                   
+----- ----                   
+   29 missing                
+   14 string_type            
+   12 string_pattern_mismatch
+    5 string_too_short       
+
+
+run_05: input=465 ditolak=40 qrate=8.6022% completeness=0.93 -> VALID_PASS
+
+Count Name                   
+----- ----                   
+   20 missing                
+    9 string_type            
+    6 string_too_short       
+    5 string_pattern_mismatch
+
+

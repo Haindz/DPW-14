@@ -1,7 +1,7 @@
-[2026-12-14T11:09:05Z] START GRP-03-SCN-E1-ACC run=1 batch_id=BATCH-GRP-03-SCN-E1-ACC-R01
-  dataset_id=DS-GRP-03 canonical_sha256=00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64 generation_seed=None
+[2026-12-14T05:42:01Z] START GRP-03-SCN-E1-ACC run=1 batch_id=BATCH-GRP-03-SCN-E1-ACC-R01
+  dataset_id=DS-GRP-03 canonical_sha256=00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64 generation_seed=202601
   fault_injection_seed=854364876 reference_time=2026-11-24T20:00:00Z (derived_from_dataset_date(2026-11-24T20:00:00Z))
   resume_check=run_not_started
   injected: output_count=500 omitted=0 by_type={"E1_SEMANTIC_UNKNOWN_ITEM": 12, "E1_OUT_OF_RANGE_QTY": 13, "E1_SEMANTIC_PRICE_MISMATCH": 16, "E1_INVALID_ENUM": 17, "E1_ARITHMETIC_TOTAL_MISMATCH": 17}
   metrics: valid=453 quar=47 conservation=True evaluation_valid=True status=COMPLETED
-[2026-12-14T11:09:05Z] END COMPLETED
+[2026-12-14T05:42:01Z] END COMPLETED

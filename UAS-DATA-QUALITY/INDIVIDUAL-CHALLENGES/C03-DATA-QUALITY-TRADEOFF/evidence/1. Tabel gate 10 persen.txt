@@ -1,0 +1,15 @@
+﻿
+scenario    run input valid invalid qrate_percent gate_10_percent completeness sla_breach
+--------    --- ----- ----- ------- ------------- --------------- ------------ ----------
+SCN-E2-COMP   1   485   425      60       12.3711 INVALID_REJECT          0.97          0
+SCN-E2-COMP   2   472   425      47        9.9576 VALID_PASS             0.944          0
+SCN-E2-COMP   3   476   425      51       10.7143 INVALID_REJECT         0.952          0
+SCN-E2-COMP   4   472   425      47        9.9576 VALID_PASS             0.944          0
+SCN-E2-COMP   5   465   425      40        8.6022 VALID_PASS              0.93          0
+SCN-E4-TIME   1   500   500       0           0.0 VALID_PASS               1.0         75
+SCN-E4-TIME   2   500   500       0           0.0 VALID_PASS               1.0         75
+SCN-E4-TIME   3   500   500       0           0.0 VALID_PASS               1.0         75
+SCN-E4-TIME   4   500   500       0           0.0 VALID_PASS               1.0         75
+SCN-E4-TIME   5   500   500       0           0.0 VALID_PASS               1.0         75
+
+

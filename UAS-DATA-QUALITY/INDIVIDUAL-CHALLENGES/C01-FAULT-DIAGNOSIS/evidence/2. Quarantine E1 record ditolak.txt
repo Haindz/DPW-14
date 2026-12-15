@@ -1,0 +1,29 @@
+﻿ditolak: 47 dari 500 record dikirim
+{
+ "record": {
+  "transaction_id": "TXN-20261124-NW2IX",
+  "timestamp": "2026-11-24T08:17:31Z",
+  "student_id": "STD-2024-009",
+  "student_name": "Aditya Wijaya",
+  "campus_major": "Sains Data Terapan",
+  "canteen_stall_id": "STALL-01",
+  "canteen_stall_name": "Kantin Barokah",
+  "item_name": "Tempe Mendoan",
+  "item_category": "SNACK",
+  "quantity": 999,
+  "unit_price": 5000.0,
+  "total_amount": 15000.0,
+  "payment_method": "QRIS",
+  "payment_status": "FAILED",
+  "source_channel": "CSV_BATCH"
+ },
+ "error_reasons": [
+  {
+   "field": "quantity",
+   "message": "Input should be less than or equal to 50",
+   "type": "less_than_equal"
+  }
+ ],
+ "rejected_at": "2026-12-14T05:42:01Z",
+ "source_record": 28
+}

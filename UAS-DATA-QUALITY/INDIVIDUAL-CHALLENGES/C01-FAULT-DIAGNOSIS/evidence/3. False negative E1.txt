@@ -1,0 +1,29 @@
+﻿ground truth invalid: 75 | false negative: 28
+TXN-20261124-39XSM E1_SEMANTIC_UNKNOWN_ITEM -> {'item_name': 'Menu Khusus Tidak Terdaftar', 'unit_price': 10000.0, 'total_amount': 20000.0}
+TXN-20261124-F3KTQ E1_SEMANTIC_UNKNOWN_ITEM -> {'item_name': 'Menu Khusus Tidak Terdaftar', 'unit_price': 12000.0, 'total_amount': 24000.0}
+TXN-20261124-DAA4O E1_SEMANTIC_PRICE_MISMATCH -> {'item_name': 'Pisang Coklat Crispy', 'unit_price': 10500.0, 'total_amount': 10500.0}
+TXN-20261124-GGZHR E1_SEMANTIC_PRICE_MISMATCH -> {'item_name': 'Pisang Coklat Crispy', 'unit_price': 10500.0, 'total_amount': 10500.0}
+TXN-20261124-WC4H7 E1_SEMANTIC_UNKNOWN_ITEM -> {'item_name': 'Menu Khusus Tidak Terdaftar', 'unit_price': 15000.0, 'total_amount': 30000.0}
+TXN-20261124-5DKOI E1_SEMANTIC_PRICE_MISMATCH -> {'item_name': 'Tempe Mendoan', 'unit_price': 7500.0, 'total_amount': 15000.0}
+TXN-20261124-ZXLMP E1_SEMANTIC_PRICE_MISMATCH -> {'item_name': 'Roti Bakar Coklat Keju', 'unit_price': 14500.0, 'total_amount': 43500.0}
+TXN-20261124-J1R5L E1_SEMANTIC_UNKNOWN_ITEM -> {'item_name': 'Menu Khusus Tidak Terdaftar', 'unit_price': 10000.0, 'total_amount': 20000.0}
+TXN-20261124-DWVH6 E1_SEMANTIC_UNKNOWN_ITEM -> {'item_name': 'Menu Khusus Tidak Terdaftar', 'unit_price': 5000.0, 'total_amount': 5000.0}
+TXN-20261124-FYAVS E1_SEMANTIC_PRICE_MISMATCH -> {'item_name': 'Kopi Susu Gula Aren', 'unit_price': 14500.0, 'total_amount': 14500.0}
+TXN-20261124-8H07A E1_SEMANTIC_PRICE_MISMATCH -> {'item_name': 'Air Mineral', 'unit_price': 5500.0, 'total_amount': 5500.0}
+TXN-20261124-P3K9Y E1_SEMANTIC_PRICE_MISMATCH -> {'item_name': 'Ayam Geprek Keju Mozarella', 'unit_price': 22500.0, 'total_amount': 22500.0}
+TXN-20261124-0423T E1_SEMANTIC_PRICE_MISMATCH -> {'item_name': 'Jus Alpukat', 'unit_price': 12500.0, 'total_amount': 12500.0}
+TXN-20261124-0KGUX E1_SEMANTIC_PRICE_MISMATCH -> {'item_name': 'Kerupuk Kaleng', 'unit_price': 4500.0, 'total_amount': 18000.0}
+TXN-20261124-0YNCD E1_SEMANTIC_UNKNOWN_ITEM -> {'item_name': 'Menu Khusus Tidak Terdaftar', 'unit_price': 18000.0, 'total_amount': 54000.0}
+TXN-20261124-1ROL1 E1_SEMANTIC_UNKNOWN_ITEM -> {'item_name': 'Menu Khusus Tidak Terdaftar', 'unit_price': 18000.0, 'total_amount': 54000.0}
+TXN-20261124-1MAGS E1_SEMANTIC_PRICE_MISMATCH -> {'item_name': 'Jus Alpukat', 'unit_price': 12500.0, 'total_amount': 12500.0}
+TXN-20261124-1BM9V E1_SEMANTIC_UNKNOWN_ITEM -> {'item_name': 'Menu Khusus Tidak Terdaftar', 'unit_price': 8000.0, 'total_amount': 16000.0}
+TXN-20261124-3BKSI E1_SEMANTIC_PRICE_MISMATCH -> {'item_name': 'Ayam Geprek Sambal Korek', 'unit_price': 17500.0, 'total_amount': 35000.0}
+TXN-20261124-TFMQ7 E1_SEMANTIC_UNKNOWN_ITEM -> {'item_name': 'Menu Khusus Tidak Terdaftar', 'unit_price': 5000.0, 'total_amount': 20000.0}
+TXN-20261124-NVWAO E1_SEMANTIC_PRICE_MISMATCH -> {'item_name': 'Nasi Kuning Komplit', 'unit_price': 15500.0, 'total_amount': 15500.0}
+TXN-20261124-T0NO6 E1_SEMANTIC_UNKNOWN_ITEM -> {'item_name': 'Menu Khusus Tidak Terdaftar', 'unit_price': 15000.0, 'total_amount': 15000.0}
+TXN-20261124-C5K0E E1_SEMANTIC_PRICE_MISMATCH -> {'item_name': 'Air Mineral', 'unit_price': 5500.0, 'total_amount': 5500.0}
+TXN-20261124-FR1CJ E1_SEMANTIC_UNKNOWN_ITEM -> {'item_name': 'Menu Khusus Tidak Terdaftar', 'unit_price': 5000.0, 'total_amount': 5000.0}
+TXN-20261124-LK95I E1_SEMANTIC_PRICE_MISMATCH -> {'item_name': 'Ayam Geprek Sambal Korek', 'unit_price': 17500.0, 'total_amount': 52500.0}
+TXN-20261124-DYJ7J E1_SEMANTIC_PRICE_MISMATCH -> {'item_name': 'Kopi Susu Gula Aren', 'unit_price': 14500.0, 'total_amount': 43500.0}
+TXN-20261124-LUV4G E1_SEMANTIC_UNKNOWN_ITEM -> {'item_name': 'Menu Khusus Tidak Terdaftar', 'unit_price': 10000.0, 'total_amount': 10000.0}
+TXN-20261124-5D89Z E1_SEMANTIC_PRICE_MISMATCH -> {'item_name': 'Es Teh Manis', 'unit_price': 6500.0, 'total_amount': 13000.0}

@@ -1,7 +1,7 @@
 {
   "group_id": "GRP-03",
   "dataset_id": "DS-GRP-03",
-  "dataset_path": "UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C02-PIPELINE-RECOVERY\\work\\input\\GRP-03_DS-GRP-03.csv",
+  "dataset_path": "UAS-DATA-QUALITY\\01-ENVIRONMENT\\generated\\GRP-03\\GRP-03_DS-GRP-03.csv",
   "dataset_raw_sha256_before": "1e06a8362a503ef96b6f66b9c6e86571bafc7a0e0b6a3b3ed54645fec7c0d889",
   "dataset_raw_sha256_after": "1e06a8362a503ef96b6f66b9c6e86571bafc7a0e0b6a3b3ed54645fec7c0d889",
   "dataset_canonical_sha256_before": "00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64",
@@ -22,39 +22,39 @@
       "run_number": 1,
       "batch_id": "BATCH-GRP-03-SCN-E4-TIME-R01",
       "status": "COMPLETED",
-      "run_dir": "C:\\DPW-WORK\\DPW-14-Kelompok\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-03\\SCN-E4-TIME\\run_01"
+      "run_dir": "C:\\Users\\Lenovo\\OneDrive - Politeknik Elektronika Negeri Surabaya\\PENS ANJAY\\SEMESTER 5\\DATA PROCESSING WORKFLOW\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-03\\SCN-E4-TIME\\run_01"
     },
     {
       "scenario_id": "SCN-E4-TIME",
       "run_number": 2,
       "batch_id": "BATCH-GRP-03-SCN-E4-TIME-R02",
       "status": "COMPLETED",
-      "run_dir": "C:\\DPW-WORK\\DPW-14-Kelompok\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-03\\SCN-E4-TIME\\run_02"
+      "run_dir": "C:\\Users\\Lenovo\\OneDrive - Politeknik Elektronika Negeri Surabaya\\PENS ANJAY\\SEMESTER 5\\DATA PROCESSING WORKFLOW\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-03\\SCN-E4-TIME\\run_02"
     },
     {
       "scenario_id": "SCN-E4-TIME",
       "run_number": 3,
       "batch_id": "BATCH-GRP-03-SCN-E4-TIME-R03",
       "status": "COMPLETED",
-      "run_dir": "C:\\DPW-WORK\\DPW-14-Kelompok\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-03\\SCN-E4-TIME\\run_03"
+      "run_dir": "C:\\Users\\Lenovo\\OneDrive - Politeknik Elektronika Negeri Surabaya\\PENS ANJAY\\SEMESTER 5\\DATA PROCESSING WORKFLOW\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-03\\SCN-E4-TIME\\run_03"
     },
     {
       "scenario_id": "SCN-E4-TIME",
       "run_number": 4,
       "batch_id": "BATCH-GRP-03-SCN-E4-TIME-R04",
       "status": "COMPLETED",
-      "run_dir": "C:\\DPW-WORK\\DPW-14-Kelompok\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-03\\SCN-E4-TIME\\run_04"
+      "run_dir": "C:\\Users\\Lenovo\\OneDrive - Politeknik Elektronika Negeri Surabaya\\PENS ANJAY\\SEMESTER 5\\DATA PROCESSING WORKFLOW\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-03\\SCN-E4-TIME\\run_04"
     },
     {
       "scenario_id": "SCN-E4-TIME",
       "run_number": 5,
       "batch_id": "BATCH-GRP-03-SCN-E4-TIME-R05",
       "status": "COMPLETED",
-      "run_dir": "C:\\DPW-WORK\\DPW-14-Kelompok\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-03\\SCN-E4-TIME\\run_05"
+      "run_dir": "C:\\Users\\Lenovo\\OneDrive - Politeknik Elektronika Negeri Surabaya\\PENS ANJAY\\SEMESTER 5\\DATA PROCESSING WORKFLOW\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-03\\SCN-E4-TIME\\run_05"
     }
   ],
   "export_files": {
-    "experiment_results_json": "C:\\DPW-WORK\\DPW-14-Kelompok\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-03\\experiment_results.json",
-    "experiment_summary_csv": "C:\\DPW-WORK\\DPW-14-Kelompok\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-03\\experiment_summary.csv"
+    "experiment_results_json": "C:\\Users\\Lenovo\\OneDrive - Politeknik Elektronika Negeri Surabaya\\PENS ANJAY\\SEMESTER 5\\DATA PROCESSING WORKFLOW\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-03\\experiment_results.json",
+    "experiment_summary_csv": "C:\\Users\\Lenovo\\OneDrive - Politeknik Elektronika Negeri Surabaya\\PENS ANJAY\\SEMESTER 5\\DATA PROCESSING WORKFLOW\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C03-DATA-QUALITY-TRADEOFF\\work\\GRP-03\\experiment_summary.csv"
   }
 }

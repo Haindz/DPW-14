@@ -1,0 +1,13 @@
+﻿airflow-scheduler	Up 6 hours (healthy)
+airflow-api-server	Up 6 hours (healthy)
+airflow-triggerer	Up 6 hours (healthy)
+airflow-dag-processor	Up 6 hours (healthy)
+spark-worker	Up 6 hours (healthy)
+act_runner	Up 6 hours
+spark-master	Up 6 hours (healthy)
+gitea	Up 6 hours (healthy)
+campusflow-postgres	Up 6 hours (healthy)
+mock-rest-api	Up 6 hours (healthy)
+kafka	Up 6 hours (healthy)
+webhook-receiver	Up 6 hours (healthy)
+minio	Up 6 hours (healthy)

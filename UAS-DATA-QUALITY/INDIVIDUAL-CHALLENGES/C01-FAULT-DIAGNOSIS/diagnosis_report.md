@@ -1,170 +1,207 @@
-﻿# C01 — Fault Diagnosis
+# CHALLENGE OBSERVATION & EXECUTION LOG (INDIVIDUAL)
 
-## Identitas
+- **Student ID (NIM):** `332460013`
+- **Group ID:** `GRP-03` | **Member Slot:** `M2`
+- **Challenge ID:** `C01`
+- **Tanggal & Waktu Eksekusi (UTC):** `E1 2026-12-14T05:42:01Z`, `E3 2026-12-14T05:47:51Z`
+- **Infrastruktur Lokal:** `CampusFlow local copy (Python 3.14.4 + pydantic 2.13.3, mode validation, tanpa Docker)`
 
-- Group ID: GRP-03
-- Member: M4
-- NIM: 3324600003
-- Nama: Christine Aulina Anugrah
-- Tanggal pengerjaan: 14 Desember 2026
+---
 
-**Status C01:** PASS dengan catatan perbedaan slice E3 R01 dan E3 R05.
+## 1. Kondisi Awal & Perintah yang Dijalankan
 
-## 1. Tujuan
+Kondisi awal: Dataset B `GRP-03_DS-GRP-03.csv` (500 record, `generation_seed 202601`,
+`canonical_records_sha256 00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64`)
+tersedia; folder `work/` C01 masih kosong; `BatchValidator` tidak diubah.
 
-Mengidentifikasi kemampuan BatchValidator dalam mendeteksi kesalahan data pada skenario E1 Accuracy dan E3 Consistency. Pengujian dilakukan untuk mengetahui jenis kesalahan yang berhasil dikarantina serta kesalahan yang masih lolos ke valid output.
+```powershell
+cd "C:\Users\Lenovo\OneDrive - Politeknik Elektronika Negeri Surabaya\PENS ANJAY\SEMESTER 5\DATA PROCESSING WORKFLOW\DPW-14"
 
-## 2. Metode Pengujian
+# E1 (Accuracy), 1 repetisi, folder terisolasi C01
+python -m experiments.run_experiment --group-id GRP-03 `
+  --dataset-path "UAS-DATA-QUALITY\01-ENVIRONMENT\generated\GRP-03\GRP-03_DS-GRP-03.csv" `
+  --scenario E1 --repetitions 1 --mode validation `
+  --output-root "UAS-DATA-QUALITY\INDIVIDUAL-CHALLENGES\C01-FAULT-DIAGNOSIS\work" `
+  --member-id M2
 
-Pengujian menggunakan Dataset B GRP-03 sebanyak 500 record dengan dua skenario:
+# E3 (Consistency), folder yang sama, dilanjutkan
+python -m experiments.run_experiment --group-id GRP-03 `
+  --dataset-path "UAS-DATA-QUALITY\01-ENVIRONMENT\generated\GRP-03\GRP-03_DS-GRP-03.csv" `
+  --scenario E3 --repetitions 1 --mode validation `
+  --output-root "UAS-DATA-QUALITY\INDIVIDUAL-CHALLENGES\C01-FAULT-DIAGNOSIS\work" `
+  --member-id M2 --resume
 
-1. E1 Accuracy: menguji deteksi kesalahan pada nilai dan atribut transaksi.
-2. E3 Consistency: menguji deteksi ketidaksesuaian relasi antaratribut dan antarrecord.
+# inspeksi metrik kedua run
+python -c "import json; from pathlib import Path; [print(s, json.loads(Path(f'UAS-DATA-QUALITY/INDIVIDUAL-CHALLENGES/C01-FAULT-DIAGNOSIS/work/GRP-03/{s}/run_01/experiment_result.json').read_text())['ground_truth_comparison']['record_level_evaluation']['metrics']) for s in ('SCN-E1-ACC','SCN-E3-CONS')]"
+```
 
-Dataset asli menggunakan format baris CRLF sehingga hash file mentah berbeda dari manifest. Untuk menjaga integritas dataset, digunakan salinan sementara dengan normalisasi LF. Hash salinan tersebut sesuai dengan hash pada manifest. File CSV asli dan manifest tidak diubah.
+Kedua run `COMPLETED` (1/1, `Failed=0`), `dataset_immutability_verified = true`.
+`fault_injection_seed`: E1 `854364876`, E3 `1035920641`.
 
-Kedua eksperimen dijalankan dalam mode validation dengan satu repetisi. E3 dijalankan menggunakan opsi --resume agar hasil E1 sebelumnya tetap tersedia.
+---
 
-Hasil E3 yang digunakan dalam laporan ini berasal dari `SCN-E3-CONS/run_01`. Slice resmi M4 untuk E3 adalah `SCN-E3-CONS/run_05`. Alasan penggunaan E3 R01 sebagai sumber hasil belum terdokumentasi. Oleh karena itu, E3 R01 tidak disebut sebagai slice resmi M4.
+## 2. Expected vs Actual Result
 
-## 3. Hasil Pengujian
+- **Expected (spec C01):** `SCN-E1-ACC` mengarantina sebagian fault sintaks/aritmetika
+  (`recall` ~0,55–0,68) tetapi meloloskan fault semantik katalog/nama; `SCN-E3-CONS`
+  menghasilkan `quarantine = 0`, `recall = 0,0`, `FN = 75`.
+- **Actual:** sama dengan expected, tanpa penyimpangan.
 
-### 3.1 Perbandingan Expected dan Actual
+| Butir | Expected | Actual | Verdict |
+|---|---|---|---|
+| E1 recall | ~0,55–0,68 | `0,6267` | sesuai |
+| E1 quarantined | sebagian | `47` dari `75` invalid | sesuai |
+| E1 fault semantik lolos | ada | 12 `UNKNOWN_ITEM` + 16 `PRICE_MISMATCH` | sesuai |
+| E1 precision | tidak salah tolak | `1,0`, `FP 0` | sesuai |
+| E3 `quarantine` | `0` | `0` | sesuai |
+| E3 `recall` | `0,0` | `0,0` | sesuai |
+| E3 `FN` | `75` | `75` | sesuai |
 
-| Indikator | Expected E1 | Actual E1 | Expected E3 | Actual E3 R01 |
-|---|---:|---:|---:|---:|
-| Total record | 500 | 500 | 500 | 500 |
-| Total fault | 75 | 75 | 75 | 75 |
-| True Positive | - | 47 | - | 0 |
-| False Positive | - | 0 | - | 0 |
-| True Negative | - | 425 | - | 425 |
-| False Negative | - | 28 | - | 75 |
-| Recall | 55–68% | 62.67% | 0% | 0% |
-| Precision | - | 100% | - | Tidak terdefinisi |
-| Quarantine | Sebagian fault | 47 | 0 | 0 |
-| Conservation | True | True | True | True |
+Metrik aktual:
 
-Hasil E1 sesuai dengan rentang recall yang diharapkan. BatchValidator berhasil mendeteksi 47 dari 75 fault, sedangkan 28 fault masih lolos.
+| Metrik | E1 (`SCN-E1-ACC`) | E3 (`SCN-E3-CONS`) |
+|---|---:|---:|
+| precision | 1,0 | n/a |
+| recall / detection_rate | 0,6267 | 0,0 |
+| f1_score | 0,7705 | n/a |
+| accuracy | 0,944 | 0,85 |
+| specificity_tnr | 1,0 | 1,0 |
+| false_positive_rate | 0,0 | 0,0 |
+| quarantine_rate_percent | 9,4 | 0,0 |
 
-Hasil E3 R01 juga sesuai dengan expected result. Seluruh 75 fault tidak terdeteksi dan tidak ada record yang masuk quarantine.
+Confusion matrix (basis 75 invalid + 425 valid per run):
 
-### 3.2 Hasil E1 — Accuracy
+| Komponen | E1 | E3 |
+|---|---:|---:|
+| TP — invalid ditolak | 47 | 0 |
+| FN — invalid lolos | 28 | 75 |
+| FP — valid ditolak | 0 | 0 |
+| TN — valid lolos | 425 | 425 |
 
-Dari 500 record, sebanyak 47 record masuk quarantine dan 453 record masuk valid output.
+Rincian fault per tipe:
 
-Nilai evaluasi:
-- TP: 47
-- FP: 0
-- TN: 425
-- FN: 28
-- Precision: 1.0000
-- Recall: 0.6267
-- F1-score: 0.7705
-- Accuracy: 0.9440
-- Quarantine rate: 9.4%
+| Fault type | Jumlah | Tertangkap | Skenario |
+|---|---:|---:|---|
+| `E1_INVALID_ENUM` | 17 | 17 | E1 |
+| `E1_ARITHMETIC_TOTAL_MISMATCH` | 17 | 17 | E1 |
+| `E1_OUT_OF_RANGE_QTY` | 13 | 13 | E1 |
+| `E1_SEMANTIC_PRICE_MISMATCH` | 16 | **0 (FN)** | E1 |
+| `E1_SEMANTIC_UNKNOWN_ITEM` | 12 | **0 (FN)** | E1 |
+| `E3_MENU_STALL_MISMATCH` | 25 | 0 | E3 |
+| `E3_DUPLICATE_CONFLICT` | 21 | 0 | E3 |
+| `E3_STALL_NAME_MISMATCH` | 18 | 0 | E3 |
+| `E3_STUDENT_MAJOR_MISMATCH` | 11 | 0 | E3 |
 
-Jenis kesalahan yang berhasil dideteksi antara lain:
-- Quantity di luar batas.
-- Payment status dengan nilai tidak valid.
-- Kesalahan aritmetika total transaksi.
-- Kesalahan atribut lain yang melanggar kontrak validasi.
+---
 
-Contoh record yang berhasil dikarantina:
+## 3. Penjelasan Singkat & Diagnosis / Trade-off
 
-1. `TXN-20261124-NW2IX`: quantity bernilai 999, melebihi batas maksimum 50.
-2. `TXN-20261124-VBYAI`: payment_status berisi `INVALID_VALUE`, bukan salah satu nilai yang diizinkan.
+**Komponen yang bekerja.** `BatchValidator` memeriksa satu record terhadap kontrak Pydantic:
+tipe field, rentang nilai, himpunan enum, dan kesetaraan aritmetika dasar. Seluruh fault
+struktural E1 (17 enum + 17 aritmetika + 13 rentang = 47) tertangkap, dengan `precision 1,0`
+dan `FP 0` — tidak ada record sah yang ikut ditolak. Quarantine writer juga bekerja penuh:
+tiap penolakan mencatat `record`, `error_reasons` (field, message, type), `rejected_at`, dan
+`source_record`, sehingga atribusi bisa ditelusuri sampai nomor baris sumber
+(contoh: `source_record 28`, `field quantity`, `less_than_equal`).
 
-Contoh false negative:
+**Mengapa separuh E1 lolos.** Dua kelompok fault E1 bersifat semantik, bukan struktural:
+`E1_SEMANTIC_UNKNOWN_ITEM` (12) dan `E1_SEMANTIC_PRICE_MISMATCH` (16). Nilainya tetap sah
+menurut tipe dan rentang; kesalahannya hanya terlihat jika dibandingkan dengan katalog menu
+dan harga acuan, yang tidak dimiliki layer validasi. Jadi 28 record masuk `valid_output.json`.
 
-1. `TXN-20261124-39XSM`: item bernama `Menu Khusus Tidak Terdaftar` lolos validasi meskipun tidak terdaftar dalam katalog.
-2. `TXN-20261124-F3KTQ`: item bernama `Menu Khusus Tidak Terdaftar` juga lolos validasi meskipun tidak terdaftar dalam katalog.
+**Mengapa seluruh E3 lolos.** Keempat fault E3 (`DUPLICATE_CONFLICT` 21, `MENU_STALL_MISMATCH`
+25, `STALL_NAME_MISMATCH` 18, `STUDENT_MAJOR_MISMATCH` 11 = 75) tidak merusak keabsahan satu
+record; yang salah adalah relasi antar record atau relasi ke tabel dimensi. `BatchValidator`
+bersifat stateless per baris, tidak menyimpan state untuk mendeteksi duplikasi/konflik, dan
+tidak melakukan join ke dimensi. Karena itu `quarantine = 0` dan `FN = 75`. Ini batas desain
+validator, bukan bug input.
 
-Kedua record tersebut termasuk fault `E1_SEMANTIC_UNKNOWN_ITEM` dengan alasan `passed_existing_contract`.
+**Konsekuensi hilir.** Ke-103 record rusak (28 E1 + 75 E3) lolos ke Bronze apa adanya.
+Di Silver, 21 `DUPLICATE_CONFLICT` berpotensi tetap ganda dan 16 harga salah ikut
+dinormalisasi. Di Gold, `gold.fct_canteen_transactions` menghitung transaksi ganda sehingga
+revenue, jumlah porsi, dan rata-rata transaksi membengkak, sedangkan dashboard dan keputusan
+restock memakai angka tersebut. Pipeline tetap melaporkan `SUCCESS`, jadi kerusakannya
+senyap: tidak ada alert yang memicu investigasi.
 
-Hal ini menunjukkan bahwa BatchValidator dapat memeriksa kontrak dan format data, tetapi belum memastikan bahwa nama item benar-benar terdaftar dalam katalog. Kesalahan semantik seperti ketidaksesuaian harga juga termasuk jenis fault yang masih dapat lolos.
+**Trade-off.** Menaikkan cakupan tanpa mengubah validator hanya bisa lewat pemeriksaan
+lintas-record (duplikasi/konflik) dan validasi referensial (katalog menu/harga). Konsekuensinya
+biaya komputasi dan dependensi data bertambah; C03 akan mengukur sisi trade-off threshold
+karantina.
 
-### 3.3 Hasil E3 R01 — Consistency
+---
 
-Dari 500 record, seluruhnya masuk valid output dan tidak ada record yang dikarantina.
+## 4. Referensi Bukti & Checksum (jika relevan)
 
-Nilai evaluasi:
-- TP: 0
-- FP: 0
-- TN: 425
-- FN: 75
-- Recall: 0%
-- Accuracy: 85%
-- Quarantine rate: 0%
+- **Log / Artifact Path:**
+  - `C01-FAULT-DIAGNOSIS/work/GRP-03/SCN-E1-ACC/run_01/execution_log.txt`
+  - `C01-FAULT-DIAGNOSIS/work/GRP-03/SCN-E1-ACC/run_01/quarantine_output.json` (47 entri)
+  - `C01-FAULT-DIAGNOSIS/work/GRP-03/SCN-E1-ACC/run_01/valid_output.json` (453 entri)
+  - `C01-FAULT-DIAGNOSIS/work/GRP-03/SCN-E1-ACC/run_01/ground_truth_manifest.json` (label 500 record)
+  - `C01-FAULT-DIAGNOSIS/work/GRP-03/SCN-E3-CONS/run_01/experiment_result.json`
+  - `C01-FAULT-DIAGNOSIS/work/GRP-03/group_execution_summary.json`
+  - `INDIVIDUAL-CHALLENGES/C01-FAULT-DIAGNOSIS/evidence/1..3` (PNG + TXT bukti tampilan)
+- **Checksum / Hash:**
+  - Dataset B `canonical_records_sha256`: `00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64`
+  - Dataset B `raw_file_sha256`: `1e06a8362a503ef96b6f66b9c6e86571bafc7a0e0b6a3b3ed54645fec7c0d889`
+  - Hash sebelum = sesudah eksekusi (`dataset_immutability_verified = true`)
 
-Jenis fault yang tidak terdeteksi:
-- 18 STALL_NAME_MISMATCH.
-- 25 MENU_STALL_MISMATCH.
-- 21 DUPLICATE_CONFLICT.
-- 11 STUDENT_MAJOR_MISMATCH.
+### Lampiran A — payload yang benar ditolak (`quarantine_output.json` entri pertama)
 
-Contoh false negative:
+```json
+{
+  "record": {
+    "transaction_id": "TXN-20261124-NW2IX",
+    "timestamp": "2026-11-24T08:17:31Z",
+    "student_id": "STD-2024-009",
+    "student_name": "Aditya Wijaya",
+    "campus_major": "Sains Data Terapan",
+    "canteen_stall_id": "STALL-01",
+    "canteen_stall_name": "Kantin Barokah",
+    "item_name": "Tempe Mendoan",
+    "item_category": "SNACK",
+    "quantity": 999,
+    "unit_price": 5000.0,
+    "total_amount": 15000.0,
+    "payment_method": "QRIS",
+    "payment_status": "FAILED",
+    "source_channel": "CSV_BATCH"
+  },
+  "error_reasons": [
+    { "field": "quantity", "message": "Input should be less than or equal to 50", "type": "less_than_equal" }
+  ],
+  "rejected_at": "2026-12-14T05:42:01Z",
+  "source_record": 28
+}
+```
 
-1. `TXN-20261124-D338Y`: stall ID `STALL-05` memiliki nama `Ayam Geprek Kampus`, yang tidak sesuai dengan relasi identitas stall yang diharapkan.
-2. `TXN-20261124-TK4XN`: transaksi menggunakan stall `STALL-02` dengan nama `Warung Soto Lamongan`, tetapi item `Ayam Geprek Sambal Korek` tidak sesuai dengan relasi menu dan stall.
+### Lampiran B — payload false negative (`valid_output.json`, ground truth `expected_valid=false`)
 
-Kedua record tersebut tetap masuk valid output karena tidak melanggar kontrak validasi yang saat ini diterapkan.
+```json
+{
+  "transaction_id": "TXN-20261124-39XSM",
+  "timestamp": "2026-11-24T11:09:29Z",
+  "student_id": "STD-2024-001",
+  "student_name": "Rizky Pratama",
+  "campus_major": "Sains Data Terapan",
+  "canteen_stall_id": "STALL-04",
+  "canteen_stall_name": "Kedai Kopi Mahasiswa",
+  "item_name": "Menu Khusus Tidak Terdaftar",
+  "item_category": "BEVERAGE",
+  "quantity": 2,
+  "unit_price": 10000.0,
+  "total_amount": 20000.0,
+  "payment_method": "QRIS",
+  "payment_status": "SUCCESS",
+  "source_channel": "CSV_BATCH"
+}
+```
 
-Accuracy sebesar 85% tidak berarti deteksi fault berjalan baik. Nilai tersebut berasal dari 425 record normal yang berhasil diklasifikasikan sebagai tidak bermasalah, sementara seluruh 75 fault justru tidak terdeteksi.
+Ground truth: `fault_type E1_SEMANTIC_UNKNOWN_ITEM`, `expected_error_fields ["item_name"]`.
+Record lolos karena `item_name` tetap string sah dan tidak ada katalog menu sebagai acuan.
 
-## 4. Diagnosis Komponen
+### Lampiran C — keterbatasan
 
-### BatchValidator
-
-BatchValidator mampu mendeteksi kesalahan yang melanggar aturan pada tingkat record, seperti nilai quantity di luar batas dan enum yang tidak valid.
-
-Namun, validasi belum mencakup:
-- Keanggotaan item dalam katalog.
-- Kesesuaian harga dengan katalog.
-- Kesesuaian identitas stall dengan nama stall.
-- Kesesuaian menu dengan stall.
-- Konsistensi data mahasiswa dengan atribut terkait.
-- Konflik duplikasi antarrecord.
-
-### Quarantine Writer
-
-Quarantine Writer berfungsi pada E1 dengan menghasilkan 47 record yang ditolak. Pada E3, tidak ada record yang masuk quarantine karena seluruh fault lolos dari BatchValidator.
-
-### Ground Truth Evaluator
-
-Ground Truth Evaluator berhasil mengidentifikasi fault yang terlewat oleh validator. Hal ini terlihat dari 28 false negative pada E1 dan 75 false negative pada E3.
-
-## 5. Dampak terhadap Pipeline
-
-Kesalahan yang lolos dari validasi berpotensi diteruskan ke proses berikutnya, sehingga dapat memengaruhi kualitas data pada penyimpanan dan analisis.
-
-Contohnya:
-- Item yang tidak terdaftar dapat menghasilkan informasi transaksi yang tidak akurat.
-- Ketidaksesuaian menu dan stall dapat menyebabkan analisis penjualan per kantin menjadi keliru.
-- Konflik duplikasi dapat menyebabkan penghitungan jumlah transaksi atau pendapatan menjadi berlebihan.
-- Ketidaksesuaian data mahasiswa dapat menghasilkan segmentasi atau analisis mahasiswa yang tidak tepat.
-
-## 6. Kesimpulan
-
-Pengujian menunjukkan bahwa BatchValidator cukup baik dalam mendeteksi kesalahan berbasis kontrak pada E1, dengan recall 62.67% dan precision 100%. Namun, masih terdapat 28 false negative yang terutama berasal dari kesalahan semantik.
-
-Pada E3 R01, BatchValidator tidak berhasil mendeteksi seluruh 75 fault sehingga recall sebesar 0%. Hal ini menunjukkan bahwa validasi saat ini belum mampu memeriksa konsistensi relasional dan konflik antarrecord. Laporan ini memakai hasil E3 R01, sedangkan slice resmi M4 adalah E3 R05; alasan penggunaan E3 R01 belum terdokumentasi.
-
-Dengan demikian, validasi berbasis kontrak perlu dilengkapi pemeriksaan semantik dan relasional agar data yang diteruskan ke tahap berikutnya memiliki kualitas yang lebih baik.
-
-## 7. Lokasi Bukti
-
-Seluruh bukti eksperimen tersimpan di:
-
-- `work/GRP-03/SCN-E1-ACC/run_01/`
-- `work/GRP-03/SCN-E3-CONS/run_01/` (sumber hasil E3 yang digunakan dalam laporan ini)
-
-Slice resmi M4 untuk E3 adalah `member_M4/results/GRP-03/SCN-E3-CONS/run_05/`. Laporan ini tidak menyatakan E3 R01 sebagai slice resmi M4.
-
-Artefak utama:
-- `execution_log.txt`
-- `experiment_result.json`
-- `ground_truth_manifest.json`
-- `injected_dataset.json`
-- `quarantine_output.json`
-- `valid_output.json`
-- `run_manifest.json`
+- `--repetitions 1`; variasi antar seed dibahas di C03, bukan di sini.
+- `omitted = 0` pada kedua manifest, sehingga perilaku validator terhadap baris hilang
+  tidak dapat disimpulkan dari C01.
+- `BatchValidator` tidak diubah (aturan modul: baseline tidak boleh disentuh).

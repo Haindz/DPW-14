@@ -1,0 +1,16 @@
+﻿
+UAS-DATA-QUALITY\config\group_config.json:3:  "group_id": "GRP-03",
+UAS-DATA-QUALITY\config\group_config.json:13:  "generation_seed": 202601,
+UAS-DATA-QUALITY\INDIVIDUAL-CHALLENGES\C04-REPRODUCIBILITY\seedB_config.json:3:  "group_id": "GRP-03",
+UAS-DATA-QUALITY\INDIVIDUAL-CHALLENGES\C04-REPRODUCIBILITY\seedB_config.json:25:  "generation_seed": 202701,
+
+
+
+
+FullName      : C:\Users\Lenovo\OneDrive - Politeknik Elektronika Negeri Surabaya\PENS ANJAY\SEMESTER 5\DATA 
+                PROCESSING WORKFLOW\DPW-14\UAS-DATA-QUALITY\config\group_config.json
+LastWriteTime : 12/11/2026 11:50:40 PM
+Length        : 811
+
+
+

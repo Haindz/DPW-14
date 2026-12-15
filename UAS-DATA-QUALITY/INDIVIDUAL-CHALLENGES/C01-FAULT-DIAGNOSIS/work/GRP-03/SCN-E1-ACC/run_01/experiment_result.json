@@ -47,26 +47,26 @@
     "max_staleness_seconds": 86400,
     "batch_reference_time": "2026-11-24T20:00:00Z"
   },
-  "execution_started_at": "2026-12-14T11:09:05Z",
-  "execution_completed_at": "2026-12-14T11:09:05Z",
+  "execution_started_at": "2026-12-14T05:42:01Z",
+  "execution_completed_at": "2026-12-14T05:42:01Z",
   "output_locations": {
-    "input_dataset": "C:\\Users\\ACER\\AppData\\Local\\Temp\\GRP-03_DS-GRP-03_LF.csv",
-    "ground_truth_manifest": "C:\\DPW-WORK\\DPW-14-Kelompok\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C01-FAULT-DIAGNOSIS\\work\\GRP-03\\SCN-E1-ACC\\run_01\\ground_truth_manifest.json",
-    "injected_dataset": "C:\\DPW-WORK\\DPW-14-Kelompok\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C01-FAULT-DIAGNOSIS\\work\\GRP-03\\SCN-E1-ACC\\run_01\\injected_dataset.json",
-    "valid_output": "C:\\DPW-WORK\\DPW-14-Kelompok\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C01-FAULT-DIAGNOSIS\\work\\GRP-03\\SCN-E1-ACC\\run_01\\valid_output.json",
-    "quarantine_output": "C:\\DPW-WORK\\DPW-14-Kelompok\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C01-FAULT-DIAGNOSIS\\work\\GRP-03\\SCN-E1-ACC\\run_01\\quarantine_output.json",
-    "result_json": "C:\\DPW-WORK\\DPW-14-Kelompok\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C01-FAULT-DIAGNOSIS\\work\\GRP-03\\SCN-E1-ACC\\run_01\\experiment_result.json",
-    "summary_csv": "C:\\DPW-WORK\\DPW-14-Kelompok\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C01-FAULT-DIAGNOSIS\\work\\GRP-03\\experiment_summary.csv"
+    "input_dataset": "UAS-DATA-QUALITY\\01-ENVIRONMENT\\generated\\GRP-03\\GRP-03_DS-GRP-03.csv",
+    "ground_truth_manifest": "C:\\Users\\Lenovo\\OneDrive - Politeknik Elektronika Negeri Surabaya\\PENS ANJAY\\SEMESTER 5\\DATA PROCESSING WORKFLOW\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C01-FAULT-DIAGNOSIS\\work\\GRP-03\\SCN-E1-ACC\\run_01\\ground_truth_manifest.json",
+    "injected_dataset": "C:\\Users\\Lenovo\\OneDrive - Politeknik Elektronika Negeri Surabaya\\PENS ANJAY\\SEMESTER 5\\DATA PROCESSING WORKFLOW\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C01-FAULT-DIAGNOSIS\\work\\GRP-03\\SCN-E1-ACC\\run_01\\injected_dataset.json",
+    "valid_output": "C:\\Users\\Lenovo\\OneDrive - Politeknik Elektronika Negeri Surabaya\\PENS ANJAY\\SEMESTER 5\\DATA PROCESSING WORKFLOW\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C01-FAULT-DIAGNOSIS\\work\\GRP-03\\SCN-E1-ACC\\run_01\\valid_output.json",
+    "quarantine_output": "C:\\Users\\Lenovo\\OneDrive - Politeknik Elektronika Negeri Surabaya\\PENS ANJAY\\SEMESTER 5\\DATA PROCESSING WORKFLOW\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C01-FAULT-DIAGNOSIS\\work\\GRP-03\\SCN-E1-ACC\\run_01\\quarantine_output.json",
+    "result_json": "C:\\Users\\Lenovo\\OneDrive - Politeknik Elektronika Negeri Surabaya\\PENS ANJAY\\SEMESTER 5\\DATA PROCESSING WORKFLOW\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C01-FAULT-DIAGNOSIS\\work\\GRP-03\\SCN-E1-ACC\\run_01\\experiment_result.json",
+    "summary_csv": "C:\\Users\\Lenovo\\OneDrive - Politeknik Elektronika Negeri Surabaya\\PENS ANJAY\\SEMESTER 5\\DATA PROCESSING WORKFLOW\\DPW-14\\UAS-DATA-QUALITY\\INDIVIDUAL-CHALLENGES\\C01-FAULT-DIAGNOSIS\\work\\GRP-03\\experiment_summary.csv"
   },
   "input_records": 500,
   "valid_records": 453,
   "invalid_records": 47,
   "quarantine_rate_percent": 9.4,
-  "processing_duration_seconds": 0.020029,
-  "per_record_latency_ms": 0.040058,
+  "processing_duration_seconds": 0.01386,
+  "per_record_latency_ms": 0.02772,
   "ingestion_timestamps": {
-    "started_at": "2026-12-14T11:09:05Z",
-    "completed_at": "2026-12-14T11:09:05Z"
+    "started_at": "2026-12-14T05:42:01Z",
+    "completed_at": "2026-12-14T05:42:01Z"
   },
   "event_timestamps": {
     "min_event_ts": "2026-11-24T07:00:19Z",
@@ -109,7 +109,7 @@
     "external_pipeline_logs": {
       "execution_mode": "validation_boundary",
       "live_fullstack_executed": false,
-      "generation_seed": null,
+      "generation_seed": 202601,
       "reference_time": "2026-11-24T20:00:00Z",
       "reference_time_basis": "derived_from_dataset_date(2026-11-24T20:00:00Z)"
     }
@@ -480,20 +480,20 @@
     "unaccounted_missing_ids": [],
     "expected_present_ids_count": 500
   },
-  "generation_seed": null,
+  "generation_seed": 202601,
   "reference_time": "2026-11-24T20:00:00Z",
   "reference_time_basis": "derived_from_dataset_date(2026-11-24T20:00:00Z)",
   "environment_identity": {
     "group_id": "GRP-03",
-    "member_id": "M4",
-    "machine_id": "HOST-c8d58af66e",
-    "execution_id": "EXEC-GRP-03-VAL-SCN-E1-ACC-R01-M4-20261214T110905",
+    "member_id": "M2",
+    "machine_id": "HOST-38d0e92b26",
+    "execution_id": "EXEC-GRP-03-VAL-SCN-E1-ACC-R01-M2-20261214T054201",
     "execution_mode": "validation",
     "scenario_id": "SCN-E1-ACC",
     "repetition": 1,
     "dataset_checksum": "00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64",
-    "experiment_matrix_checksum": "8da30c71141a2f53b83c30134175bc3a9ca253d123e104c39ba4c7cc17467e3f",
-    "execution_timestamp": "2026-12-14T11:09:05Z",
+    "experiment_matrix_checksum": "cf06ec774f41582a7cc9f186455bd1dd7b91741fc2bcf469f2a59f803a0f0f69",
+    "execution_timestamp": "2026-12-14T05:42:01Z",
     "pipeline_version": "campusflow-uas-v1.1.0-multi-env",
     "execution_status": "COMPLETED"
   }
