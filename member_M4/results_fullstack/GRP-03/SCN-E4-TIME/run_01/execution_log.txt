@@ -1,18 +1,7 @@
-RECONSTRUCTED RETRY EVIDENCE LOG
-This file is reconstructed from retained Airflow, MinIO, metrics, and dbt evidence.
-It is not the original runner execution log.
-dag_run_id=fs_GRP-03_SCN-E4-TIME_r01_retry_20261214T2218
-airflow_state=success
-branch_decision=VALID
-input_records=500
-valid_records=500
-quarantine_records=0
-TP=0 FP=0 TN=425 FN=75
-evaluation_valid=True
-conservation_valid=True
-silver_delta_rows=462
-expected_silver_retained=390
-dbt_tests=57_pass_0_fail
-webhook_alert_task=SKIPPED
-runner_start_time=NOT_CAPTURED
-runner_end_time=NOT_CAPTURED
+[2026-12-15T02:48:08Z] START FULLSTACK group=GRP-03 scenario=SCN-E4-TIME run=1 batch_id=FS-BATCH-GRP-03-SCN-E4-TIME-R01
+  dataset_id=DS-GRP-03 canon_sha256=00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64
+  fault_seed=1916820495 reference_time=2026-11-24T20:00:00Z
+  uploaded_input_minio=s3://campusflow/experiments/fullstack/GRP-03/SCN-E4-TIME/run_01/input/FS-BATCH-GRP-03-SCN-E4-TIME-R01_input.json records=500
+  airflow_dag_run_id=fs_GRP-03_SCN-E4-TIME_r01_20261215T024808 state=success duration_sec=397.0
+  branch=VALID valid=500 quar=0 stg_batch=462 gold=462 conservation=True
+[2026-12-15T02:54:49Z] END COMPLETED

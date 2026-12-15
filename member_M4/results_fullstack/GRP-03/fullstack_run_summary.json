@@ -5,9 +5,9 @@
     "scenario_id": "SCN-E4-TIME",
     "run_number": 1,
     "batch_id": "FS-BATCH-GRP-03-SCN-E4-TIME-R01",
-    "airflow_dag_run_id": "fs_GRP-03_SCN-E4-TIME_r01_retry_20261214T2218",
+    "airflow_dag_run_id": "fs_GRP-03_SCN-E4-TIME_r01_20261215T024808",
     "airflow_state": "success",
-    "airflow_duration_seconds": 48.510576,
+    "airflow_duration_seconds": 397.0,
     "branch_decision": "VALID",
     "pipeline_status": "SUCCESS",
     "input_records": 500,
@@ -26,12 +26,12 @@
     "evaluation_valid": true,
     "conservation_valid": true,
     "bronze_delta_commit": "experiments/fullstack/GRP-03/SCN-E4-TIME/run_01/delta/bronze_canteen_transactions/_delta_log/00000000000000000000.json",
-    "silver_delta_commit": "experiments/fullstack/GRP-03/SCN-E4-TIME/run_01/delta/silver_canteen_transactions/_delta_log/00000000000000000000.json",
+    "silver_delta_commit": "experiments/fullstack/GRP-03/SCN-E4-TIME/run_01/delta/silver_canteen_transactions/_delta_log/00000000000000000003.json",
     "postgres_staging_batch_rows": 462,
     "postgres_gold_fct_rows": 462,
     "dbt_test_pass": 57,
     "dbt_test_fail": 0,
-    "webhook_alert_delivered": false,
+    "webhook_alert_delivered": null,
     "production_warehouse_db_rows": 91
   }
 ]

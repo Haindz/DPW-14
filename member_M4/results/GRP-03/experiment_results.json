@@ -48,8 +48,8 @@
       "max_staleness_seconds": 86400,
       "batch_reference_time": "2026-11-24T20:00:00Z"
     },
-    "execution_started_at": "2026-12-12T11:18:07Z",
-    "execution_completed_at": "2026-12-12T11:18:07Z",
+    "execution_started_at": "2026-12-15T02:08:35Z",
+    "execution_completed_at": "2026-12-15T02:08:35Z",
     "output_locations": {
       "input_dataset": "C:\\DPW-WORK\\DPW-14-Kelompok\\UAS-DATA-QUALITY\\01-ENVIRONMENT\\generated\\GRP-03\\GRP-03_DS-GRP-03.csv",
       "ground_truth_manifest": "C:\\DPW-WORK\\DPW-14-Kelompok\\member_M4\\results\\GRP-03\\SCN-E3-CONS\\run_05\\ground_truth_manifest.json",
@@ -63,11 +63,11 @@
     "valid_records": 500,
     "invalid_records": 0,
     "quarantine_rate_percent": 0.0,
-    "processing_duration_seconds": 0.016934,
-    "per_record_latency_ms": 0.033868,
+    "processing_duration_seconds": 0.037067,
+    "per_record_latency_ms": 0.074134,
     "ingestion_timestamps": {
-      "started_at": "2026-12-12T11:18:07Z",
-      "completed_at": "2026-12-12T11:18:07Z"
+      "started_at": "2026-12-15T02:08:35Z",
+      "completed_at": "2026-12-15T02:08:35Z"
     },
     "event_timestamps": {
       "min_event_ts": "2026-11-24T07:00:19Z",
@@ -911,13 +911,13 @@
       "group_id": "GRP-03",
       "member_id": "M4",
       "machine_id": "HOST-c8d58af66e",
-      "execution_id": "EXEC-GRP-03-VAL-SCN-E3-CONS-R05-M4-20261212T111807",
+      "execution_id": "EXEC-GRP-03-VAL-SCN-E3-CONS-R05-M4-20261215T020835",
       "execution_mode": "validation",
       "scenario_id": "SCN-E3-CONS",
       "repetition": 5,
       "dataset_checksum": "00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64",
-      "experiment_matrix_checksum": "8da30c71141a2f53b83c30134175bc3a9ca253d123e104c39ba4c7cc17467e3f",
-      "execution_timestamp": "2026-12-12T11:18:07Z",
+      "experiment_matrix_checksum": "cf06ec774f41582a7cc9f186455bd1dd7b91741fc2bcf469f2a59f803a0f0f69",
+      "execution_timestamp": "2026-12-15T02:08:35Z",
       "pipeline_version": "campusflow-uas-v1.1.0-multi-env",
       "execution_status": "COMPLETED"
     }
@@ -971,8 +971,8 @@
       "max_staleness_seconds": 86400,
       "batch_reference_time": "2026-11-24T20:00:00Z"
     },
-    "execution_started_at": "2026-12-12T11:18:07Z",
-    "execution_completed_at": "2026-12-12T11:18:07Z",
+    "execution_started_at": "2026-12-15T02:08:35Z",
+    "execution_completed_at": "2026-12-15T02:08:35Z",
     "output_locations": {
       "input_dataset": "C:\\DPW-WORK\\DPW-14-Kelompok\\UAS-DATA-QUALITY\\01-ENVIRONMENT\\generated\\GRP-03\\GRP-03_DS-GRP-03.csv",
       "ground_truth_manifest": "C:\\DPW-WORK\\DPW-14-Kelompok\\member_M4\\results\\GRP-03\\SCN-E4-TIME\\run_01\\ground_truth_manifest.json",
@@ -986,11 +986,11 @@
     "valid_records": 500,
     "invalid_records": 0,
     "quarantine_rate_percent": 0.0,
-    "processing_duration_seconds": 0.020599,
-    "per_record_latency_ms": 0.041198,
+    "processing_duration_seconds": 0.016181,
+    "per_record_latency_ms": 0.032362,
     "ingestion_timestamps": {
-      "started_at": "2026-12-12T11:18:07Z",
-      "completed_at": "2026-12-12T11:18:07Z"
+      "started_at": "2026-12-15T02:08:35Z",
+      "completed_at": "2026-12-15T02:08:35Z"
     },
     "event_timestamps": {
       "min_event_ts": "2026-11-22T08:57:27Z",
@@ -1834,13 +1834,13 @@
       "group_id": "GRP-03",
       "member_id": "M4",
       "machine_id": "HOST-c8d58af66e",
-      "execution_id": "EXEC-GRP-03-VAL-SCN-E4-TIME-R01-M4-20261212T111807",
+      "execution_id": "EXEC-GRP-03-VAL-SCN-E4-TIME-R01-M4-20261215T020835",
       "execution_mode": "validation",
       "scenario_id": "SCN-E4-TIME",
       "repetition": 1,
       "dataset_checksum": "00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64",
-      "experiment_matrix_checksum": "8da30c71141a2f53b83c30134175bc3a9ca253d123e104c39ba4c7cc17467e3f",
-      "execution_timestamp": "2026-12-12T11:18:07Z",
+      "experiment_matrix_checksum": "cf06ec774f41582a7cc9f186455bd1dd7b91741fc2bcf469f2a59f803a0f0f69",
+      "execution_timestamp": "2026-12-15T02:08:35Z",
       "pipeline_version": "campusflow-uas-v1.1.0-multi-env",
       "execution_status": "COMPLETED"
     }
@@ -1894,8 +1894,8 @@
       "max_staleness_seconds": 86400,
       "batch_reference_time": "2026-11-24T20:00:00Z"
     },
-    "execution_started_at": "2026-12-12T11:18:07Z",
-    "execution_completed_at": "2026-12-12T11:18:07Z",
+    "execution_started_at": "2026-12-15T02:08:35Z",
+    "execution_completed_at": "2026-12-15T02:08:35Z",
     "output_locations": {
       "input_dataset": "C:\\DPW-WORK\\DPW-14-Kelompok\\UAS-DATA-QUALITY\\01-ENVIRONMENT\\generated\\GRP-03\\GRP-03_DS-GRP-03.csv",
       "ground_truth_manifest": "C:\\DPW-WORK\\DPW-14-Kelompok\\member_M4\\results\\GRP-03\\SCN-E4-TIME\\run_02\\ground_truth_manifest.json",
@@ -1909,11 +1909,11 @@
     "valid_records": 500,
     "invalid_records": 0,
     "quarantine_rate_percent": 0.0,
-    "processing_duration_seconds": 0.034626,
-    "per_record_latency_ms": 0.069252,
+    "processing_duration_seconds": 0.015447,
+    "per_record_latency_ms": 0.030894,
     "ingestion_timestamps": {
-      "started_at": "2026-12-12T11:18:07Z",
-      "completed_at": "2026-12-12T11:18:07Z"
+      "started_at": "2026-12-15T02:08:35Z",
+      "completed_at": "2026-12-15T02:08:35Z"
     },
     "event_timestamps": {
       "min_event_ts": "2026-11-22T08:00:35Z",
@@ -2757,13 +2757,13 @@
       "group_id": "GRP-03",
       "member_id": "M4",
       "machine_id": "HOST-c8d58af66e",
-      "execution_id": "EXEC-GRP-03-VAL-SCN-E4-TIME-R02-M4-20261212T111807",
+      "execution_id": "EXEC-GRP-03-VAL-SCN-E4-TIME-R02-M4-20261215T020835",
       "execution_mode": "validation",
       "scenario_id": "SCN-E4-TIME",
       "repetition": 2,
       "dataset_checksum": "00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64",
-      "experiment_matrix_checksum": "8da30c71141a2f53b83c30134175bc3a9ca253d123e104c39ba4c7cc17467e3f",
-      "execution_timestamp": "2026-12-12T11:18:07Z",
+      "experiment_matrix_checksum": "cf06ec774f41582a7cc9f186455bd1dd7b91741fc2bcf469f2a59f803a0f0f69",
+      "execution_timestamp": "2026-12-15T02:08:35Z",
       "pipeline_version": "campusflow-uas-v1.1.0-multi-env",
       "execution_status": "COMPLETED"
     }
@@ -2817,8 +2817,8 @@
       "max_staleness_seconds": 86400,
       "batch_reference_time": "2026-11-24T20:00:00Z"
     },
-    "execution_started_at": "2026-12-12T11:18:07Z",
-    "execution_completed_at": "2026-12-12T11:18:07Z",
+    "execution_started_at": "2026-12-15T02:08:35Z",
+    "execution_completed_at": "2026-12-15T02:08:35Z",
     "output_locations": {
       "input_dataset": "C:\\DPW-WORK\\DPW-14-Kelompok\\UAS-DATA-QUALITY\\01-ENVIRONMENT\\generated\\GRP-03\\GRP-03_DS-GRP-03.csv",
       "ground_truth_manifest": "C:\\DPW-WORK\\DPW-14-Kelompok\\member_M4\\results\\GRP-03\\SCN-E4-TIME\\run_03\\ground_truth_manifest.json",
@@ -2832,11 +2832,11 @@
     "valid_records": 500,
     "invalid_records": 0,
     "quarantine_rate_percent": 0.0,
-    "processing_duration_seconds": 0.01979,
-    "per_record_latency_ms": 0.03958,
+    "processing_duration_seconds": 0.01543,
+    "per_record_latency_ms": 0.03086,
     "ingestion_timestamps": {
-      "started_at": "2026-12-12T11:18:07Z",
-      "completed_at": "2026-12-12T11:18:07Z"
+      "started_at": "2026-12-15T02:08:35Z",
+      "completed_at": "2026-12-15T02:08:35Z"
     },
     "event_timestamps": {
       "min_event_ts": "2026-11-22T07:14:04Z",
@@ -3680,13 +3680,13 @@
       "group_id": "GRP-03",
       "member_id": "M4",
       "machine_id": "HOST-c8d58af66e",
-      "execution_id": "EXEC-GRP-03-VAL-SCN-E4-TIME-R03-M4-20261212T111807",
+      "execution_id": "EXEC-GRP-03-VAL-SCN-E4-TIME-R03-M4-20261215T020835",
       "execution_mode": "validation",
       "scenario_id": "SCN-E4-TIME",
       "repetition": 3,
       "dataset_checksum": "00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64",
-      "experiment_matrix_checksum": "8da30c71141a2f53b83c30134175bc3a9ca253d123e104c39ba4c7cc17467e3f",
-      "execution_timestamp": "2026-12-12T11:18:07Z",
+      "experiment_matrix_checksum": "cf06ec774f41582a7cc9f186455bd1dd7b91741fc2bcf469f2a59f803a0f0f69",
+      "execution_timestamp": "2026-12-15T02:08:35Z",
       "pipeline_version": "campusflow-uas-v1.1.0-multi-env",
       "execution_status": "COMPLETED"
     }
@@ -3740,8 +3740,8 @@
       "max_staleness_seconds": 86400,
       "batch_reference_time": "2026-11-24T20:00:00Z"
     },
-    "execution_started_at": "2026-12-12T11:18:07Z",
-    "execution_completed_at": "2026-12-12T11:18:07Z",
+    "execution_started_at": "2026-12-15T02:08:35Z",
+    "execution_completed_at": "2026-12-15T02:08:35Z",
     "output_locations": {
       "input_dataset": "C:\\DPW-WORK\\DPW-14-Kelompok\\UAS-DATA-QUALITY\\01-ENVIRONMENT\\generated\\GRP-03\\GRP-03_DS-GRP-03.csv",
       "ground_truth_manifest": "C:\\DPW-WORK\\DPW-14-Kelompok\\member_M4\\results\\GRP-03\\SCN-E4-TIME\\run_04\\ground_truth_manifest.json",
@@ -3755,11 +3755,11 @@
     "valid_records": 500,
     "invalid_records": 0,
     "quarantine_rate_percent": 0.0,
-    "processing_duration_seconds": 0.017632,
-    "per_record_latency_ms": 0.035264,
+    "processing_duration_seconds": 0.016069,
+    "per_record_latency_ms": 0.032138,
     "ingestion_timestamps": {
-      "started_at": "2026-12-12T11:18:07Z",
-      "completed_at": "2026-12-12T11:18:07Z"
+      "started_at": "2026-12-15T02:08:35Z",
+      "completed_at": "2026-12-15T02:08:35Z"
     },
     "event_timestamps": {
       "min_event_ts": "2026-11-22T07:11:46Z",
@@ -4603,13 +4603,13 @@
       "group_id": "GRP-03",
       "member_id": "M4",
       "machine_id": "HOST-c8d58af66e",
-      "execution_id": "EXEC-GRP-03-VAL-SCN-E4-TIME-R04-M4-20261212T111807",
+      "execution_id": "EXEC-GRP-03-VAL-SCN-E4-TIME-R04-M4-20261215T020835",
       "execution_mode": "validation",
       "scenario_id": "SCN-E4-TIME",
       "repetition": 4,
       "dataset_checksum": "00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64",
-      "experiment_matrix_checksum": "8da30c71141a2f53b83c30134175bc3a9ca253d123e104c39ba4c7cc17467e3f",
-      "execution_timestamp": "2026-12-12T11:18:07Z",
+      "experiment_matrix_checksum": "cf06ec774f41582a7cc9f186455bd1dd7b91741fc2bcf469f2a59f803a0f0f69",
+      "execution_timestamp": "2026-12-15T02:08:35Z",
       "pipeline_version": "campusflow-uas-v1.1.0-multi-env",
       "execution_status": "COMPLETED"
     }
@@ -4663,8 +4663,8 @@
       "max_staleness_seconds": 86400,
       "batch_reference_time": "2026-11-24T20:00:00Z"
     },
-    "execution_started_at": "2026-12-12T11:18:08Z",
-    "execution_completed_at": "2026-12-12T11:18:08Z",
+    "execution_started_at": "2026-12-15T02:08:36Z",
+    "execution_completed_at": "2026-12-15T02:08:36Z",
     "output_locations": {
       "input_dataset": "C:\\DPW-WORK\\DPW-14-Kelompok\\UAS-DATA-QUALITY\\01-ENVIRONMENT\\generated\\GRP-03\\GRP-03_DS-GRP-03.csv",
       "ground_truth_manifest": "C:\\DPW-WORK\\DPW-14-Kelompok\\member_M4\\results\\GRP-03\\SCN-E4-TIME\\run_05\\ground_truth_manifest.json",
@@ -4678,11 +4678,11 @@
     "valid_records": 500,
     "invalid_records": 0,
     "quarantine_rate_percent": 0.0,
-    "processing_duration_seconds": 0.01979,
-    "per_record_latency_ms": 0.03958,
+    "processing_duration_seconds": 0.017565,
+    "per_record_latency_ms": 0.03513,
     "ingestion_timestamps": {
-      "started_at": "2026-12-12T11:18:08Z",
-      "completed_at": "2026-12-12T11:18:08Z"
+      "started_at": "2026-12-15T02:08:36Z",
+      "completed_at": "2026-12-15T02:08:36Z"
     },
     "event_timestamps": {
       "min_event_ts": "2026-11-22T08:00:35Z",
@@ -5526,13 +5526,13 @@
       "group_id": "GRP-03",
       "member_id": "M4",
       "machine_id": "HOST-c8d58af66e",
-      "execution_id": "EXEC-GRP-03-VAL-SCN-E4-TIME-R05-M4-20261212T111808",
+      "execution_id": "EXEC-GRP-03-VAL-SCN-E4-TIME-R05-M4-20261215T020836",
       "execution_mode": "validation",
       "scenario_id": "SCN-E4-TIME",
       "repetition": 5,
       "dataset_checksum": "00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64",
-      "experiment_matrix_checksum": "8da30c71141a2f53b83c30134175bc3a9ca253d123e104c39ba4c7cc17467e3f",
-      "execution_timestamp": "2026-12-12T11:18:08Z",
+      "experiment_matrix_checksum": "cf06ec774f41582a7cc9f186455bd1dd7b91741fc2bcf469f2a59f803a0f0f69",
+      "execution_timestamp": "2026-12-15T02:08:36Z",
       "pipeline_version": "campusflow-uas-v1.1.0-multi-env",
       "execution_status": "COMPLETED"
     }
