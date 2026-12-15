@@ -1,0 +1,54 @@
+{
+  "group_id": "GRP-03",
+  "consolidated_at_utc": "2026-12-15T02:58:53Z",
+  "dataset_id": "DS-GRP-03",
+  "dataset_checksum": "00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64",
+  "experiment_matrix_checksum": "cf06ec774f41582a7cc9f186455bd1dd7b91741fc2bcf469f2a59f803a0f0f69",
+  "validation_runs_count": 25,
+  "fullstack_runs_count": 5,
+  "total_runs_count": 30,
+  "modes_strictly_separated_in_statistics": true,
+  "operators": [
+    {
+      "member_id": "M1",
+      "machine_ids": [
+        "HOST-92bc1a594d"
+      ],
+      "validation_runs": 7,
+      "fullstack_runs": 2
+    },
+    {
+      "member_id": "M2",
+      "machine_ids": [
+        "HOST-38d0e92b26"
+      ],
+      "validation_runs": 6,
+      "fullstack_runs": 1
+    },
+    {
+      "member_id": "M3",
+      "machine_ids": [
+        "HOST-2b72c0bb07",
+        "HOST-7fbf5b51e7"
+      ],
+      "validation_runs": 6,
+      "fullstack_runs": 1
+    },
+    {
+      "member_id": "M4",
+      "machine_ids": [
+        "HOST-c8d58af66e"
+      ],
+      "validation_runs": 6,
+      "fullstack_runs": 1
+    }
+  ],
+  "validation_output_dir": "/home/blitzprinz/Documents/Semester 5/DPW-14/experiments/results/GRP-03",
+  "fullstack_output_dir": "/home/blitzprinz/Documents/Semester 5/DPW-14/experiments/results_fullstack/GRP-03",
+  "artifact_checksums": {
+    "validation_experiment_results_json": "dbfb1baf353679c35d18a4ef62948440bd6e9b91c0fe26c8417737b2b3ef4aaf",
+    "validation_experiment_summary_csv": "d54aafc3f54d4aea778a15ffe5122818fadf08d6d2b756f2b30e580f1381410e",
+    "fullstack_experiment_results_json": "43a7d32eaf6f46a49427e6a714ac435f8d73bcf429619338bd00f6bec5f01188",
+    "fullstack_run_summary_csv": "66947d7d4c91d9ba3067fd2bbc879ba93f8d05dc43b652a193a66fcd70c0ad0d"
+  }
+}
