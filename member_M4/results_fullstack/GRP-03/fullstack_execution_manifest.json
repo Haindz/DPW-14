@@ -1,0 +1,53 @@
+{
+  "group_id": "GRP-03",
+  "dataset_id": "DS-GRP-03",
+  "dataset_path": "UAS-DATA-QUALITY\\01-ENVIRONMENT\\generated\\GRP-03\\GRP-03_DS-GRP-03.csv",
+  "dataset_canonical_sha256_before": "00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64",
+  "dataset_canonical_sha256_after": "00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64",
+  "dataset_immutability_verified": true,
+  "production_warehouse_db_before": {
+    "db_name": "warehouse_db",
+    "staging_total_rows": 91,
+    "staging_batch_rows": null,
+    "gold_fct_rows": 91,
+    "gold_distinct_txn_ids": 91,
+    "gold_agg_rows": 5
+  },
+  "production_warehouse_db_after": {
+    "db_name": "warehouse_db",
+    "staging_total_rows": 91,
+    "staging_batch_rows": null,
+    "gold_fct_rows": 91,
+    "gold_distinct_txn_ids": 91,
+    "gold_agg_rows": 5
+  },
+  "production_db_untouched": true,
+  "generation_seed": 202601,
+  "reference_time": "2026-11-24T20:00:00Z",
+  "execution_mode": "fullstack",
+  "namespace_prefix": "experiments/fullstack",
+  "planned_runs": 1,
+  "completed_runs": 1,
+  "failed_runs_count": 0,
+  "failed_runs": [],
+  "overall_status": "COMPLETED",
+  "runs": [
+    {
+      "scenario_id": "SCN-E4-TIME",
+      "run_number": 1,
+      "batch_id": "FS-BATCH-GRP-03-SCN-E4-TIME-R01",
+      "status": "COMPLETED",
+      "branch_decision": "VALID",
+      "dag_run_id": "fs_GRP-03_SCN-E4-TIME_r01_20261215T024808",
+      "run_dir": "C:\\DPW-WORK\\DPW-14-Kelompok\\member_M4\\results_fullstack\\GRP-03\\SCN-E4-TIME\\run_01"
+    }
+  ],
+  "export_files": {
+    "experiment_results_json": "C:\\DPW-WORK\\DPW-14-Kelompok\\member_M4\\results_fullstack\\GRP-03\\experiment_results.json",
+    "experiment_summary_csv": "C:\\DPW-WORK\\DPW-14-Kelompok\\member_M4\\results_fullstack\\GRP-03\\experiment_summary.csv",
+    "fullstack_run_summary_json": "C:\\DPW-WORK\\DPW-14-Kelompok\\member_M4\\results_fullstack\\GRP-03\\fullstack_run_summary.json",
+    "fullstack_run_summary_csv": "C:\\DPW-WORK\\DPW-14-Kelompok\\member_M4\\results_fullstack\\GRP-03\\fullstack_run_summary.csv",
+    "fullstack_comparison_csv": ""
+  },
+  "sha256_manifest": "C:\\DPW-WORK\\DPW-14-Kelompok\\member_M4\\results_fullstack\\GRP-03\\fullstack_artifacts.sha256"
+}

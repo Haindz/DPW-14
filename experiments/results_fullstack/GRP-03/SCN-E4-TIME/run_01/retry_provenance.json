@@ -1,0 +1,28 @@
+{
+  "artifact_type": "reconstructed_retry_evidence",
+  "student_id": "3324600003",
+  "member_id": "M4",
+  "group_id": "GRP-03",
+  "scenario_id": "SCN-E4-TIME",
+  "run_number": 1,
+  "airflow_dag_run_id": "fs_GRP-03_SCN-E4-TIME_r01_retry_20261214T2218",
+  "airflow_state": "success",
+  "dag_was_retriggered_by_this_script": false,
+  "source_failed_run_folder": "C:\\DPW-WORK\\DPW-14-Kelompok\\member_M4\\results_fullstack\\GRP-03\\SCN-E4-TIME\\run_01",
+  "source_retry_minio_folder": "C:\\DPW-WORK\\DPW-14-Kelompok\\member_M4\\results_fullstack\\GRP-03\\SCN-E4-TIME\\run_01_retry_20261214T2218\\source_minio",
+  "identity_note": "Use student ID 3324600003. Existing group_config.json contains a discrepant M4 NIM value; it was not modified.",
+  "timestamp_note": "Runner-local start/end timestamps were not captured for this retry; they are null rather than fabricated.",
+  "duration_note": "48.510576 seconds is the DAG metadata duration only. Downstream tasks were cleared/rerun, so this is not asserted as total task wall time.",
+  "silver_reconciliation_note": "Ground Truth expects 390 Silver-retained records; Delta Silver commit reports 462 rows. The 72-row difference is preserved as an observed pipeline discrepancy, not manually corrected.",
+  "production_database_note": "91 production gold rows were observed. A before/after unchanged snapshot was not captured in this retry artifact.",
+  "source_sha256": {
+    "run_manifest.json": "4c714491ca37aa273b05efb42b8a17b20620fba4fab2dfe87eb2e9ea17cf0f5b",
+    "ground_truth_manifest.json": "771845b5998cdb00f0c44c1a4f778cee0a6a7ce0d6a759426a66a2fad996537e",
+    "injected_dataset.json": "f18e68f2bfb9547aa7bfe32294c09846c3faab35f777585dfb99bd4c43d13032",
+    "FS-BATCH-GRP-03-SCN-E4-TIME-R01_input.json": "2d47ec6f13c60cae03ae661ee600e6451d3b152dcb866991bfed857289fcd3f4",
+    "FS-BATCH-GRP-03-SCN-E4-TIME-R01_valid.json": "2d47ec6f13c60cae03ae661ee600e6451d3b152dcb866991bfed857289fcd3f4",
+    "FS-BATCH-GRP-03-SCN-E4-TIME-R01_quarantined.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "FS-BATCH-GRP-03-SCN-E4-TIME-R01_metrics.json": "18a1da00405091983f919804e72aadc65a57784de47787dd5828bcb239b95e89",
+    "FS-BATCH-GRP-03-SCN-E4-TIME-R01_dbt_test.json": "d6e6318005d016800b0e1561f9c1d2ab3c07545cf3b870090e0d81c0cb3901af"
+  }
+}

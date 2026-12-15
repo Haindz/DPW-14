@@ -1,0 +1,18 @@
+{
+  "experiment_id": "GRP-03-SCN-E4-TIME",
+  "group_id": "GRP-03",
+  "dataset_id": "DS-GRP-03",
+  "dataset_checksum": "00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64",
+  "scenario_id": "SCN-E4-TIME",
+  "run_number": 1,
+  "batch_id": "FS-BATCH-GRP-03-SCN-E4-TIME-R01",
+  "execution_mode": "fullstack",
+  "generation_seed": 202601,
+  "fault_injection_seed": 1916820495,
+  "start_time": "2026-12-14T09:15:07Z",
+  "end_time": "2026-12-14T09:15:34Z",
+  "execution_status": "FAILED",
+  "error_message": "HTTPConnectionPool(host='localhost', port=8080): Read timed out. (read timeout=15)",
+  "conservation_valid": false,
+  "evaluation_valid": false
+}

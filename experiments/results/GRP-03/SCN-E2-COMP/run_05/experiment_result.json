@@ -1,0 +1,319 @@
+{
+  "experiment_id": "GRP-03-SCN-E2-COMP",
+  "group_id": "GRP-03",
+  "scenario_id": "SCN-E2-COMP",
+  "scenario_type": "instructor_standard",
+  "dataset_id": "DS-GRP-03",
+  "run_number": 5,
+  "seed": 364531244,
+  "batch_id": "BATCH-GRP-03-SCN-E2-COMP-R05",
+  "input_checksum_sha256": "00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64",
+  "injected_payload_checksum_sha256": "b6228bbb7d52467882f7793c83b8430b97463696c7e9d6d9935fa7dab4c3ee7e",
+  "fault_profile": {
+    "profile_id": "E2_COMPLETENESS",
+    "description": "E2 Completeness faults (missing field key, missing value, and record omission).",
+    "fault_rate": 0.15,
+    "dimension_weights": {
+      "E1": 0.0,
+      "E2": 1.0,
+      "E3": 0.0,
+      "E4": 0.0
+    },
+    "e1_types": [
+      "E1_SEMANTIC_PRICE_MISMATCH",
+      "E1_SEMANTIC_UNKNOWN_ITEM",
+      "E1_ARITHMETIC_TOTAL_MISMATCH",
+      "E1_OUT_OF_RANGE_QTY",
+      "E1_INVALID_ENUM"
+    ],
+    "e2_types": [
+      "E2_MISSING_FIELD",
+      "E2_MISSING_VALUE",
+      "E2_RECORD_OMISSION"
+    ],
+    "e3_types": [
+      "E3_STALL_NAME_MISMATCH",
+      "E3_STUDENT_MAJOR_MISMATCH",
+      "E3_MENU_STALL_MISMATCH",
+      "E3_DUPLICATE_CONFLICT"
+    ],
+    "e4_types": [
+      "E4_DELAYED_ARRIVAL",
+      "E4_FUTURE_EVENT_TIMESTAMP",
+      "E4_TXN_DATE_MISMATCH"
+    ],
+    "staleness_hours": 48,
+    "future_skew_hours": 24,
+    "max_staleness_seconds": 86400,
+    "batch_reference_time": "2026-11-24T20:00:00Z"
+  },
+  "execution_started_at": "2026-12-11T21:13:14Z",
+  "execution_completed_at": "2026-12-11T21:13:14Z",
+  "output_locations": {
+    "input_dataset": "C:\\Kuliah\\Semester 5\\Praktikum Processing Workflow\\week14\\DPW-14\\DPW-14\\UAS-DATA-QUALITY\\01-ENVIRONMENT\\generated\\GRP-03\\GRP-03_DS-GRP-03.csv",
+    "ground_truth_manifest": "C:\\Kuliah\\Semester 5\\Praktikum Processing Workflow\\week14\\DPW-14\\DPW-14\\member_M3\\results\\GRP-03\\SCN-E2-COMP\\run_05\\ground_truth_manifest.json",
+    "injected_dataset": "C:\\Kuliah\\Semester 5\\Praktikum Processing Workflow\\week14\\DPW-14\\DPW-14\\member_M3\\results\\GRP-03\\SCN-E2-COMP\\run_05\\injected_dataset.json",
+    "valid_output": "C:\\Kuliah\\Semester 5\\Praktikum Processing Workflow\\week14\\DPW-14\\DPW-14\\member_M3\\results\\GRP-03\\SCN-E2-COMP\\run_05\\valid_output.json",
+    "quarantine_output": "C:\\Kuliah\\Semester 5\\Praktikum Processing Workflow\\week14\\DPW-14\\DPW-14\\member_M3\\results\\GRP-03\\SCN-E2-COMP\\run_05\\quarantine_output.json",
+    "result_json": "/home/blitzprinz/Documents/Semester 5/DPW-14/experiments/results/GRP-03/SCN-E2-COMP/run_05/experiment_result.json",
+    "summary_csv": "/home/blitzprinz/Documents/Semester 5/DPW-14/experiments/results/GRP-03/experiment_summary.csv"
+  },
+  "input_records": 465,
+  "valid_records": 425,
+  "invalid_records": 40,
+  "quarantine_rate_percent": 8.6022,
+  "processing_duration_seconds": 0.024215,
+  "per_record_latency_ms": 0.052075,
+  "ingestion_timestamps": {
+    "started_at": "2026-12-11T21:13:14Z",
+    "completed_at": "2026-12-11T21:13:14Z"
+  },
+  "event_timestamps": {
+    "min_event_ts": "2026-11-24T07:00:19Z",
+    "max_event_ts": "2026-11-24T19:59:27Z"
+  },
+  "timeliness_summary": {
+    "time_basis": "UTC (ISO-8601 Z)",
+    "time_basis_consistent": true,
+    "batch_reference_time": "2026-11-24T20:00:00Z",
+    "max_staleness_seconds": 86400,
+    "max_future_skew_seconds": 300,
+    "measurement_modes": [
+      "simulated_arrival_delay"
+    ],
+    "measured_records": 465,
+    "classification_counts": {
+      "on_time": 465,
+      "clock_skew_minor_negative": 0,
+      "future_event_violation": 0,
+      "simulated_delayed_arrival_violation": 0
+    },
+    "positive_delay_stats_seconds": {
+      "count": 465,
+      "min": 33.0,
+      "max": 46781.0,
+      "mean": 22735.798
+    },
+    "negative_lag_stats_seconds": {
+      "count": 0,
+      "min": null,
+      "max": null
+    },
+    "sla_breach_count": 0
+  },
+  "execution_status": {
+    "branch_decision": "VALID",
+    "pipeline_status": "SUCCESS",
+    "evaluation_valid": true,
+    "evaluation_errors": [],
+    "external_pipeline_logs": {
+      "execution_mode": "validation_boundary",
+      "live_fullstack_executed": false,
+      "generation_seed": 202601,
+      "reference_time": "2026-11-24T20:00:00Z",
+      "reference_time_basis": "derived_from_dataset_date(2026-11-24T20:00:00Z)"
+    }
+  },
+  "detection_results": {
+    "validator_audit": {
+      "batch_id": "BATCH-GRP-03-SCN-E2-COMP-R05",
+      "total_records": 465,
+      "valid_records": 425,
+      "quarantined_records": 40,
+      "error_rate_percent": 8.6,
+      "status": "PASSED"
+    },
+    "unit_of_analysis": "record_level_observed_input",
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "accuracy": 1.0,
+    "specificity_tnr": 1.0,
+    "false_positive_rate": 0.0,
+    "detection_rate": 1.0,
+    "quarantine_rate_percent": 8.6022,
+    "by_dimension": {
+      "E1": {
+        "total": 0,
+        "detected": 0,
+        "missed": 0
+      },
+      "E2": {
+        "total": 40,
+        "detected": 40,
+        "missed": 0
+      },
+      "E3": {
+        "total": 0,
+        "detected": 0,
+        "missed": 0
+      },
+      "E4": {
+        "total": 0,
+        "detected": 0,
+        "missed": 0
+      }
+    }
+  },
+  "ground_truth_comparison": {
+    "evaluation_valid": true,
+    "evaluation_errors": [],
+    "record_level_evaluation": {
+      "unit_of_analysis": "record_level_observed_input",
+      "evaluated_records_count": 465,
+      "observed_input_count": 465,
+      "conservation_valid": true,
+      "confusion_matrix": {
+        "true_positives": 40,
+        "false_positives": 0,
+        "true_negatives": 425,
+        "false_negatives": 0
+      },
+      "metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "accuracy": 1.0,
+        "specificity_tnr": 1.0,
+        "false_positive_rate": 0.0,
+        "detection_rate": 1.0,
+        "quarantine_rate_percent": 8.6022
+      },
+      "by_dimension": {
+        "E1": {
+          "total": 0,
+          "detected": 0,
+          "missed": 0
+        },
+        "E2": {
+          "total": 40,
+          "detected": 40,
+          "missed": 0
+        },
+        "E3": {
+          "total": 0,
+          "detected": 0,
+          "missed": 0
+        },
+        "E4": {
+          "total": 0,
+          "detected": 0,
+          "missed": 0
+        }
+      },
+      "missed_faults": [],
+      "false_rejections": []
+    },
+    "dataset_level_reconciliation": {
+      "unit_of_analysis": "dataset_level",
+      "reconciliation_method": "expected_vs_observed_transaction_id_set",
+      "expected_count": 500,
+      "observed_count": 465,
+      "omission_count": 35,
+      "completeness_rate": 0.93,
+      "omitted_transaction_ids": [
+        "TXN-20261124-NW2IX",
+        "TXN-20261124-MP62R",
+        "TXN-20261124-J8U0H",
+        "TXN-20261124-QSDPJ",
+        "TXN-20261124-R9BWY",
+        "TXN-20261124-5F78M",
+        "TXN-20261124-KJSIF",
+        "TXN-20261124-V3FXD",
+        "TXN-20261124-C4DV2",
+        "TXN-20261124-BRAXN",
+        "TXN-20261124-9XD4N",
+        "TXN-20261124-UZ42I",
+        "TXN-20261124-LS1O6",
+        "TXN-20261124-C8Y1P",
+        "TXN-20261124-SRH4U",
+        "TXN-20261124-2JFJN",
+        "TXN-20261124-WN3DX",
+        "TXN-20261124-2F7LH",
+        "TXN-20261124-OAPBX",
+        "TXN-20261124-AX7WO",
+        "TXN-20261124-WFFW2",
+        "TXN-20261124-ESKBI",
+        "TXN-20261124-Q8H6X",
+        "TXN-20261124-O4V7M",
+        "TXN-20261124-3X8J1",
+        "TXN-20261124-LJWN1",
+        "TXN-20261124-3BKSI",
+        "TXN-20261124-QF5IO",
+        "TXN-20261124-XX8GW",
+        "TXN-20261124-DPIWM",
+        "TXN-20261124-UBD35",
+        "TXN-20261124-7LV8F",
+        "TXN-20261124-27VA6",
+        "TXN-20261124-APEDS",
+        "TXN-20261124-S7343"
+      ],
+      "unaccounted_missing_ids": [],
+      "expected_present_ids_count": 465
+    }
+  },
+  "dataset_level_reconciliation": {
+    "unit_of_analysis": "dataset_level",
+    "reconciliation_method": "expected_vs_observed_transaction_id_set",
+    "expected_count": 500,
+    "observed_count": 465,
+    "omission_count": 35,
+    "completeness_rate": 0.93,
+    "omitted_transaction_ids": [
+      "TXN-20261124-NW2IX",
+      "TXN-20261124-MP62R",
+      "TXN-20261124-J8U0H",
+      "TXN-20261124-QSDPJ",
+      "TXN-20261124-R9BWY",
+      "TXN-20261124-5F78M",
+      "TXN-20261124-KJSIF",
+      "TXN-20261124-V3FXD",
+      "TXN-20261124-C4DV2",
+      "TXN-20261124-BRAXN",
+      "TXN-20261124-9XD4N",
+      "TXN-20261124-UZ42I",
+      "TXN-20261124-LS1O6",
+      "TXN-20261124-C8Y1P",
+      "TXN-20261124-SRH4U",
+      "TXN-20261124-2JFJN",
+      "TXN-20261124-WN3DX",
+      "TXN-20261124-2F7LH",
+      "TXN-20261124-OAPBX",
+      "TXN-20261124-AX7WO",
+      "TXN-20261124-WFFW2",
+      "TXN-20261124-ESKBI",
+      "TXN-20261124-Q8H6X",
+      "TXN-20261124-O4V7M",
+      "TXN-20261124-3X8J1",
+      "TXN-20261124-LJWN1",
+      "TXN-20261124-3BKSI",
+      "TXN-20261124-QF5IO",
+      "TXN-20261124-XX8GW",
+      "TXN-20261124-DPIWM",
+      "TXN-20261124-UBD35",
+      "TXN-20261124-7LV8F",
+      "TXN-20261124-27VA6",
+      "TXN-20261124-APEDS",
+      "TXN-20261124-S7343"
+    ],
+    "unaccounted_missing_ids": [],
+    "expected_present_ids_count": 465
+  },
+  "generation_seed": 202601,
+  "reference_time": "2026-11-24T20:00:00Z",
+  "reference_time_basis": "derived_from_dataset_date(2026-11-24T20:00:00Z)",
+  "environment_identity": {
+    "group_id": "GRP-03",
+    "member_id": "M3",
+    "machine_id": "HOST-7fbf5b51e7",
+    "execution_id": "EXEC-GRP-03-VAL-SCN-E2-COMP-R05-M3-20261211T211314",
+    "execution_mode": "validation",
+    "scenario_id": "SCN-E2-COMP",
+    "repetition": 5,
+    "dataset_checksum": "00ef1799a3d77d336a8ec65eeabdc67d754b323c5eb14cb4f031b8d4d1f33e64",
+    "experiment_matrix_checksum": "cf06ec774f41582a7cc9f186455bd1dd7b91741fc2bcf469f2a59f803a0f0f69",
+    "execution_timestamp": "2026-12-11T21:13:14Z",
+    "pipeline_version": "campusflow-uas-v1.1.0-multi-env",
+    "execution_status": "COMPLETED"
+  }
+}
